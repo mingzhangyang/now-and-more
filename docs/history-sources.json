@@ -1186,9 +1186,30 @@
     },
     "history:02-21:2": {
       "year": 1848,
-      "status": "pending",
-      "sources": [],
-      "notes": "Sources commonly specify February 1848 in London but specific February 21 not reliably established; continue searching or replace.",
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/february-21/marx-publishes-manifesto",
+          "claim": "Gives publication February 21, 1848 in London.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Marx and Engels Collected Works",
+          "url": "https://marx-ebooks.github.io/en/MECW/6/MECW06-055.html",
+          "claim": "London publication February 1848; no exact day.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Only one identified narrative source supplies February 21; further date evidence needed.",
       "checkedAt": "2026-11-28"
     },
     "history:02-22:2": {
@@ -1445,20 +1466,20 @@
     },
     "history:03-06:2": {
       "year": 1899,
-      "status": "pending",
+      "status": "verified",
       "sources": [
         {
-          "publisher": "German Patent and Trade Mark Office",
-          "url": "https://www.dpma.de/en/explore/milestones/brands-with-history/aspirin",
-          "claim": "Aspirin trademark registered March 6, 1899; historical popularity is not current usage rank.",
-          "sourceType": "official",
+          "publisher": "Pharmaceuticals",
+          "url": "https://www.mdpi.com/1424-8247/17/4/437",
+          "claim": "Aspirin trademark registered March 6, 1899; 2024 review describes it as among most frequently used drugs worldwide.",
+          "sourceType": "secondary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
-          "evidenceStatus": "partial",
+          "evidenceStatus": "direct",
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Registration date supported; no accessible source found establishing current worldwide use ranks among the largest.",
+      "notes": "2024 review includes Bayer-affiliated authors; present-tense popularity is time-dependent.",
       "checkedAt": "2026-11-28"
     },
     "history:03-07:2": {
@@ -3154,13 +3175,48 @@
     },
     "history:05-30:2": {
       "year": 1431,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "International Joan of Arc Society",
+          "url": "https://www.joanofarcsociety.org/joan-resources/joan-of-arc-biography/",
+          "claim": "Execution at Rouen May 30, 1431.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Academic biography",
+          "url": "https://api.pageplace.de/preview/DT0400.9781351154956_A31870374/preview-9781351154956_A31870374.pdf",
+          "claim": "Exact birth date unknown; testimony says about 19.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Date is Julian; Joan gave her age as about nineteen, exact birth date uncertain.",
+      "checkedAt": "2026-11-28"
     },
     "history:05-31:2": {
       "year": 1859,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "UK Parliament",
+          "url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/building-clock-tower/constructing-the-most-accurate-clock-in-the-world/",
+          "claim": "Westminster clock began running May 31, 1859.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-01:2": {
       "year": 1869,
@@ -3191,38 +3247,123 @@
     },
     "history:06-02:2": {
       "year": 1896,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Supreme Court",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-320/pdf/USREPORTS-320-1.pdf",
+          "claim": "Marconi filed British wireless patent application 12039 June 2, 1896.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-03:2": {
       "year": 1839,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Academy of Chinese Studies",
+          "url": "https://chiculture.org.hk/en/photo-story/107",
+          "claim": "Lin Zexu began destroying seized opium at Humen June 3, 1839.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-04:2": {
       "year": 1783,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Smithsonian",
+          "url": "https://repository.si.edu/server/api/core/bitstreams/e7fa41c5-3c8e-4422-b98a-144152344171/content",
+          "claim": "Montgolfier brothers' first public balloon demonstration, Annonay, June 4, 1783.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-05:2": {
       "year": 1947,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Archives",
+          "url": "https://www.archives.gov/milestone-documents/marshall-plan",
+          "claim": "Marshall proposed European recovery plan at Harvard June 5, 1947.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-06:2": {
       "year": 1844,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "World YMCA",
+          "url": "https://www.ymca.int/who-we-are/the-worldwide-ymca-movement/the-ymca-history/",
+          "claim": "YMCA founded London June 6, 1844.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-07:2": {
       "year": 1494,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "UNESCO",
+          "url": "https://www.unesco.org/en/memory-world/treaty-tordesillas",
+          "claim": "Treaty of Tordesillas June 7, 1494 between Spain and Portugal.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1494 date predates Gregorian reform; identify Julian calendar in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-08:2": {
       "year": 1867,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Frank Lloyd Wright Foundation",
+          "url": "https://franklloydwright.org/frank-lloyd-wright/",
+          "claim": "Architect Wright born Wisconsin June 8, 1867.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-09:2": {
       "year": 1928,
@@ -3243,23 +3384,82 @@
     },
     "history:06-10:2": {
       "year": 1935,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Alcoholics Anonymous",
+          "url": "https://www.aa.org/sites/default/files/newsletters/f-151-markings_summer-2012.pdf",
+          "claim": "June 10 as AA anniversary.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Santa Barbara AA",
+          "url": "https://santabarbaraaa.com/alcoholics-anonymous-timeline",
+          "claim": "Timeline notes June 10 or possibly June 17.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "AA commemorates June 10 but founding day is uncertain; describe as anniversary, not established exact founding date.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-11:2": {
       "year": 1776,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Princeton Jefferson Papers",
+          "url": "https://jeffersonpapers.princeton.edu/declaration-of-independence/drafting-the-declaration/",
+          "claim": "Congress appointed committee of five including Jefferson and Franklin June 11, 1776.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-12:2": {
       "year": 1898,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Philippine Information Agency",
+          "url": "https://pia.gov.ph/regions/did-you-know-the-3-hard-won-dates-of-philippine-independence/",
+          "claim": "Philippines proclaimed independence from Spain June 12, 1898.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-13:2": {
       "year": 1865,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Dublin City Council",
+          "url": "https://www.dublincity.ie/library/blog/william-butler-yeats-1865-1939",
+          "claim": "Poet Yeats born Dublin June 13, 1865; Nobel Prize 1923.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-14:2": {
       "year": 1951,
@@ -3290,33 +3490,127 @@
     },
     "history:06-15:2": {
       "year": 1844,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Google Patents",
+          "url": "https://patents.google.com/patent/USRE620E/en",
+          "claim": "Goodyear patent issued June 15, 1844 describes temperature resistance.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Vulcanization improved rubber's heat and cold resistance; not absolute immunity.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-16:2": {
       "year": 1903,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Ford Investor Relations",
+          "url": "https://shareholder.ford.com/Information/stock/default.aspx",
+          "claim": "States Ford incorporated June 16, 1903.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "The Henry Ford",
+          "url": "https://www.thehenryford.org/collections/explore/artifact/326830",
+          "claim": "Company articles dated June 16, 1903.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/June-16/ford-motor-company-incorporated",
+          "claim": "Articles signed Detroit June 16, received by state June 17.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Ford says incorporated June 16; another account says signed June 16 and registered June 17; resolve incorporation date.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-17:2": {
       "year": 1631,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Taj Mahal official",
+          "url": "https://tajmahal.gov.in/the-cause-of-the-taj.aspx",
+          "claim": "Mumtaz Mahal died June 17, 1631 Gregorian; Shah Jahan commissioned Taj Mahal.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-18:2": {
       "year": 1983,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/former-astronaut-sally-ride/",
+          "claim": "Sally Ride flew Challenger June 18, 1983; first American woman in space.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-19:2": {
       "year": 1623,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Ville de Clermont-Ferrand",
+          "url": "https://clermont-ferrand.fr/qui-est-blaise-pascal",
+          "claim": "Pascal born Clermont-Ferrand June 19, 1623; early mechanical calculator.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-20:2": {
       "year": 1837,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Royal Collection Trust",
+          "url": "https://www.rct.uk/group/381/content/queen-victoria-1819-1901",
+          "claim": "Victoria succeeded June 20, 1837 aged 18, reigned 63 years.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-21:2": {
       "year": 1788,
@@ -3337,33 +3631,117 @@
     },
     "history:06-22:2": {
       "year": 1633,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "ETH Zürich Library",
+          "url": "https://library.ethz.ch/en/collections-and-archives/platforms/virtual-exhibitions/galileo-galilei/the-trial.html",
+          "claim": "Galileo abjured heliocentrism Rome June 22, 1633.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-23:2": {
       "year": 1912,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Bletchley Park",
+          "url": "https://bletchleypark.org.uk/wp-content/uploads/record_attachments/1800.pdf",
+          "claim": "Turing born London June 23, 1912 and laid computing foundations.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-24:2": {
       "year": 1859,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "ICRC",
+          "url": "https://www.icrc.org/en/who-we-are/history/160-years-humanity",
+          "claim": "Solferino battle June 24, 1859 and Dunant's relief.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "ICRC",
+          "url": "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+          "claim": "Dunant's initiative led to Red Cross.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-25:2": {
       "year": 1876,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "National Park Service",
+          "url": "https://home.nps.gov/libi/learn/historyculture/lt-col-george-armstrong-custer.htm",
+          "claim": "June 25, 1876 death of Custer and five companies.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Only Custer's five companies were wiped out; other Seventh Cavalry contingents survived.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-26:2": {
       "year": 1974,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Smithsonian",
+          "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_892778?print=yes",
+          "claim": "First grocery purchase scanned with UPC June 26, 1974.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Limit 'first scanning' to first checkout with UPC in a supermarket.",
+      "checkedAt": "2026-11-28"
     },
     "history:06-27:2": {
       "year": 1967,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Historic England",
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1484988",
+          "claim": "World's first operational cash machine at Barclays Enfield June 27, 1967.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-28:2": {
       "year": 1919,
@@ -3385,13 +3763,48 @@
     },
     "history:06-29:2": {
       "year": 1900,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Le Petit Prince official",
+          "url": "https://www.lepetitprince.com/en/the-book/",
+          "claim": "Saint-Exupéry born Lyon June 29, 1900; author of The Little Prince.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-30:2": {
       "year": 1859,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Library of Congress",
+          "url": "https://guides.loc.gov/chronicling-america-niagara-daredevils",
+          "claim": "Blondin crossed Niagara River on tightrope June 30, 1859.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Niagara Falls tourism",
+          "url": "https://niagarafallsny.com/over-the-falls",
+          "claim": "Crossing at Niagara gorge near falls.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Tightrope crossed Niagara River gorge near the falls; avoid implying directly over waterfall.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-01:2": {
       "year": 1867,
@@ -3525,16 +3938,16 @@
     },
     "history:07-08:2": {
       "year": 1889,
-      "status": "pending",
+      "status": "verified",
       "sources": [
         {
-          "publisher": "Rutgers University Libraries",
-          "url": "https://www.libraries.rutgers.edu/databases/wsj",
-          "claim": "Archive starts July 8, 1889 and describes 1889 as first issue.",
-          "sourceType": "official",
+          "publisher": "The Wall Street Journal",
+          "url": "https://s.wsj.net/public/resources/documents/WSJ130Final.pdf?mod=article_inline",
+          "claim": "Reproduces first issue, New York July 8, 1889, volume 1 no. 1.",
+          "sourceType": "primary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
-          "evidenceStatus": "partial",
+          "evidenceStatus": "direct",
           "provenance": "direct_fetch"
         }
       ],
@@ -3642,16 +4055,16 @@
     },
     "history:07-13:2": {
       "year": 1793,
-      "status": "pending",
+      "status": "verified",
       "sources": [
         {
-          "publisher": "Ville de Paris",
-          "url": "https://parcoursrevolution.paris.fr/fr/points-interet/88-l-assassinat-de-marat",
-          "claim": "Marat killed in bath by Corday July 13, 1793.",
-          "sourceType": "official",
+          "publisher": "Sotheby's",
+          "url": "https://www.sothebys.com/en/buy/auction/2022/history-in-manuscript-letters-and-documents-from-a-distinguished-collection/marat-louis-deschamps-official-report-of-the",
+          "claim": "Marat stabbed by Corday in his bath July 13, 1793; autopsy report.",
+          "sourceType": "secondary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
-          "evidenceStatus": "partial",
+          "evidenceStatus": "direct",
           "provenance": "direct_fetch"
         }
       ],
@@ -3721,8 +4134,21 @@
     },
     "history:07-17:2": {
       "year": 1717,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Bärenreiter",
+          "url": "https://www.barenreiter.co.uk/prefaces/9790006537396_Innenansicht.pdf",
+          "claim": "Handel and Thames royal water party July 17, 1717.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "England used Julian calendar in 1717; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-18:2": {
       "year": 1918,
@@ -3823,12 +4249,12 @@
     },
     "history:07-23:2": {
       "year": 1829,
-      "status": "pending",
+      "status": "uncertain",
       "sources": [
         {
           "publisher": "Google Patents",
           "url": "https://patents.google.com/patent/USX5581I1/en",
-          "claim": "Burt's typographer patent dated July 23, 1829.",
+          "claim": "Burt's typographer patent issued July 23, 1829.",
           "sourceType": "primary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -3836,7 +4262,7 @@
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Patent dated July 23, 1829; direct evidence needed for claim of first US typewriter patent.",
+      "notes": "Smithsonian and historical book search results support first US typewriter patent, but direct opens returned 403/503.",
       "checkedAt": "2026-11-28"
     },
     "history:07-24:2": {
@@ -4316,12 +4742,22 @@
     },
     "history:08-17:2": {
       "year": 1807,
-      "status": "pending",
+      "status": "revision_required",
       "sources": [
+        {
+          "publisher": "Transportation History",
+          "url": "https://transportationhistory.org/2022/08/17/1807-the-debut-of-the-first-commercially-successful-steamboat-service/",
+          "claim": "North River Steamboat left New York August 17, 1807; Clermont common misnomer.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
         {
           "publisher": "New York State Library",
           "url": "https://nyslibrary.libguides.com/steamboats/newspapers",
-          "claim": "Corrects contemporary vessel name; Clermont was a later popular name.",
+          "claim": "Contemporary name North River Steam Boat.",
           "sourceType": "official",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -4329,25 +4765,35 @@
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Contemporary vessel name North River Steam Boat, later popularly Clermont; a directly accessible source for August 17 departure remains needed.",
+      "notes": "Use contemporary name North River Steamboat or label Clermont as later popular name.",
       "checkedAt": "2026-11-28"
     },
     "history:08-18:2": {
       "year": 1850,
-      "status": "pending",
+      "status": "verified",
       "sources": [
         {
           "publisher": "Paris Musées",
           "url": "https://www.parismuseescollections.paris.fr/fr/maison-de-balzac/oeuvres/la-comedie-humaine-paris-furne-dubochet-hetzel-et-paulin-1842-vol-1",
-          "claim": "Balzac died in Paris August 18, 1850, author of Human Comedy.",
+          "claim": "Balzac died Paris August 18, 1850; wrote Human Comedy.",
           "sourceType": "official",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
-          "evidenceStatus": "partial",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Maison de Balzac",
+          "url": "https://www.parismusees.paris.fr/sites/default/files/medias/fichiers/2019-11/DP%20Maison%20de%20Balzac-%20final.pdf",
+          "claim": "93 completed novels including three published posthumously.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Paris death date and Human Comedy attribution supported, but more-than-90 works claim not yet directly supported.",
+      "notes": "Museum counts 93 completed works including three published posthumously.",
       "checkedAt": "2026-11-28"
     },
     "history:08-19:2": {
@@ -4628,18 +5074,55 @@
     },
     "history:09-01:2": {
       "year": 1923,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Geological Survey",
+          "url": "https://earthquake.usgs.gov/learn/today/index.php?day=1&month=9&submit=View+Date.html",
+          "claim": "Great Kanto earthquake September 1, 1923 damaged Tokyo and Yokohama.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-02:2": {
       "year": 1666,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "London Museum",
+          "url": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/",
+          "claim": "Great Fire began September 2, 1666 at Pudding Lane.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1666 date is Julian; specify City of London rather than all Greater London.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-03:2": {
       "year": 1939,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Imperial War Museums",
+          "url": "https://www.iwm.org.uk/sites/default/files/files/2020-09/HANGAR_4_Largeprint.pdf",
+          "claim": "Britain and France declared war on Germany September 3, 1939.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-04:2": {
       "year": 1882,
@@ -4660,8 +5143,20 @@
     },
     "history:09-05:2": {
       "year": 1882,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Census Bureau",
+          "url": "https://www.census.gov/newsroom/releases/pdf/cb11ff-16_laborday.pdf",
+          "claim": "New York Labor Day parade September 5, 1882; about 10,000 participants.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-06:2": {
       "year": 1620,
@@ -4682,23 +5177,82 @@
     },
     "history:09-07:2": {
       "year": 1940,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Imperial War Museums",
+          "url": "https://www.iwm.org.uk/sites/default/files/press-release/Battle_of_Britain_and_Blitz_Factsheet.pdf",
+          "claim": "German mass bombing of London began September 7, 1940.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-08:2": {
       "year": 1504,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Columbia University",
+          "url": "https://projects.mcah.columbia.edu/arthumanities/pdfs/arthum_michel_reader.pdf",
+          "claim": "David unveiled in Florence September 8, 1504.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1504 Florentine date is Julian; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-09:2": {
       "year": 1828,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Yasnaya Polyana Museum",
+          "url": "https://www.ypmuseum.ru/event/1985?lang=en",
+          "claim": "Tolstoy birthday August 28 Old Style / September 9 Gregorian.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/arts/culture-magazines/tolstoy-leo",
+          "claim": "Born September 9, 1828 at Yasnaya Polyana, Tula province.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-10:2": {
       "year": 1846,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Archives",
+          "url": "https://www.archives.gov/files/historical-docs/doc-content/images/sewing-machine-patent-e-howe.pdf",
+          "claim": "Elias Howe sewing machine patent September 10, 1846.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-11:2": {
       "year": 1297,
@@ -4720,38 +5274,145 @@
     },
     "history:09-12:2": {
       "year": 1940,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "French Ministry of Culture",
+          "url": "https://archeologie.culture.gouv.fr/lascaux/en/four-discoverers",
+          "claim": "Four boys found cave September 12, 1940.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "French Ministry of Culture",
+          "url": "https://www.culture.gouv.fr/regions/drac-nouvelle-aquitaine/actualites/la-grotte-de-lascaux-nous-emerveille-depuis-80-ans",
+          "claim": "Gives dates 18,000–20,000 years.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Source dates paintings to roughly 18,000–20,000 years, rather than precisely 17,000; use prehistoric or range.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-13:2": {
       "year": 1916,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "British Council",
+          "url": "https://learnenglishteens.britishcouncil.org/study-break/magazine-zone/roald-dahl",
+          "claim": "Roald Dahl born Wales September 13, 1916; Charlie and the Chocolate Factory.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-14:2": {
       "year": 1752,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Calendar Act transcription",
+          "url": "https://www.walkinthelight.ca/thecalendaract.htm",
+          "claim": "British calendar moved from September 2 to September 14, 1752.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-15:2": {
       "year": 1830,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "London and North Western Railway Society",
+          "url": "https://lnwrs.org.uk/liverpool-manchester-railway",
+          "claim": "September 15, 1830 railway opening; Wapping goods branch was cable-hauled.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Steam-only claim needs scope restricted to intercity main line; the Wapping goods branch used cable haulage.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-16:2": {
       "year": 1908,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "General Motors",
+          "url": "https://www.gm.com/heritage/durant",
+          "claim": "General Motors founded September 16, 1908.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-17:2": {
       "year": 1630,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "City of Boston Archives",
+          "url": "https://www.cityofboston.gov/Images_Documents/Guide%20to%20the%20Town%20of%20Boston%20records_tcm3-20743.pdf",
+          "claim": "Settlement named Boston September 7, 1630 Old Style; city incorporated 1822.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "City of Boston",
+          "url": "https://content.boston.gov/departments/tourism-sports-and-entertainment/symbols-city-boston",
+          "claim": "Commemoration September 17.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Boston naming occurred September 7 Old Style / September 17 Gregorian, 1630; city incorporation occurred in 1822.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-18:2": {
       "year": 1931,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "National Diet Library Japan",
+          "url": "https://www.ndl.go.jp/modern/e/cha4/description01.html",
+          "claim": "September 18, 1931 Mukden railway explosion and Japanese expansion.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-19:2": {
       "year": 1991,
@@ -4782,38 +5443,154 @@
     },
     "history:09-20:2": {
       "year": 1946,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Festival de Cannes",
+          "url": "https://www.festival-cannes.com/en/the-festival/the-history-of-the-festival/",
+          "claim": "First Cannes Film Festival opened September 20, 1946.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-21:2": {
       "year": 1866,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "New Mexico Museum of Space History",
+          "url": "https://nmspacemuseum.org/inductee/herbert-george-wells/",
+          "claim": "H. G. Wells born Bromley September 21, 1866; wrote The Time Machine.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-22:2": {
       "year": 1791,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Royal Institution",
+          "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-research-and-work",
+          "claim": "Faraday born September 22, 1791 Newington Butts, son of blacksmith.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Royal Institution",
+          "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867",
+          "claim": "Faraday discovered electromagnetic induction.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-23:2": {
       "year": 1889,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Nintendo",
+          "url": "https://www.nintendo.co.jp/ir/pdf/2018/breport_m1809.pdf",
+          "claim": "Nintendo business founded September 23, 1889.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Nintendo",
+          "url": "https://www.nintendo.co.jp/corporate/en/history/index.html",
+          "claim": "Manufacture of hanafuda cards in Kyoto in 1889.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-24:2": {
       "year": 1896,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "National Endowment for the Arts",
+          "url": "https://www.arts.gov/sites/default/files/ReaderResources-GreatGatsby.pdf",
+          "claim": "Fitzgerald born St Paul September 24, 1896; wrote The Great Gatsby.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-25:2": {
       "year": 1066,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "English Heritage",
+          "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
+          "claim": "Stamford Bridge September 25, 1066; Hastings October 14.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Bayeux Museum",
+          "url": "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/discover-the-bayeux-tapestry/the_battle_of_hastings/",
+          "claim": "Harold defeated at Hastings and died.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1066 battle date is Julian; label in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-26:2": {
       "year": 1580,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "ANU Press",
+          "url": "https://press-files.anu.edu.au/downloads/press/p66561/html/ch09s09.html",
+          "claim": "Golden Hind reached Plymouth September 26, 1580 after circumnavigation.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "England used Julian calendar in 1580; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-27:2": {
       "year": 1905,
@@ -4822,18 +5599,65 @@
     },
     "history:09-28:2": {
       "year": 1895,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Institut Pasteur",
+          "url": "https://www.pasteur.fr/en/our-research/sharing-knowledge/pasteur-museum/history-pasteur-museum",
+          "claim": "Pasteur died September 28, 1895 near Paris.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-29:2": {
       "year": 1758,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "National Museum of the Royal Navy",
+          "url": "https://www.royalnavymuseums.org.uk/news/trafalgar-day-vice-admiral-lord-horatio-nelson",
+          "claim": "Nelson born Norfolk September 29, 1758.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-30:2": {
       "year": 1938,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Harvard Nuremberg trial transcripts",
+          "url": "https://nuremberg.law.harvard.edu/transcripts/7?seq=813",
+          "claim": "Munich Agreement signed early September 30, 1938 by four powers, Sudetenland.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US Holocaust Memorial Museum",
+          "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1933-1938/munich-agreement",
+          "claim": "Agreement signed September 29–30, 1938.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28",
+      "notes": "Some treaty documents are dated September 29; Nuremberg testimony specifies signing after midnight September 30."
     },
     "history:10-01:2": {
       "year": 1908,
@@ -5210,12 +6034,22 @@
     },
     "history:10-20:2": {
       "year": 1818,
-      "status": "pending",
+      "status": "revision_required",
       "sources": [
         {
-          "publisher": "North Dakota Geological Survey",
-          "url": "https://www.dmr.nd.gov/ndgs/ndnotes/Boundaries/",
-          "claim": "Convention of 1818 and 49th parallel border segment.",
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/law/2026/04/a-brief-legislative-history-of-the-u-s-canadian-border/",
+          "claim": "Convention signed October 20, 1818 fixed 49th parallel Lake of the Woods to Rockies.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "International Boundary Commission",
+          "url": "https://www.internationalboundarycommission.org/en/about/history.php",
+          "claim": "Boundary west of Rockies remained undecided.",
           "sourceType": "official",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -5223,7 +6057,7 @@
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Source describes border segment from Lake of the Woods to the Rockies; check whether 'much of western border' adequately describes the historical extent.",
+      "notes": "Specify Lake of the Woods to Rockies; western boundary to Pacific settled later.",
       "checkedAt": "2026-11-28"
     },
     "history:10-21:2": {
@@ -6055,13 +6889,48 @@
     },
     "history:12-01:2": {
       "year": 1913,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Library of Congress",
+          "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+          "claim": "Moving assembly line October 1913 and later improvement.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling",
+          "claim": "Dates installation December 1, 1913.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources differ on date moving assembly began, October versus December 1, 1913; 93-minute time was achieved after refinements.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-02:2": {
       "year": 1804,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Fondation Napoléon",
+          "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-coronation-of-napoleon-i/",
+          "claim": "Napoleon crowned himself Notre Dame Paris December 2, 1804 with pope present.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-03:2": {
       "year": 1992,
@@ -6083,113 +6952,462 @@
     },
     "history:12-04:2": {
       "year": 1791,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/67009-oldest-sunday-newspaper",
+          "claim": "The Observer started December 4, 1791; oldest Sunday newspaper.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-05:2": {
       "year": 1791,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mozarteum",
+          "url": "https://mozarteum.at/en/press_release/on-the-230th-anniversary-of-wolfgang-amade-mozarts-death-on-5-december",
+          "claim": "Mozart died Vienna December 5, 1791 leaving Requiem unfinished.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Austrian National Tourist Office",
+          "url": "https://www.austria.info/en-us/profiles/wolfgang-amadeus-mozart/",
+          "claim": "Died aged 35.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-06:2": {
       "year": 1240,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Slavonic and East European Review",
+          "url": "https://www.academia.edu/28963236/The_Mongolian_Capture_of_Kiev_The_Two_Dates_in_Slavonic_and_East_European_Review_2016_vol_94_no_4_pp_702-714",
+          "claim": "Discusses competing dates; argues for December 6.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Kiev siege sources disagree between November 19 and December 6, 1240, Julian dates.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-07:2": {
       "year": 1787,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Delaware Public Archives",
+          "url": "https://archives.delaware.gov/document/ratification-document/",
+          "claim": "Ratification document signed December 7, 1787.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Delaware Public Archives",
+          "url": "https://archivesfiles.delaware.gov/ebooks/Delaware_Tercentenary_Publications.pdf",
+          "claim": "States vote was December 6, signing December 7.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "State archives distinguish December 6 vote from December 7 signing of ratification document.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-08:2": {
       "year": 1980,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/December-8/john-lennon-shot",
+          "claim": "Lennon shot outside New York home December 8, 1980, aged 40.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-09:2": {
       "year": 1608,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Christ's College Cambridge",
+          "url": "https://www.christs.cam.ac.uk/john-milton-1608-74",
+          "claim": "Milton born London December 9, 1608.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Loughborough University",
+          "url": "https://www.lboro.ac.uk/subjects/english/undergraduate/study-guides/paradise-lost/",
+          "claim": "Milton dictated much of Paradise Lost while blind.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "England used Julian calendar in 1608; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-10:2": {
       "year": 1815,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NIST",
+          "url": "https://www.nist.gov/blogs/taking-measure/ada-lovelace-worlds-first-computer-programmer-who-predicted-artificial",
+          "claim": "Lovelace born London December 10, 1815.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "UNESCO",
+          "url": "https://www.unesco.org/en/virtual-science-museum/women-science/ada-lovelace?hub=196669",
+          "claim": "Her Analytical Engine algorithm regarded as first published computer program.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-11:2": {
       "year": 1936,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Royal Household",
+          "url": "https://www.royal.uk/edward-viii",
+          "claim": "Signed abdication instrument December 10, effective December 11, 1936.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Edward signed instrument December 10, abdication took effect December 11; clarify.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-12:2": {
       "year": 1821,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Larousse",
+          "url": "https://www.larousse.fr/encyclopedie/personnage/Gustave_Flaubert/119630",
+          "claim": "Flaubert born Rouen December 12, 1821.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Association des Amis de Flaubert et de Maupassant",
+          "url": "https://www.amis-flaubert-maupassant.fr/gustave-flaubert/biographie/",
+          "claim": "Author of Madame Bovary.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-13:2": {
       "year": 1937,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "State Council of China",
+          "url": "https://english.www.gov.cn/english.www.gov.cn/news/topnews/202212/13/content_WS6397f285c6d0a757729e467f.html",
+          "claim": "Japanese troops captured Nanjing December 13, 1937; national memorial day.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-14:2": {
       "year": 1799,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mount Vernon",
+          "url": "https://www.mountvernon.org/george-washington/death",
+          "claim": "Washington died Mount Vernon Virginia December 14, 1799.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-15:2": {
       "year": 1939,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "New Georgia Encyclopedia",
+          "url": "https://www.georgiaencyclopedia.org/articles/arts-culture/gone-with-the-wind-film/",
+          "claim": "Gone with the Wind premiered Atlanta December 15, 1939.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-16:2": {
       "year": 1775,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Jane Austen's House",
+          "url": "https://janeaustens.house/jane-austen/timeline/",
+          "claim": "Austen born Steventon Hampshire December 16, 1775.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-17:2": {
       "year": 1790,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/maps/2021/02/excavating-early-archaeology-preserving-the-calendar-stone/",
+          "claim": "Aztec Sun Stone discovered Mexico City December 17, 1790.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-18:2": {
       "year": 1978,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "People's Daily",
+          "url": "https://cpc.people.com.cn/GB/33837/2535013.html",
+          "claim": "Third Plenum opened Beijing December 18, 1978.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Supreme People's Court",
+          "url": "https://www.court.gov.cn/xinshidai/xiangqing/310941.html",
+          "claim": "Reform and opening decision.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-19:2": {
       "year": 1972,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://science.nasa.gov/resource/apollo-17-splashdown/",
+          "claim": "Apollo 17 returned December 19, 1972.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/missions/apollo/apollo-17-mission-details/",
+          "claim": "Last human lunar landing mission to date.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-20:2": {
       "year": 1946,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Marin Theatre",
+          "url": "https://www.marintheatre.org/news-details/157",
+          "claim": "It's a Wonderful Life premiered New York December 20, 1946.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-21:2": {
       "year": 1968,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://science.nasa.gov/resource/apollo-8-first-humans-to-leave-earth-orbit/",
+          "claim": "Apollo 8 launched December 21, 1968; first humans to orbit Moon.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-22:2": {
       "year": 1808,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Eastman School of Music",
+          "url": "https://www.esm.rochester.edu/beethoven/orchestra-discussions/",
+          "claim": "Beethoven Fifth and Sixth premiered Vienna December 22, 1808.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-23:2": {
       "year": 1823,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/december-23/a-visit-from-st-nicholas-poem-first-published",
+          "claim": "Poem anonymously published in Troy New York December 23, 1823 and shaped Santa image.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-24:2": {
       "year": 1968,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/image-article/forty-fifth-anniversary-of-earthrise-image/",
+          "claim": "Earthrise photograph from Apollo 8 December 24, 1968.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-25:2": {
       "year": 800,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Deutschlandmuseum",
+          "url": "https://www.deutschlandmuseum.de/en/history/calendar/800-12-25-coronation-of-charlemagne/",
+          "claim": "Charlemagne crowned by pope in Rome December 25, 800.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Metropolitan Museum of Art",
+          "url": "https://artistproject.metmuseum.org/toah/ht/06/eust.html",
+          "claim": "Coronation in St Peter's Rome.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "800 date is Julian; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-26:2": {
       "year": 1776,
@@ -6220,28 +7438,91 @@
     },
     "history:12-27:2": {
       "year": 1571,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "UCAR High Altitude Observatory",
+          "url": "https://www2.hao.ucar.edu/education/scientists/johannes-kepler-1571-1630",
+          "claim": "Kepler born Weil December 27, 1571; three planetary laws.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Birth date predates calendar reform; label Julian.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-28:2": {
       "year": 1612,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Scientific American",
+          "url": "https://www.wkbpic.com/wkbx/SA/1980/1980-12-01.pdf",
+          "claim": "Galileo recorded Neptune near Jupiter December 28, 1612, mistaking it for a star.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-29:2": {
       "year": 1170,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Canterbury Cathedral",
+          "url": "https://www.canterbury-cathedral.org/our-story/",
+          "claim": "Archbishop Becket murdered in cathedral December 29, 1170.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1170 date is Julian; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-30:2": {
       "year": 1865,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Penguin Random House",
+          "url": "https://www.penguinrandomhouse.com/authors/15786/rudyard-kipling/",
+          "claim": "Kipling born Bombay December 30, 1865; author of The Jungle Book.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-31:2": {
       "year": 1600,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "British Library catalogue via AM",
+          "url": "https://www.amresearchskills.amdigital.co.uk/Documents/Detail/copy-letters-patent-of-elizabeth-i-granting-to-the-earl-of-cumberland-and-215-others-the-power-to-form-a-corporate-body-to-be-called-the-governor-and-company-of-merchants-of-london-trading-into-the-east-indies-and-naming-thomas-smith-the-first-governor/8937060",
+          "claim": "Catalogue describes East India Company charter of December 31, 1600; full manuscript restricted.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1600 date in England is Julian; label both languages.",
+      "checkedAt": "2026-11-28"
     }
   },
   "sourceFieldDefinitions": {
