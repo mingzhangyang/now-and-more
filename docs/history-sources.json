@@ -73,8 +73,30 @@
     },
     "history:01-06:2": {
       "year": 1884,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mendel University",
+          "url": "https://mendelzije.mendelu.cz/en/g-j-mendel",
+          "claim": "Mendel died in Brno on January 6, 1884; pea research.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Mendel genetics manuscript",
+          "url": "https://www.mendel-genetics.cz/en/about-the-manuscript/?lang=en",
+          "claim": "Pea hybridisation experiments and rediscovery in 1900.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-07:2": {
       "year": 1927,
@@ -158,8 +180,30 @@
     },
     "history:01-10:2": {
       "year": 1920,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "United Nations Geneva",
+          "url": "https://www.ungeneva.org/en/about/league-of-nations/background",
+          "claim": "Treaty of Versailles entered into force and League began activity January 10, 1920.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "United Nations Geneva",
+          "url": "https://www.ungeneva.org/en/about/league-of-nations/overview",
+          "claim": "League was first intergovernmental organisation with mission of cooperation, peace and security.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-11:2": {
       "year": 1787,
@@ -200,8 +244,30 @@
     },
     "history:01-14:2": {
       "year": 1784,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US treaty collection",
+          "url": "https://tile.loc.gov/storage-services/service/ll/lltreaties/lltreaties-ustbv012/lltreaties-ustbv012.pdf",
+          "claim": "Treaty ratified January 14, 1784 and entered into force May 12.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Library of Congress",
+          "url": "https://www.loc.gov/item/today-in-history/january-14/",
+          "claim": "Congress ratified the Paris treaty ending the Revolutionary War.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-15:2": {
       "year": 1759,
@@ -225,8 +291,30 @@
     },
     "history:01-19:2": {
       "year": 1736,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Science Museum",
+          "url": "https://blog.sciencemuseum.org.uk/james-watt-high-street-fashion/",
+          "claim": "Born Greenock January 19 Old Style, January 30 New Style, 1736.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/people/ap24508/watt-james",
+          "claim": "Watt's steam engine improvements and industrial revolution.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-20:2": {
       "year": 1265,
@@ -273,8 +361,30 @@
     },
     "history:01-24:2": {
       "year": 1984,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "The Observer",
+          "url": "https://archives.nd.edu/Observer/v18/1984-01-24_v18_073.pdf",
+          "claim": "Contemporary report on January 24 launch, graphical interface and mouse.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/graphical-user-interface",
+          "claim": "Macintosh and wider use of graphical interfaces.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-25:2": {
       "year": 1924,
@@ -326,8 +436,21 @@
     },
     "history:01-30:2": {
       "year": 1649,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "UK Parliament",
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/collections/deathwarrant/",
+          "claim": "Execution outside Whitehall January 30, 1649.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Execution occurred under Julian calendar; mark date explicitly in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-31:2": {
       "year": 1797,
@@ -524,8 +647,31 @@
     },
     "history:02-23:2": {
       "year": 1685,
-      "status": "corrected",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Czech Handel Society",
+          "url": "https://www.haendel.cz/egfh300_17250223.php?prn=1",
+          "claim": "States February 23, 1685 Julian corresponds to March 5 Gregorian.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "New Jersey Symphony",
+          "url": "https://www.njsymphony.org/program_notes/detail/program-notes---handel-s-messiah",
+          "claim": "Birth date and Messiah composition; calendar interpretation not specified.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Conflicting calendar interpretations for Handel's birth: Czech Handel Society gives February 23 Julian = March 5 Gregorian; further primary research needed.",
+      "checkedAt": "2026-11-28"
     },
     "history:02-24:2": {
       "year": 1786,
@@ -554,8 +700,20 @@
     },
     "history:02-29:2": {
       "year": 1792,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Paris Opera",
+          "url": "https://www.operadeparis.fr/en/artists/gioacchino-rossini",
+          "claim": "Rossini born February 29, 1792 in Pesaro; composer of The Barber of Seville.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:03-01:2": {
       "year": 1781,
@@ -594,8 +752,20 @@
     },
     "history:03-08:2": {
       "year": 1917,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Marx Memorial Library",
+          "url": "https://www.marx-memorial-library.org.uk/node/895",
+          "claim": "Petrograd women on International Women's Day strike and march February 23 Julian/March 8 Gregorian, starting revolution.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:03-09:2": {
       "year": 1959,
@@ -647,8 +817,30 @@
     },
     "history:03-14:2": {
       "year": 1883,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Marxists Internet Archive",
+          "url": "https://www.marxists.org/archive/marx/works/1883/death/dersoz1.htm",
+          "claim": "Contemporary account: death March 14, burial at Highgate March 17.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx",
+          "claim": "Death in London and burial at Highgate.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:03-15:2": {
       "year": 1493,
@@ -717,8 +909,20 @@
     },
     "history:03-23:2": {
       "year": 1857,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Otis",
+          "url": "https://www.otis.com/en-EG/our-company/history",
+          "claim": "Haughwout department store opened March 23, 1857 in New York with Otis passenger elevator.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:03-24:2": {
       "year": 1603,
@@ -818,8 +1022,20 @@
     },
     "history:03-29:2": {
       "year": 1867,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "UK Parliament",
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/collections1/parliament-and-canada/british-north-america-act-1867/",
+          "claim": "British North America Act received royal assent March 29, 1867, providing for Canadian Confederation.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:03-30:2": {
       "year": 1853,
@@ -954,8 +1170,31 @@
     },
     "history:04-20:2": {
       "year": 1862,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "CooksInfo",
+          "url": "https://www.cooksinfo.com/anniversary-of-first-pasteurisation-test",
+          "claim": "Describes April 20, 1862 experiment and cites a Pasteur biography.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "René Vallery-Radot, La vie de Pasteur",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/La_vie_de_Pasteur_%28IA_b2485590x%29.pdf",
+          "claim": "French biography places presentation of blood and urine experiment on April 20, 1863.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "French biography dates the experiment's presentation to April 20, 1863, while some English accounts give 1862. Its purpose concerns putrefaction and sterile air, not clearly heat reducing microbes. Seek original report before replacement.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-21:2": {
       "year": 1836,
@@ -989,8 +1228,31 @@
     },
     "history:04-27:2": {
       "year": 1667,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "British Library",
+          "url": "https://searcharchives.bl.uk/catalog/032-002095478",
+          "claim": "Milton's Paradise Lost contract dated April 27, 1667.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Trinity College Cambridge",
+          "url": "https://archives.trin.cam.ac.uk/index.php/informationobject/browse?media=print&names=78428&sf_culture=nl&sort=alphabetic&sortDir=desc&topLod=0&view=table",
+          "claim": "Contract calls for £5 and conditional subsequent payments.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources support contract date and payment, but English date is Julian; add calendar label in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-28:2": {
       "year": 1789,
@@ -1090,8 +1352,30 @@
     },
     "history:05-12:2": {
       "year": 2008,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Geological Survey",
+          "url": "https://www.usgs.gov/media/images/damage-2008-great-sichuan-earthquake-china",
+          "claim": "Wenchuan earthquake date and CEA/USGS magnitudes.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US Geological Survey",
+          "url": "https://earthquake.usgs.gov/product/poster/20080512/us/1462204882306/poster.pdf",
+          "claim": "Earthquake May 12, 2008; 69,185 deaths.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:05-13:2": {
       "year": 1787,
@@ -1105,8 +1389,20 @@
     },
     "history:05-15:2": {
       "year": 1940,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "McDonald's",
+          "url": "https://www.mcdonalds.com/us/en-us/faq/when-was-mcdonalds-founded.html",
+          "claim": "McDonald brothers opened first McDonald's May 15, 1940 in San Bernardino.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:05-16:2": {
       "year": 1960,
@@ -1115,8 +1411,20 @@
     },
     "history:05-17:2": {
       "year": 1792,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NYSE",
+          "url": "https://www.nyse.com/history-of-nyse",
+          "claim": "24 brokers signed the Buttonwood Agreement on May 17, 1792, origin of the exchange.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:05-18:2": {
       "year": 1872,
@@ -1202,8 +1510,30 @@
     },
     "history:06-01:2": {
       "year": 1869,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Census Bureau",
+          "url": "https://www.census.gov/about/history/stories/monthly/2017/november-2017.html",
+          "claim": "First Edison patent, June 1, 1869, electric vote recorder.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/teachers/2024/01/inventions-and-innovations-thomas-edison-and-learning-through-failure/",
+          "claim": "Legislators did not adopt the vote recorder.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-02:2": {
       "year": 1896,
@@ -1242,8 +1572,20 @@
     },
     "history:06-09:2": {
       "year": 1928,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Australian Transport Safety Bureau",
+          "url": "https://www.atsb.gov.au/news/2022/first-trans-pacific-flight",
+          "claim": "Four crew completed first transpacific flight upon landing at Brisbane June 9, 1928.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-10:2": {
       "year": 1935,
@@ -1267,8 +1609,30 @@
     },
     "history:06-14:2": {
       "year": 1951,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Census Bureau",
+          "url": "https://www.census.gov/about/history/bureau-history/census-innovations/technology/univac-i.html",
+          "claim": "UNIVAC I dedication June 14, 1951, Philadelphia, for Census Bureau.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US Census Bureau",
+          "url": "https://www.census.gov/about/history/bureau-history/census-innovations/faq.html",
+          "claim": "UNIVAC and early commercial computers.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-15:2": {
       "year": 1844,
@@ -1302,8 +1666,20 @@
     },
     "history:06-21:2": {
       "year": 1788,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Archives",
+          "url": "https://www.archives.gov/founding-docs/constitution-q-and-a",
+          "claim": "New Hampshire ninth state to ratify June 21, 1788; threshold for Constitution's establishment.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-22:2": {
       "year": 1633,
@@ -1337,8 +1713,20 @@
     },
     "history:06-28:2": {
       "year": 1919,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US government treaty text",
+          "url": "https://www.census.gov/history/pdf/treaty_of_versailles-112018.pdf",
+          "claim": "Treaty signed June 28, 1919 and entered into force January 10, 1920.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:06-29:2": {
       "year": 1900,
@@ -1512,8 +1900,20 @@
     },
     "history:08-02:2": {
       "year": 1922,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "IEEE Communications Society",
+          "url": "https://www.comsoc.org/node/18921",
+          "claim": "Bell died August 2, 1922; telephone service paused in the US and Canada for a minute at August 4 funeral.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:08-03:2": {
       "year": 1958,
@@ -1567,8 +1967,31 @@
     },
     "history:08-13:2": {
       "year": 1913,
-      "status": "corrected",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Sheffield City Archives",
+          "url": "https://www.sheffield.gov.uk/sites/default/files/docs/libraries-and-archives/archives-and-local-studies/research/Stainless-Steel-and-Harry-Brearley-v-1-1--PDF--578-KB-.pdf",
+          "claim": "Records August 13, 1913 for Brearley's stainless steel.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Brearley",
+          "claim": "Reports an alternate August 20 date attributed to American Society for Metals.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Competing accounts date the same steel melt to August 13 and August 20; check primary records before verification.",
+      "checkedAt": "2026-11-28"
     },
     "history:08-14:2": {
       "year": 1959,
@@ -1597,8 +2020,31 @@
     },
     "history:08-19:2": {
       "year": 1839,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Metropolitan Museum of Art",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Inventing_a_New_Art_The_Metropolitan_Museum_of_Art_Bulletin_v_56_no_4_Spring_1999.pdf",
+          "claim": "Public disclosure August 19, 1839, French government and English patent exception.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Patent transcription",
+          "url": "https://www.cdags.org/cdags_resources/engdagpatent.pdf",
+          "claim": "Patent lists England, Wales, Berwick and overseas territories.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Patent territory was England, Wales, Berwick and overseas colonies, not all Britain. Narrow bilingual wording before verification.",
+      "checkedAt": "2026-11-28"
     },
     "history:08-20:2": {
       "year": 1968,
@@ -1677,8 +2123,20 @@
     },
     "history:09-04:2": {
       "year": 1882,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Smithsonian National Museum of American History",
+          "url": "https://www.americanhistory.si.edu/lighting/scripts/s19c.htm",
+          "claim": "Edison's Pearl Street central station opened September 4, 1882.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-05:2": {
       "year": 1882,
@@ -1687,8 +2145,20 @@
     },
     "history:09-06:2": {
       "year": 1620,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "New England Historic Genealogical Society",
+          "url": "https://vitabrevis.americanancestors.org/2020/07/mayflower-myths-2020",
+          "claim": "Mayflower departed Plymouth September 6 Julian / September 16 Gregorian, 1620.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-07:2": {
       "year": 1940,
@@ -1712,8 +2182,21 @@
     },
     "history:09-11:2": {
       "year": 1297,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Historic Environment Scotland",
+          "url": "https://portal.historicenvironment.scot/apex/f?p=1505:300:::::VIEWTYPE,VIEWREF:designation,BTL28",
+          "claim": "Battle date and Scottish victory under Wallace and Moray.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1297 predates Gregorian calendar; mark Julian date explicitly in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:09-12:2": {
       "year": 1940,
@@ -1752,8 +2235,30 @@
     },
     "history:09-19:2": {
       "year": 1991,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "South Tyrol Museum of Archaeology",
+          "url": "https://www.iceman.it/en/oetzi/the-discovery",
+          "claim": "Two hikers discovered Ötzi September 19, 1991 in the Alps.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "South Tyrol Museum of Archaeology",
+          "url": "https://www.iceman.it/en/oetzi/the-iceman",
+          "claim": "Ötzi lived approximately 5,300 years ago.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:09-20:2": {
       "year": 1946,
@@ -1887,8 +2392,20 @@
     },
     "history:10-16:2": {
       "year": 1846,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Russell Museum",
+          "url": "https://www.russellmuseum.org/the-ether-dome/",
+          "claim": "Public demonstration of ether anaesthesia in surgery at Massachusetts General Hospital October 16, 1846.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-17:2": {
       "year": 1931,
@@ -2015,8 +2532,30 @@
     },
     "history:11-06:2": {
       "year": 1869,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "University of Pennsylvania Archives",
+          "url": "https://archives.upenn.edu/exhibits/penn-history/football/",
+          "claim": "Rutgers and Princeton first intercollegiate game November 6, 1869 and soccer-like rules.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Princeton Athletics",
+          "url": "https://goprincetontigers.com/news/2019/11/6/as-princeton-football-turns-150-a-look-back-at-the-first-college-football-game",
+          "claim": "First Rutgers–Princeton intercollegiate game, November 6, 1869.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:11-07:2": {
       "year": 1867,
@@ -2110,8 +2649,30 @@
     },
     "history:11-25:2": {
       "year": 1952,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "The Mousetrap",
+          "url": "https://themousetrap.com/about/",
+          "claim": "London opening November 25, 1952; longest-running play.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/november-25/mousetrap-opens-in-london",
+          "claim": "London premiere and COVID interruption.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:11-26:2": {
       "year": 1789,
@@ -2150,8 +2711,21 @@
     },
     "history:12-03:2": {
       "year": 1992,
-      "status": "corrected",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Vodafone",
+          "url": "https://www.vodafone.co.uk/newscentre/our-network/merry-christmas-the-30th-anniversary-of-the-first-text-message/",
+          "claim": "Discusses 1992 message and an earlier test, and identifies Papworth's employer as a supplier.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Vodafone describes an earlier test message and Papworth as supplier rather than colleague; narrow the first-SMS claim and verify wording.",
+      "checkedAt": "2026-11-28"
     },
     "history:12-04:2": {
       "year": 1791,
@@ -2265,8 +2839,30 @@
     },
     "history:12-26:2": {
       "year": 1776,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Pennsylvania Department of Conservation and Natural Resources",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/washington-crossing-historic-park/history",
+          "claim": "December 26 surprise attack and victory at Trenton.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Delaware River Basin Commission",
+          "url": "https://nj.gov/drbc/public/outreach/crossing.html",
+          "claim": "Crossing on the night of December 25–26 and attack on Trenton.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:12-27:2": {
       "year": 1571,
