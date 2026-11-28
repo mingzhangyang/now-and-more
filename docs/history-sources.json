@@ -3951,7 +3951,7 @@
           "provenance": "direct_fetch"
         }
       ],
-      "notes": "Catalog identifies 1889 first issue and July 8 as beginning of collection coverage, but does not directly establish New York or first-issue date; further source needed.",
+      "notes": "Rechecked the WSJ 130th-anniversary supplement: the editor's note (p. S2) identifies the first edition as published 130 years earlier from lower Manhattan, and p. S14 explicitly dates the debut to July 8, 1889. The earlier catalog-only date and location gaps are resolved.",
       "checkedAt": "2026-11-28"
     },
     "history:07-09:2": {
@@ -4066,9 +4066,19 @@
           "accessCheckedAt": "2026-11-28",
           "evidenceStatus": "direct",
           "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "HISTORY",
+          "url": "https://www.history.com/this-day-in-history/july-13/charlotte-corday-assassinates-marat",
+          "claim": "French revolutionary leader Jean-Paul Marat was stabbed to death in his bath by Charlotte Corday on July 13, 1793.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
         }
       ],
-      "notes": "Date, bathtub and killer supported, but source does not explicitly state stabbing; seek source for method.",
+      "notes": "Rechecked Sotheby's lot 91 description: it explicitly identifies the fatal stabbing by Charlotte Corday in Marat's bath on July 13, 1793. The earlier gap about the method is resolved; HISTORY also identifies Marat as a French revolutionary leader.",
       "checkedAt": "2026-11-28"
     },
     "history:07-14:2": {

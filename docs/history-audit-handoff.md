@@ -10,9 +10,20 @@
 | verified | 262 | 日期和每个实质说法都有可访问、直接支持的来源 |
 | corrected | 6 | 早先的核查改过文字，但没有留下来源，**不等于已核实** |
 | uncertain | 20 | 详见索引，含历法、日期冲突和来源无法重开 |
-| revision_required | 78 | 详见索引；需修正文案或继续查证，尚未修改网站 |\n| pending | 0 | 还没有可追溯的证据 |
+| revision_required | 78 | 详见索引；需修正文案或继续查证，尚未修改网站 |
+| pending | 0 | 还没有可追溯的证据 |
 
-最新一轮：逐条检索剩余 90 条 pending，其中 61 条 verified、23 条 revision_required、6 条 uncertain；无条目保留 pending。这不意味着全部事实都已核实：索引中仍有 78 条需修订、20 条存疑及 6 条旧 corrected 需补证据。网站内容尚未按审计结果修改。\n\n上一轮：并行核查 120 条此前未检索的 pending，其中 82 条 verified、28 条 revision_required、6 条 uncertain、4 条仍 pending 并记录部分证据。独立复核发现 01-15 原 PDF 无法读取，已记录限制并补充可访问的博物馆来源。当前索引 verified 201、revision_required 55、uncertain 14、corrected 6、pending 90。条目内容尚未修改。\n\n上一轮：分四组核查 101 条原 pending，97 条转为 verified、uncertain 或 revision_required，4 条仅找到部分证据，仍为 pending；证据和缺口逐条记录于索引。另独立抽查既有 verified，将 01-14 降为 uncertain（来源本轮不可读取），修复 01-24、06-28 的来源并补强 10-16。当前 verified 119，revision_required 27，uncertain 8，corrected 6，pending 206。核查结果涉及当前卡片问题，但本轮未改站点内容。\n\n上轮：并行核查补充了 27 条 verified（含 01-07），对六条需修订和两条存疑记录保存了证据，具体以索引为准。01-07 的首次商用服务及初始费率已有国会图书馆与 AT&T 材料支持。\n\n此前续核：02-04 补华盛顿故居机构来源，确认全票和唯一性（选举人 2 月 4 日投票，国会 4 月 6 日计票）；01-03 由托尔金遗产管理机构传记核实。\n\n已经做完的：
+最新一轮：逐条检索剩余 90 条 pending，其中 61 条 verified、23 条 revision_required、6 条 uncertain；无条目保留 pending。这不意味着全部事实都已核实：索引中仍有 78 条需修订、20 条存疑及 6 条旧 corrected 需补证据。网站内容尚未按审计结果修改。
+
+上一轮：并行核查 120 条此前未检索的 pending，其中 82 条 verified、28 条 revision_required、6 条 uncertain、4 条仍 pending 并记录部分证据。独立复核发现 01-15 原 PDF 无法读取，已记录限制并补充可访问的博物馆来源。当前索引 verified 201、revision_required 55、uncertain 14、corrected 6、pending 90。条目内容尚未修改。
+
+上一轮：分四组核查 101 条原 pending，97 条转为 verified、uncertain 或 revision_required，4 条仅找到部分证据，仍为 pending；证据和缺口逐条记录于索引。另独立抽查既有 verified，将 01-14 降为 uncertain（来源本轮不可读取），修复 01-24、06-28 的来源并补强 10-16。当前 verified 119，revision_required 27，uncertain 8，corrected 6，pending 206。核查结果涉及当前卡片问题，但本轮未改站点内容。
+
+上轮：并行核查补充了 27 条 verified（含 01-07），对六条需修订和两条存疑记录保存了证据，具体以索引为准。01-07 的首次商用服务及初始费率已有国会图书馆与 AT&T 材料支持。
+
+此前续核：02-04 补华盛顿故居机构来源，确认全票和唯一性（选举人 2 月 4 日投票，国会 4 月 6 日计票）；01-03 由托尔金遗产管理机构传记核实。
+
+已经做完的：
 
 1. 2026-11-28 之前，6 次内容修正共改了 55 条（PR #16 中的 91e03e4 … be647d4）。
 2. 本轮处理完了 8 条 uncertain：
@@ -64,7 +75,7 @@
    ```
 
    `*` 表示上轮状态为 corrected，现已过时。名单由关键词正则生成，只用来排优先级。
-4. **其余 pending**：多为出生、逝世、开幕等，风险较低，逐月推进即可。
+4. **pending 初筛已完成**：当前为 0，无剩余 pending 待初筛。
 5. **升级来源（可选）**：把只有维基来源的 verified 条目换成原始或机构来源，比如 03-30 梵高可以补梵高博物馆的出处。
 6. **PR #16 里其余新增内容还没有做同样的事实核查**：诗（英文 +185、中文 +112）、MATH、SCIENCE、LAND、ART、TALES。建议每个池子先抽查 10–20 条；错误率高的，再仿照这里建索引。
 
