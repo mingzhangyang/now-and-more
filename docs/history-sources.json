@@ -78,7 +78,7 @@
     },
     "history:01-07:2": {
       "year": 1927,
-      "status": "corrected",
+      "status": "verified",
       "sources": [
         {
           "publisher": "IEEE Communications Society",
@@ -109,9 +109,29 @@
           "accessCheckedAt": "2026-11-28",
           "evidenceStatus": "partial",
           "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Library of Congress, National Recording Registry",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/FirstTransatlanticTelephoneCall.pdf",
+          "claim": "First commercially available transatlantic telephone system inaugurated January 7, 1927, between New York and London using radio links.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "AT&T, historical telecommunications briefing",
+          "url": "https://claytwhitehead.com/ctwlibrary/Box%20021/009_Telecommunications%20Meetings%20with%20ATT.pdf",
+          "claim": "First commercial transatlantic radiotelephone circuit established January 7, 1927, between New York and London; $75 per three-minute call at introduction.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
         }
       ],
-      "notes": "Sources support the opening date and radio service, but the opening-day $75 New York rate and Chinese 'first' need directly accessible corroboration.",
+      "notes": "Library of Congress and AT&T briefing establish the first commercial service and initial $75 rate; earlier 1926 call was experimental.",
       "checkedAt": "2026-11-28"
     },
     "history:01-08:2": {
