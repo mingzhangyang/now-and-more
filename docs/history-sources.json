@@ -41,8 +41,21 @@
     },
     "history:01-02:2": {
       "year": 1492,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Islam Museum",
+          "url": "https://www.islam.museum/en/person/ferdinand-ii-of-aragon/",
+          "claim": "Different reference entries give January 2 and January 3.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources disagree whether Granada surrendered January 2 or January 3; date also predates Gregorian calendar. Consider replacing event and check duplicates.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-03:2": {
       "year": 1892,
@@ -63,13 +76,58 @@
     },
     "history:01-04:2": {
       "year": 1958,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/history/sputnik/sputorig.html",
+          "claim": "Sputnik 1 reentered January 4, 1958 after three months in orbit.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/first-artificial-satellite",
+          "claim": "First artificial satellite burned up upon reentry.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-05:2": {
       "year": 1914,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Michigan Legislature",
+          "url": "https://www.legislature.mi.gov/Publications/manual/1999-2000/1999-mm-0017-0021-History.pdf",
+          "claim": "Announcement January 5, 1914, $5 vs $2.30 and qualification rules.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "The Henry Ford",
+          "url": "https://www.thehenryford.org/collections/explore/articles/fords-five-dollar-day",
+          "claim": "Conditions and profit-sharing in Ford's program.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Five-dollar day included conditional profit-sharing; blanket statement that all workers' wages doubled is misleading.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-06:2": {
       "year": 1884,
@@ -158,8 +216,20 @@
     },
     "history:01-08:2": {
       "year": 1642,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "University of Florence",
+          "url": "https://www.sma.unifi.it/index.php?func=viewpage&module=CMpro&newlang=eng&pageid=474",
+          "claim": "Galileo died January 8, 1642 at Arcetri after house arrest.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-09:2": {
       "year": 1793,
@@ -234,32 +304,84 @@
     },
     "history:01-12:2": {
       "year": 1876,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Jack London International",
+          "url": "https://www.jack-london.org/en/biography.html",
+          "claim": "London born January 12, 1876 in San Francisco, author of The Call of the Wild.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-13:2": {
       "year": 1910,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Western Massachusetts Broadcasting Museum",
+          "url": "https://westmb.org/Exhibits/E_Met_Opera.html",
+          "claim": "January 13, 1910 Metropolitan Opera broadcast, Caruso, public radio audience.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-14:2": {
       "year": 1784,
-      "status": "verified",
+      "status": "uncertain",
       "sources": [
         {
           "publisher": "US treaty collection",
           "url": "https://tile.loc.gov/storage-services/service/ll/lltreaties/lltreaties-ustbv012/lltreaties-ustbv012.pdf",
           "claim": "Treaty ratified January 14, 1784 and entered into force May 12.",
           "sourceType": "official",
-          "accessStatus": "accessible",
+          "accessStatus": "unreachable",
           "accessCheckedAt": "2026-11-28",
-          "evidenceStatus": "direct",
+          "evidenceStatus": "unconfirmed",
           "provenance": "direct_fetch"
         },
         {
           "publisher": "Library of Congress",
           "url": "https://www.loc.gov/item/today-in-history/january-14/",
           "claim": "Congress ratified the Paris treaty ending the Revolutionary War.",
+          "sourceType": "official",
+          "accessStatus": "unreachable",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "unconfirmed",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US treaty archive",
+          "url": "https://dheller.org/Timeline-files/US-Statutes/Miller/vol-2/p151.pdf",
+          "claim": "January 14 ratification and May 12 exchange of ratifications; does not explicitly state entry into force.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28",
+      "notes": "The full treaty volume was available in the prior pass but could not be re-opened in this audit because the reader rejected its size; another prior LOC page returned 403. Further source access verification needed."
+    },
+    "history:01-15:2": {
+      "year": 1759,
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "British Museum",
+          "url": "https://www.britishmuseum.org/sites/default/files/2020-08/R2-Collecting-the-World_LPG.pdf",
+          "claim": "Museum opened January 15, 1759, free to studious and curious persons; advance tickets were required.",
           "sourceType": "official",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -269,20 +391,51 @@
       ],
       "checkedAt": "2026-11-28"
     },
-    "history:01-15:2": {
-      "year": 1759,
-      "status": "pending",
-      "sources": []
-    },
     "history:01-16:2": {
       "year": 1605,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "University of Toronto",
+          "url": "https://blogs.library.utoronto.ca/blog/date-january-16-first-edition-el-ingenioso-hidalgo-don-quijote-de-la-mancha-published",
+          "claim": "Page title gives January 16; body provides no accessible direct evidence of precise date.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "January 1605 publication is supported, but a reliable exact January 16 date has not been established; investigate or replace.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-17:2": {
       "year": 1773,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Canterbury Museum",
+          "url": "https://www.canterburymuseum.com/explore/our-stories/milestones-and-medals-antarctica-celebrates-a-250th-anniversary",
+          "claim": "Resolution and Adventure crossed Antarctic Circle on January 17, 1773.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "ANU Press",
+          "url": "https://press-files.anu.edu.au/downloads/press/n5464/html/ch05.xhtml",
+          "claim": "Calls Resolution first known vessel to cross Antarctic Circle.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources call Resolution the first known vessel to cross Antarctic Circle; Chinese text should qualify first as known, alongside companion ship Adventure.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-18:2": {
       "year": 1871,
@@ -318,18 +471,65 @@
     },
     "history:01-20:2": {
       "year": 1265,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "UK Parliament",
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/simondemontfort/demontfortparliament/",
+          "claim": "Parliament met January 20, 1265 and brought town representatives and knights into discussion of national affairs.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1265 date is Julian; Parliament source qualifies representation as towns and knights discussing national affairs, not unqualified first summons of towns.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-21:2": {
       "year": 1954,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Eisenhower Presidential Library",
+          "url": "https://www.eisenhowerlibrary.gov/research/online-documents/uss-nautilus",
+          "claim": "Nautilus launched January 21, 1954 at Groton, Connecticut; first nuclear powered submarine.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-22:2": {
       "year": 1788,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Academy of American Poets",
+          "url": "https://poets.org/poet/lord-george-gordon-byron",
+          "claim": "Byron born January 22, 1788 in London.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Academy of American Poets",
+          "url": "https://poets.org/text/brief-guide-romanticism",
+          "claim": "Byron prominent in British Romanticism.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-23:2": {
       "year": 1556,
@@ -364,9 +564,9 @@
       "status": "verified",
       "sources": [
         {
-          "publisher": "The Observer",
-          "url": "https://archives.nd.edu/Observer/v18/1984-01-24_v18_073.pdf",
-          "claim": "Contemporary report on January 24 launch, graphical interface and mouse.",
+          "publisher": "Apple, Stanford archive",
+          "url": "https://www-leland.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html",
+          "claim": "Apple's January 24, 1984 announcement says Macintosh is available through dealers; graphical interface.",
           "sourceType": "primary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -376,7 +576,7 @@
         {
           "publisher": "IEEE Spectrum",
           "url": "https://spectrum.ieee.org/graphical-user-interface",
-          "claim": "Macintosh and wider use of graphical interfaces.",
+          "claim": "Macintosh and spread of graphical interfaces.",
           "sourceType": "secondary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -384,7 +584,8 @@
           "provenance": "direct_fetch"
         }
       ],
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-11-28",
+      "notes": "Replaced newspaper PDF inaccessible to the audit reader with contemporaneous Apple announcement."
     },
     "history:01-25:2": {
       "year": 1924,
@@ -416,23 +617,81 @@
     },
     "history:01-26:2": {
       "year": 1950,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Government of India Press Information Bureau",
+          "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+          "claim": "Constitution came into effect January 26, 1950, establishing the republic and commemorated as Republic Day.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-27:2": {
       "year": 1756,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Vienna Tourist Board",
+          "url": "https://www.wien.info/en/art-culture/music-stage-shows/mozart-352440",
+          "claim": "Mozart born January 27, 1756 in Salzburg; composed at five.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-28:2": {
       "year": 1813,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Jane Austen's House",
+          "url": "https://janeaustens.house/online-exhibition/six-winters-online/six-winters-scene-4/",
+          "claim": "Pride and Prejudice published January 28, 1813.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Jane Austen Centre",
+          "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
+          "claim": "London publication without Austen's name on title page.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-29:2": {
       "year": 1845,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Edgar Allan Poe Society",
+          "url": "https://www.eapoe.org/geninfo/poechron.htm",
+          "claim": "The Raven in New York Evening Mirror January 29, 1845 and ensuing fame.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-30:2": {
       "year": 1649,
@@ -454,23 +713,91 @@
     },
     "history:01-31:2": {
       "year": 1797,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "University of Alberta Wirth Institute",
+          "url": "https://www.ualberta.ca/en/wirth-institute/online-programming/original-series/composers-of-central-europe/franz-peter-schubert.html",
+          "claim": "Schubert born January 31, 1797 near Vienna; died aged 31; more than 600 songs.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-01:2": {
       "year": 2003,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/mission/sts-107/",
+          "claim": "Columbia broke apart over Texas February 1, 2003; seven crew died.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-02:2": {
       "year": 1922,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "James Joyce Digital Archive",
+          "url": "https://jjda.ie/u/ff/ubiog/ueditions.htm",
+          "claim": "Ulysses first published in Paris February 2, 1922.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Trinity College Dublin",
+          "url": "https://www.tcd.ie/trinitylongroomhub/news/2022/a-year-to-remember-joyce-ulysses-and-birthdays-/",
+          "claim": "Publication on Joyce's fortieth birthday.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-03:2": {
       "year": 1809,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mendelssohn Stiftung",
+          "url": "https://www.mendelssohn-stiftung.de/en/felix",
+          "claim": "Mendelssohn born February 3, 1809 in Hamburg.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Music Academy Online",
+          "url": "https://musicacademyonline.com/composers/felixmendelssohn.html",
+          "claim": "Wedding March from A Midsummer Night's Dream and use at weddings.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-04:2": {
       "year": 1789,
@@ -512,38 +839,163 @@
     },
     "history:02-05:2": {
       "year": 1919,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mary Pickford Foundation",
+          "url": "https://marypickford.org/caris-articles/creation-united-artists/",
+          "claim": "Four founders formed United Artists on February 5, 1919, seeking control of their films.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-06:2": {
       "year": 1840,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Waitangi Tribunal",
+          "url": "https://www.waitangitribunal.govt.nz/en/about/the-treaty/about-the-treaty",
+          "claim": "British representatives and Māori chiefs signed Treaty of Waitangi February 6, 1840.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "New Zealand History",
+          "url": "https://nzhistory.govt.nz/politics/treaty/waitangi-day",
+          "claim": "Waitangi Day national commemoration.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-07:2": {
       "year": 1812,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/people/ap15279/dickens-charles-john-huffam",
+          "claim": "Dickens born Portsmouth February 7, 1812; worked in blacking factory.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Stanford University",
+          "url": "https://dickens.stanford.edu/dickens/archive/great/great_issue9gloss.html",
+          "claim": "His childhood factory work is reflected in novels.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-08:2": {
       "year": 1834,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Byurakan Astrophysical Observatory",
+          "url": "https://www.bao.am/pr/2024/eng/007.php",
+          "claim": "Mendeleev born February 8, 1834 Gregorian in Tobolsk; periodic table.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-09:2": {
       "year": 1969,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Federal Aviation Administration",
+          "url": "https://www.faa.gov/sites/faa.gov/files/about/history/chronolog_history/b-chron.pdf",
+          "claim": "Boeing 747 first flew February 9, 1969.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Pan Am Museum Foundation",
+          "url": "https://thepanammuseum.org/exhibits/when-things-get-jumbo/",
+          "claim": "747 helped make long-haul international travel more affordable.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-10:2": {
       "year": 1763,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "University of Ottawa",
+          "url": "https://www.uottawa.ca/about-us/official-languages-bilingualism-institute/clmc/linguistic-history/historic-documents/treaty-paris-1763",
+          "claim": "Treaty signed February 10, 1763; territorial cessions.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Catholic Academy in Bavaria",
+          "url": "https://kath-akademie-bayern.de/en/mediathek-eintrag/wer-hat-den-siebenjaehrigen-krieg-gewonnen-der-weg-zum-frieden-und-die-bedeutung-der-friedensschluesse-von-paris-und-hubertusburg/",
+          "claim": "Hubertusburg treaty February 15 completed the peace.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Paris treaty did not conclude the entire Seven Years' War; the Treaty of Hubertusburg followed February 15. Limit description to parties' conflict.",
+      "checkedAt": "2026-11-28"
     },
     "history:02-11:2": {
       "year": 1847,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "National Park Service",
+          "url": "https://www.nps.gov/edis/faqs.htm",
+          "claim": "Edison born Milan, Ohio February 11, 1847; 1,093 US patents.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:02-12:2": {
       "year": 1912,
@@ -1062,38 +1514,144 @@
     },
     "history:04-01:2": {
       "year": 1918,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Royal Air Force",
+          "url": "https://www.raf.mod.uk/news/articles/the-raf-celebrates-108-years//",
+          "claim": "RAF founded April 1, 1918, first independent air force.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-02:2": {
       "year": 1792,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Mint",
+          "url": "https://www.usmint.gov/learn/history/historical-documents/coinage-act-of-april-2-1792",
+          "claim": "Coinage Act April 2, 1792 establishes the Mint and dollar unit.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-03:2": {
       "year": 1860,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/articles/000/commemoration-of-the-pony-express.htm",
+          "claim": "Pony Express began April 3, 1860, running Missouri to California in about ten days.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/articles/000/the-first-ride-on-the-pony-express.htm",
+          "claim": "Relay riders and horses.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-04:2": {
       "year": 1968,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "The King Center",
+          "url": "https://thekingcenter.org/about-tkc/martin-luther-king-jr/",
+          "claim": "King born January 15, 1929, assassinated April 4, 1968 in Memphis.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-05:2": {
       "year": 1588,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/hobbes/",
+          "claim": "Born April 5, 1588; Leviathan.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Quentin Skinner",
+          "url": "https://api.pageplace.de/preview/DT0400.9780511038662_A23688402/preview-9780511038662_A23688402.pdf",
+          "claim": "Date April 5 Julian, April 15 Gregorian.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Hobbes birth date April 5 is Julian, April 15 Gregorian; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-06:2": {
       "year": 1917,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Archives",
+          "url": "https://www.archives.gov/press/press-releases/2017/nr17-44",
+          "claim": "US declared war on Germany April 6, 1917 and entered WWI.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-07:2": {
       "year": 1795,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Archives départementales du Gard",
+          "url": "https://archives.gard.fr/transmettre/pour-memoire/chroniques-passees/le-systeme-metrique.html",
+          "claim": "1793 legislation and subsequent April 7, 1795 law.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "France had already adopted metre and metric system in 1793; 1795 law further defined and named units.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-08:2": {
       "year": 1904,
@@ -1115,58 +1673,236 @@
     },
     "history:04-09:2": {
       "year": 1682,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Canadian Museum of History",
+          "url": "https://www.historymuseum.ca/virtual-museum-of-new-france/the-explorers/rene-robert-cavelier-de-la-salle-1670-1687/",
+          "claim": "April 6 arrival, April 9 claim.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Bibliothèque nationale de France",
+          "url": "https://heritage.bnf.fr/france-ameriques/en/cavelier-salle-0",
+          "claim": "April 9 arrival and claim.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources differ about date of arrival at Mississippi mouth, April 6 versus April 9; claim ceremony appears April 9. Further verification required.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-10:2": {
       "year": 1971,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Diplomacy Center",
+          "url": "https://diplomacy.state.gov/ping-pong-diplomacy-historic-1971-u-s-table-tennis-trip-to-china/",
+          "claim": "US table tennis delegation arrived in China April 10, 1971 and helped US-China rapprochement.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-11:2": {
       "year": 1814,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "Archives de Seine-et-Marne",
+          "url": "https://archives.seine-et-marne.fr/fr/avril-1814-labdication-et-le-traite-de-fontainebleau",
+          "claim": "Gives April 11 signing.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Fondation Napoléon",
+          "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/chronologie-de-la-correspondance-generale-de-napoleon-bonaparte-tome-15-les-chutes-1814-1821-supplement-1788-1813/",
+          "claim": "Treaty signed in Paris April 11, Napoleon ratified April 13.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources disagree whether Napoleon signed treaty on April 11 or ratified April 13; avoid verified until resolved.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-12:2": {
       "year": 1981,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/image-article/sts-1-columbia-2/",
+          "claim": "Columbia launched April 12, 1981; NASA describes reusable spacecraft.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "NASA calls shuttle reusable, but external tank was expended and earlier reusable aircraft reached space. Qualify spacecraft scope before calling first.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-13:2": {
       "year": 1743,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Monticello",
+          "url": "https://www.monticello.org/biography-of-jefferson",
+          "claim": "Jefferson born April 13, 1743 Gregorian in Virginia; drafted Declaration of Independence.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-14:2": {
       "year": 1865,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/foth/learn/ford-s-theatre-history.htm",
+          "claim": "Lincoln shot at Ford's Theatre April 14, 1865; died April 15.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-15:2": {
       "year": 1452,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Museo Galileo",
+          "url": "https://mostre.museogalileo.it/bibliotecaleonardo/index.php/en/1-from-vinci-to-florence/family-writings?antonio-da-vinci-2=%3Fantonio-da-vinci-2",
+          "claim": "Leonardo born April 15, 1452 near Vinci.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Birth date predates Gregorian reform; label Julian date in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-16:2": {
       "year": 1746,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "National Trust for Scotland",
+          "url": "https://www.nts.org.uk/visit/places/culloden/the-battle-of-culloden?lang=en_gb",
+          "claim": "Battle April 16, 1746, last pitched battle on British soil.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "April 16, 1746 in Scotland is Julian; label in both languages, and preserve last pitched battle qualification.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-17:2": {
       "year": 1895,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "US Department of State",
+          "url": "https://history.state.gov/historicaldocuments/frus1895p1/d203",
+          "claim": "Treaty provides 200 million taels in instalments and cedes Taiwan.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US Department of State",
+          "url": "https://history.state.gov/historicaldocuments/frus1936v04/d654",
+          "claim": "Treaty signed April 17, 1895.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Treaty arranged indemnity in instalments; English 'pays' implies completed payment on signing day.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-18:2": {
       "year": 1955,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Princeton Alumni Weekly",
+          "url": "https://paw.princeton.edu/article/allbert-einstein-gentle-touch-genius",
+          "claim": "Einstein died April 18, 1955 in Princeton aged 76.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-19:2": {
       "year": 1882,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Darwin Online",
+          "url": "https://darwin-online.org.uk/content/contentblock?basepage=1&hitpage=287&itemID=A268&viewtype=side",
+          "claim": "Darwin died April 19, 1882, buried in Westminster Abbey near Newton.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "University of Cambridge Darwin Project",
+          "url": "https://www.darwinproject.ac.uk/learning-resources/timeline",
+          "claim": "Death and burial in Westminster Abbey.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-20:2": {
       "year": 1862,
@@ -1198,33 +1934,127 @@
     },
     "history:04-21:2": {
       "year": 1836,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Texas State Historical Association",
+          "url": "https://www.tshaonline.org/handbook/entries/san-jacinto-battle-of",
+          "claim": "San Jacinto April 21, 1836; Texans defeated Mexican army in 18-minute battle; Santa Anna captured next day.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-22:2": {
       "year": 1724,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/archives/spr2016/entries/kant/",
+          "claim": "Kant born April 22, 1724 in Königsberg.",
+          "sourceType": "tertiary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Manchester University",
+          "url": "https://users.manchester.edu/facstaff/ssnaragon/kant/Students/studentHofmeister.htm",
+          "claim": "Kant worked as a private tutor outside the city in 1748–1754.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Kant spent six years as a tutor outside Königsberg; 'barely leaves in his lifetime' is misleading.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-23:2": {
       "year": 2005,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/watch-the-first-ever-video-uploaded-to-youtube-a-grainy-19-second-clip-called-me-at-the-zoo-180988225/",
+          "claim": "Me at the zoo was first video uploaded April 23, 2005, 19 seconds.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-24:2": {
       "year": 1970,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "China National Space Administration",
+          "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6480475/content.html",
+          "claim": "Dong Fang Hong 1 first Chinese satellite launched April 24, 1970.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Chinese Museums Collections Archive",
+          "url": "https://www.cmcarchive.org/events/dongfanghong-1-satellite-1970",
+          "claim": "Satellite broadcast The East Is Red.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-25:2": {
       "year": 1859,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Suez Canal Authority",
+          "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx",
+          "claim": "Canal ground broken April 25, 1859 at Port Said, opened November 17, 1869.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-26:2": {
       "year": 1564,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Shakespeare Birthplace Trust",
+          "url": "https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/william-shakespeare/when-was-shakespeare-born/",
+          "claim": "Baptised April 26, 1564; birth date unrecorded.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "April 26, 1564 baptism date is Julian; label calendar in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:04-27:2": {
       "year": 1667,
@@ -1256,8 +2086,30 @@
     },
     "history:04-28:2": {
       "year": 1789,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/stories/maritime-history/book-bounty",
+          "claim": "Bounty mutiny April 28, 1789; Bligh and 18 men set adrift.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-254724",
+          "claim": "Mutiny date and boat.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:04-29:2": {
       "year": 1913,
@@ -1716,9 +2568,9 @@
       "status": "verified",
       "sources": [
         {
-          "publisher": "US government treaty text",
-          "url": "https://www.census.gov/history/pdf/treaty_of_versailles-112018.pdf",
-          "claim": "Treaty signed June 28, 1919 and entered into force January 10, 1920.",
+          "publisher": "US Treaties and Other International Agreements",
+          "url": "https://tile.loc.gov/storage-services/service/ll/lltreaties/lltreaties-ustbv002/lltreaties-ustbv002.pdf",
+          "claim": "Treaty signed June 28, 1919; entered into force January 10, 1920.",
           "sourceType": "primary",
           "accessStatus": "accessible",
           "accessCheckedAt": "2026-11-28",
@@ -1726,7 +2578,8 @@
           "provenance": "direct_fetch"
         }
       ],
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-11-28",
+      "notes": "Previous census.gov link redirects to a general history page; replaced with official treaty collection."
     },
     "history:06-29:2": {
       "year": 1900,
@@ -1740,83 +2593,329 @@
     },
     "history:07-01:2": {
       "year": 1867,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Government of Canada",
+          "url": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day/about.html",
+          "claim": "Confederation July 1, 1867; Canada Day.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-02:2": {
       "year": 1937,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Smithsonian",
+          "url": "https://sova.si.edu/record/nasm.2011.0006",
+          "claim": "Earhart disappeared over the Pacific on July 2, 1937 during world flight.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-03:2": {
       "year": 1883,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Jewish Museum Berlin",
+          "url": "https://www.jmberlin.de/en/topic-franz-kafka",
+          "claim": "Kafka born July 3, 1883 in Prague, a writer.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-04:2": {
       "year": 1826,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/headlinesandheroes/2022/07/deaths-of-john-adams-and-thomas-jefferson-on-july-4th/",
+          "claim": "Adams and Jefferson died hours apart July 4, 1826, fiftieth anniversary of Declaration.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-05:2": {
       "year": 1996,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "National Museums Scotland",
+          "url": "https://www.nms.ac.uk/discover-catalogue/the-story-of-dolly-the-sheep",
+          "claim": "Dolly born July 5, 1996 at Roslin in Scotland; first mammal cloned from adult cell.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-06:2": {
       "year": 1535,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Historic Royal Palaces",
+          "url": "https://www.hrp.org.uk/tower-of-london/history-and-stories/sir-thomas-more/",
+          "claim": "Thomas More, author of Utopia, executed July 6, 1535.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "British Library",
+          "url": "https://www.bl.uk/stories/blogs/posts/the-execution-of-sir-thomas-more",
+          "claim": "Execution and refusal of royal supremacy.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Execution in England 1535 uses Julian date; label both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-07:2": {
       "year": 1928,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Missouri revised statutes",
+          "url": "https://www.revisor.mo.gov/main/OneSection.aspx?bid=47832&section=9.240",
+          "claim": "First sliced bread sold July 7, 1928 in Chillicothe, Missouri.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-08:2": {
       "year": 1889,
       "status": "pending",
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Rutgers University Libraries",
+          "url": "https://www.libraries.rutgers.edu/databases/wsj",
+          "claim": "Archive starts July 8, 1889 and describes 1889 as first issue.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Catalog identifies 1889 first issue and July 8 as beginning of collection coverage, but does not directly establish New York or first-issue date; further source needed.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-09:2": {
       "year": 1877,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Wimbledon",
+          "url": "https://www.wimbledon.com/pdf/2025_Wimbledon_Compendium_W_250617.pdf",
+          "claim": "First Wimbledon tournament began July 9, 1877.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-10:2": {
       "year": 1856,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US Department of Energy",
+          "url": "https://www.energy.gov/articles/top-11-things-you-didnt-know-about-nikola-tesla",
+          "claim": "Tesla born July 10, 1856 in what is now Croatia; advanced alternating current.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-11:2": {
       "year": 1405,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "University of Washington Press",
+          "url": "https://uw.manifoldapp.org/read/perpetual-happiness/section/9ed9e1ae-9a7b-4701-b4d5-425861a6fdf3",
+          "claim": "Treats July 11 as date of imperial order.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Civilizations in Contact",
+          "url": "https://civilizationsincontact.org/1_themes/mingvoy/1stvoy.html",
+          "claim": "Order July 11; departure late autumn or early winter.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "China Ministry of Foreign Affairs",
+          "url": "https://www.fmprc.gov.cn/ziliao_674904/historytoday_674971/200307/t20030711_7949109.shtml",
+          "claim": "Describes July 11 as first voyage.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources disagree whether July 11, 1405 is date of imperial order or actual departure; calendar conversion and Maritime Day must be checked.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-12:2": {
       "year": 1817,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Concord Free Public Library",
+          "url": "https://concordlibrary.org/special-collections/Fin_Aids/HDT",
+          "claim": "Thoreau born July 12, 1817 and authored Walden.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Walden Woods Project",
+          "url": "https://www.walden.org/what-we-do/library/thoreau/",
+          "claim": "Thoreau born in Concord, Massachusetts.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-13:2": {
       "year": 1793,
       "status": "pending",
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Ville de Paris",
+          "url": "https://parcoursrevolution.paris.fr/fr/points-interet/88-l-assassinat-de-marat",
+          "claim": "Marat killed in bath by Corday July 13, 1793.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Date, bathtub and killer supported, but source does not explicitly state stabbing; seek source for method.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-14:2": {
       "year": 1865,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Matterhorn 2015",
+          "url": "https://www.matterhorn2015.ch/biography.php?lang=en",
+          "claim": "Whymper party's first ascent July 14, 1865 and four fatal falls.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Matterhorn 2015",
+          "url": "https://www.matterhorn2015.ch/?lang=en",
+          "claim": "Four climbers fell during descent.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-15:2": {
       "year": 1606,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Mauritshuis",
+          "url": "https://www.mauritshuis.nl/en/our-collection/stories/rembrandt",
+          "claim": "Rembrandt born July 15, 1606 in Leiden.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-16:2": {
       "year": 1969,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/image-article/50-years-ago-apollo-11-launches-into-history/",
+          "claim": "Apollo 11 launched July 16, 1969 from Florida on lunar mission.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-17:2": {
       "year": 1717,
@@ -1825,38 +2924,146 @@
     },
     "history:07-18:2": {
       "year": 1918,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "South African History Online",
+          "url": "https://sahistory.org.za/dated-event/nelson-mandela-born",
+          "claim": "Mandela born Mvezo July 18, 1918; UN international day on birthday.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-19:2": {
       "year": 1848,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/wori/learn/historyculture/convention-officers-and-committees.htm",
+          "claim": "First women's rights convention July 19–20, 1848, Seneca Falls, New York.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-20:2": {
       "year": 1304,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "University of Bologna",
+          "url": "https://www.unibo.it/en/university/who-we-are/our-history/famous-people-and-students/Petrarch",
+          "claim": "Petrarch born July 20, 1304 at Arezzo.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Academy of American Poets",
+          "url": "https://poets.org/poet/petrarch",
+          "claim": "Petrarch called father of humanism.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "1304 date precedes Gregorian reform; label as Julian.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-21:2": {
       "year": 1899,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Academy of American Poets",
+          "url": "https://poets.org/poet/ernest-hemingway",
+          "claim": "Hemingway birth date and location and writing career.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:07-22:2": {
       "year": 1812,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "National Army Museum",
+          "url": "https://collection.nam.ac.uk/detail.php?acc=1971-02-33-345-1",
+          "claim": "Anglo-Portuguese-Spanish allies at Salamanca.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Source describes British, Portuguese and Spanish allied forces; verify whether wording should include Spanish troops.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-23:2": {
       "year": 1829,
       "status": "pending",
-      "sources": []
+      "sources": [
+        {
+          "publisher": "Google Patents",
+          "url": "https://patents.google.com/patent/USX5581I1/en",
+          "claim": "Burt's typographer patent dated July 23, 1829.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Patent dated July 23, 1829; direct evidence needed for claim of first US typewriter patent.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-24:2": {
       "year": 1847,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "National Park Service",
+          "url": "https://home.nps.gov/mopi/learn/historyculture/the-1847-trek.htm",
+          "claim": "Advance party entered July 22; Young arrived July 24.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/maps/2020/07/this-is-the-place-the-first-map-of-salt-lake-city-utah/",
+          "claim": "Later founding of Salt Lake City.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Brigham Young and later pioneers reached the valley July 24; advance party reached valley July 22. Clarify group.",
+      "checkedAt": "2026-11-28"
     },
     "history:07-25:2": {
       "year": 1909,
@@ -2317,43 +3524,180 @@
     },
     "history:10-01:2": {
       "year": 1908,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "The Henry Ford",
+          "url": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2015/01/28/fords-model-t",
+          "claim": "Model T introduced October 1, 1908 and made car ownership more affordable.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-02:2": {
       "year": 1869,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Gandhi Smriti",
+          "url": "https://gandhismriti.gov.in/more/chronology-mahatma-gandhi",
+          "claim": "Gandhi born October 2, 1869, Porbandar.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "United Nations Indonesia",
+          "url": "https://indonesia.un.org/en/247988-international-day-non-violence-2-october",
+          "claim": "October 2 is International Day of Non-Violence on Gandhi's birthday.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-03:2": {
       "year": 1942,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Australian War Memorial",
+          "url": "https://www.awm.gov.au/articles/blog/v2",
+          "claim": "First successful V-2 launch October 3, 1942 and influence on subsequent space rockets.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-04:2": {
       "year": 1883,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "SNCF",
+          "url": "https://www.groupe-sncf.com/en/group/history-archives/orient-express",
+          "claim": "October 4, 1883 Paris inauguration and onward route to Constantinople.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Orient Express history",
+          "url": "https://mariuscomper.uk/orient-express/en/",
+          "claim": "Regular service began June 5, 1883; later through service to Constantinople.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "June 5 regular service preceded October 4 inauguration; avoid describing October 4 as first run.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-05:2": {
       "year": 1969,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Monty Python",
+          "url": "https://www.montypython.com/news_mp50announce/494",
+          "claim": "Monty Python's Flying Circus premiered on BBC October 5, 1969.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-06:2": {
       "year": 1889,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Moulin Rouge",
+          "url": "https://www.moulinrouge.fr/le-moulin-rouge/lhistoire/grandes-periodes/",
+          "claim": "Moulin Rouge opened in Paris October 6, 1889.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-07:2": {
       "year": 1849,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/people/edgarallanpoe.htm",
+          "claim": "Poe died October 7, 1849 in Baltimore aged 40.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/articles/poe-death.htm",
+          "claim": "Cause of death remains debated.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-08:2": {
       "year": 1956,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Major League Baseball",
+          "url": "https://www.mlb.com/news/don-larsen-dies-at-age-90",
+          "claim": "Larsen pitched World Series perfect game October 8, 1956.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Major League Baseball",
+          "url": "https://www.mlb.com/orioles/news/world-series-single-game-records",
+          "claim": "Larsen remains the only World Series perfect game.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-09:2": {
       "year": 1604,
@@ -2362,13 +3706,37 @@
     },
     "history:10-10:2": {
       "year": 1846,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "NASA",
+          "url": "https://science.nasa.gov/neptune/moons/",
+          "claim": "William Lassell discovered Triton, Neptune's largest moon, October 10, 1846.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-11:2": {
       "year": 1962,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Vatican News",
+          "url": "https://www.vaticannews.va/en/vatican-city/news/2022-10/vatican-ii-council-60th-anniversary-video-history-background.html",
+          "claim": "Vatican II opened October 11, 1962 and led to reforms.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-12:2": {
       "year": 1892,
@@ -2377,18 +3745,65 @@
     },
     "history:10-13:2": {
       "year": 1792,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "White House Historical Association",
+          "url": "https://www.whitehousehistory.org/building-the-white-house",
+          "claim": "White House cornerstone laid October 13, 1792 in Washington.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-14:2": {
       "year": 1066,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "English Heritage",
+          "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
+          "claim": "Battle October 14, 1066; William defeated Harold.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "October 14, 1066 date is Julian; battle began Norman conquest rather than completing it.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-15:2": {
       "year": 2003,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "China Manned Space Agency",
+          "url": "https://en.cmse.gov.cn/missions/shenzhouv/",
+          "claim": "Shenzhou 5 and Yang Liwei October 15, 2003.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Spacefacts",
+          "url": "https://www.spacefacts.de/mission/english/shenzhou-5.htm",
+          "claim": "China third nation to launch a person into space independently.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-16:2": {
       "year": 1846,
@@ -2403,34 +3818,127 @@
           "accessCheckedAt": "2026-11-28",
           "evidenceStatus": "direct",
           "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Russell Museum",
+          "url": "https://www.russellmuseum.org/ether-day-commemoration-october-16-1942/",
+          "claim": "October 16, 1846 public demonstration of ether anaesthesia at Massachusetts General Hospital.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
         }
       ],
       "checkedAt": "2026-11-28"
     },
     "history:10-17:2": {
       "year": 1931,
-      "status": "pending",
-      "sources": []
+      "status": "uncertain",
+      "sources": [
+        {
+          "publisher": "FBI",
+          "url": "https://www.fbi.gov/history/cases-and-criminals/al-capone",
+          "claim": "FBI narrative gives October 18.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "US National Archives",
+          "url": "https://prologue.blogs.archives.gov/2011/07/26/the-taxman-cometh-u-s-v-alphonse-capone/",
+          "claim": "Narrative and image caption differ on October 17/18.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources conflict on October 17 versus October 18 conviction. Examine verdict record.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-18:2": {
       "year": 1922,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "BBC Written Archives Centre",
+          "url": "https://blog.archiveshub.jisc.ac.uk/2022/11/01/birth-of-a-broadcasting-institution-british-broadcasting-company-papers-and-reith-diaries-at-the-bbc-written-archives-centre/",
+          "claim": "British Broadcasting Company formed October 18, 1922; registered in December.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-19:2": {
       "year": 1987,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987",
+          "claim": "Dow fell 22.6% October 19, 1987, largest one-day percentage fall.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Chinese should specify largest one-day percentage drop, matching English; point losses can be larger.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-20:2": {
       "year": 1818,
       "status": "pending",
-      "sources": []
+      "sources": [
+        {
+          "publisher": "North Dakota Geological Survey",
+          "url": "https://www.dmr.nd.gov/ndgs/ndnotes/Boundaries/",
+          "claim": "Convention of 1818 and 49th parallel border segment.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Source describes border segment from Lake of the Woods to the Rockies; check whether 'much of western border' adequately describes the historical extent.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-21:2": {
       "year": 1805,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/stories/maritime-history/battle-trafalgar-background",
+          "claim": "October 21, 1805 battle; British victory against France and Spain; Nelson killed.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-12039",
+          "claim": "Battle of Trafalgar and death of Nelson.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-22:2": {
       "year": 1797,
@@ -2439,13 +3947,37 @@
     },
     "history:10-23:2": {
       "year": 2001,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Apple",
+          "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+          "claim": "October 23, 2001 iPod launch, up to 1,000 songs in pocket.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-24:2": {
       "year": 1945,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "United Nations Indonesia",
+          "url": "https://indonesia.un.org/en/250299-united-nations-day-24-october",
+          "claim": "UN Charter came into force October 24, 1945 and UN Day commemorates it.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-25:2": {
       "year": 1971,
@@ -2477,33 +4009,126 @@
     },
     "history:10-26:2": {
       "year": 1881,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "O.K. Corral",
+          "url": "https://www.okcorral.com/about",
+          "claim": "Gunfight at Tombstone, Arizona October 26, 1881 lasted about 30 seconds.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-27:2": {
       "year": 1858,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/people/life-of-theodore-roosevelt.htm",
+          "claim": "Theodore Roosevelt born October 27, 1858 in New York.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "American Museum of Natural History",
+          "url": "https://www.amnh.org/explore/ology/ology-cards/374-theodore-roosevelt",
+          "claim": "Teddy bear named for Roosevelt.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-28:2": {
       "year": 1636,
-      "status": "pending",
-      "sources": []
+      "status": "revision_required",
+      "sources": [
+        {
+          "publisher": "Harvard University",
+          "url": "https://www.harvard.edu/about/history/",
+          "claim": "Colonial legislature voted for college in 1636.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Harvard University Archives",
+          "url": "https://hollisarchives.lib.harvard.edu/catalog/hua10011",
+          "claim": "October 28, 1636 vote.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Massachusetts date is Julian in 1636; label calendar in both languages.",
+      "checkedAt": "2026-11-28"
     },
     "history:10-29:2": {
       "year": 1923,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "Anadolu Agency",
+          "url": "https://www.aa.com.tr/en/turkey/anadolu-agency-archives-reveal-ataturks-first-speech/2023519",
+          "claim": "Turkey proclaimed a republic October 29, 1923 and elected Mustafa Kemal first president.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-30:2": {
       "year": 1938,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "US National Archives",
+          "url": "https://unwritten-record.blogs.archives.gov/2014/10/27/this-week-in-universal-news-the-war-of-the-worlds-broadcast-1938/",
+          "claim": "October 30, 1938 War of the Worlds broadcast and listeners who believed it.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:10-31:2": {
       "year": 1926,
-      "status": "pending",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "History",
+          "url": "https://www.history.com/this-day-in-history/october-31/houdini-is-dead",
+          "claim": "Houdini died October 31, 1926 in Detroit.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:11-01:2": {
       "year": 1755,
