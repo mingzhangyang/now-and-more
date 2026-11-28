@@ -46,8 +46,20 @@
     },
     "history:01-03:2": {
       "year": 1892,
-      "status": "corrected",
-      "sources": []
+      "status": "verified",
+      "sources": [
+        {
+          "publisher": "The Tolkien Estate",
+          "url": "https://www.tolkienestate.com/life/biography/",
+          "claim": "Born 3 January 1892 in Bloemfontein, Orange Free State (now South Africa); wrote The Hobbit and The Lord of the Rings.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "checkedAt": "2026-11-28"
     },
     "history:01-04:2": {
       "year": 1958,
@@ -67,7 +79,40 @@
     "history:01-07:2": {
       "year": 1927,
       "status": "corrected",
-      "sources": []
+      "sources": [
+        {
+          "publisher": "IEEE Communications Society",
+          "url": "https://www.comsoc.org/node/18956",
+          "claim": "Commercial transatlantic service opened to the public on January 7, 1927, between New York and London.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "UK telephone history",
+          "url": "https://www.britishtelephones.com/histuk.htm",
+          "claim": "Regular public London–New York service began on January 7, 1927 using long-wave radio.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "UK Parliament, Hansard",
+          "url": "https://api.parliament.uk/historic-hansard/written-answers/1927/mar/25/trans-atlantic-telephone-service",
+          "claim": "March 1927 rate table gives $75 for a three-minute call from the first US zone; does not identify New York or opening-day rate.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "partial",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Sources support the opening date and radio service, but the opening-day $75 New York rate and Chinese 'first' need directly accessible corroboration.",
+      "checkedAt": "2026-11-28"
     },
     "history:01-08:2": {
       "year": 1642,
@@ -286,7 +331,7 @@
     },
     "history:02-04:2": {
       "year": 1789,
-      "status": "uncertain",
+      "status": "verified",
       "sources": [
         {
           "publisher": "US National Archives",
@@ -307,9 +352,19 @@
           "accessCheckedAt": "2026-11-28",
           "evidenceStatus": "partial",
           "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "George Washington's Mount Vernon",
+          "url": "https://www.mountvernon.org/george-washington/the-first-president/election/imperfect-election",
+          "claim": "Electors cast votes on February 4, 1789; Washington received every elector's vote and remains the only president to do so; count occurred April 6.",
+          "sourceType": "secondary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-11-28",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
         }
       ],
-      "notes": "Feb 4 is when electors voted; votes were counted April 6. 'Only president ever elected unanimously' still needs a direct source.",
+      "notes": "Electors voted February 4; Congress counted votes April 6. Mount Vernon directly supports the unique unanimous-election claim.",
       "checkedAt": "2026-11-28"
     },
     "history:02-05:2": {
