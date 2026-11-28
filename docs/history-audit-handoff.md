@@ -7,12 +7,12 @@
 
 | 状态 | 条数 | 含义 |
 |---|---|---|
-| verified | 119 | 日期和每个实质说法都有可访问、直接支持的来源 |
+| verified | 201 | 日期和每个实质说法都有可访问、直接支持的来源 |
 | corrected | 6 | 早先的核查改过文字，但没有留下来源，**不等于已核实** |
-| uncertain | 8 | 详见索引，含历法、日期冲突和来源无法重开 |
-| revision_required | 27 | 详见索引；需修正文案或继续查证，尚未修改网站 |\n| pending | 206 | 还没有可追溯的证据 |
+| uncertain | 14 | 详见索引，含历法、日期冲突和来源无法重开 |
+| revision_required | 55 | 详见索引；需修正文案或继续查证，尚未修改网站 |\n| pending | 90 | 还没有可追溯的证据 |
 
-最新一轮：分四组核查 101 条原 pending，97 条转为 verified、uncertain 或 revision_required，4 条仅找到部分证据，仍为 pending；证据和缺口逐条记录于索引。另独立抽查既有 verified，将 01-14 降为 uncertain（来源本轮不可读取），修复 01-24、06-28 的来源并补强 10-16。当前 verified 119，revision_required 27，uncertain 8，corrected 6，pending 206。核查结果涉及当前卡片问题，但本轮未改站点内容。\n\n上轮：并行核查补充了 27 条 verified（含 01-07），对六条需修订和两条存疑记录保存了证据，具体以索引为准。01-07 的首次商用服务及初始费率已有国会图书馆与 AT&T 材料支持。\n\n此前续核：02-04 补华盛顿故居机构来源，确认全票和唯一性（选举人 2 月 4 日投票，国会 4 月 6 日计票）；01-03 由托尔金遗产管理机构传记核实。\n\n已经做完的：
+最新一轮：并行核查 120 条此前未检索的 pending，其中 82 条 verified、28 条 revision_required、6 条 uncertain、4 条仍 pending 并记录部分证据。独立复核发现 01-15 原 PDF 无法读取，已记录限制并补充可访问的博物馆来源。当前索引 verified 201、revision_required 55、uncertain 14、corrected 6、pending 90。条目内容尚未修改。\n\n上一轮：分四组核查 101 条原 pending，97 条转为 verified、uncertain 或 revision_required，4 条仅找到部分证据，仍为 pending；证据和缺口逐条记录于索引。另独立抽查既有 verified，将 01-14 降为 uncertain（来源本轮不可读取），修复 01-24、06-28 的来源并补强 10-16。当前 verified 119，revision_required 27，uncertain 8，corrected 6，pending 206。核查结果涉及当前卡片问题，但本轮未改站点内容。\n\n上轮：并行核查补充了 27 条 verified（含 01-07），对六条需修订和两条存疑记录保存了证据，具体以索引为准。01-07 的首次商用服务及初始费率已有国会图书馆与 AT&T 材料支持。\n\n此前续核：02-04 补华盛顿故居机构来源，确认全票和唯一性（选举人 2 月 4 日投票，国会 4 月 6 日计票）；01-03 由托尔金遗产管理机构传记核实。\n\n已经做完的：
 
 1. 2026-11-28 之前，6 次内容修正共改了 55 条（PR #16 中的 91e03e4 … be647d4）。
 2. 本轮处理完了 8 条 uncertain：
@@ -50,7 +50,7 @@
 ## 下一步（按优先级）
 
 1. **02-04 已完成**：出处见证据索引。
-2. 优先处理索引中的 27 条 revision_required 与 8 条 uncertain；再为剩余 6 条 corrected 和 206 条 pending 补证据。涉及静态内容改写时，按 README 同步升版和测试。
+2. 优先处理索引中的 55 条 revision_required 与 14 条 uncertain；再为剩余 6 条 corrected 和 90 条 pending 补证据。涉及静态内容改写时，按 README 同步升版和测试。
 3. **高风险条目原始名单**：以下为上轮生成的名单，状态已变化，核查前请以索引为准：
 
    ```
