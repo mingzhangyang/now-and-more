@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const docs = path.join(__dirname, '..', 'docs');
 const { records, statusDefinitions } = JSON.parse(fs.readFileSync(path.join(docs, 'history-sources.json'), 'utf8'));
@@ -25,6 +26,18 @@ test('verified historical records have accessible direct evidence', () => {
   for (const [id, record] of Object.entries(records)) {
     if (record.status !== 'verified') continue;
     assert.ok(record.sources.some(source => source.accessStatus === 'accessible' && source.evidenceStatus === 'direct'), id);
+  }
+});
+
+test('history evidence records track every current HISTORY_MORE id and year', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'js', 'data.js'), 'utf8');
+  const context = vm.createContext({});
+  vm.runInContext(source + '\n;this.__historyMore = HISTORY_MORE;', context);
+  const entries = Object.values(context.__historyMore).flat();
+  assert.equal(entries.length, Object.keys(records).length);
+  for (const entry of entries) {
+    assert.ok(Object.hasOwn(records, entry.id), entry.id);
+    assert.equal(records[entry.id].year, entry.year, entry.id);
   }
 });
 
