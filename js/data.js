@@ -1350,7 +1350,7 @@ const HISTORY_MORE = {
     { id: "history:01-01:2", year: 1912, zh: "中华民国在南京成立，孙中山就任临时大总统，中国进入共和政体的新阶段。", en: "The Republic of China is founded in Nanjing, with Sun Yat-sen taking office as provisional president, marking a new chapter in China's republican history." },
   ],
   "01-02": [
-    { id: "history:01-02:2", year: 1492, zh: "格拉纳达向天主教双王投降，伊比利亚半岛上最后一个穆斯林王国就此终结。", en: "Granada surrenders to Ferdinand and Isabella, ending the last Muslim kingdom on the Iberian Peninsula." },
+    { id: "history:01-02:2", year: 2004, zh: "美国“星尘”号探测器飞掠怀尔德二号彗星，收集彗星尘埃样本。", en: "NASA's Stardust spacecraft flies past comet Wild 2 and collects comet dust samples." },
   ],
   "01-03": [
     { id: "history:01-03:2", year: 1892, zh: "托尔金出生于奥兰治自由邦的布隆方丹（今南非），后来写出《霍比特人》和《魔戒》。", en: "J. R. R. Tolkien is born in Bloemfontein, Orange Free State (now South Africa); he will write The Hobbit and The Lord of the Rings." },
@@ -1359,7 +1359,7 @@ const HISTORY_MORE = {
     { id: "history:01-04:2", year: 1958, zh: "人类第一颗人造卫星斯普特尼克一号在绕地球飞行三个月后坠入大气层烧毁。", en: "Sputnik 1, the first artificial satellite, falls back into the atmosphere and burns up after three months in orbit." },
   ],
   "01-05": [
-    { id: "history:01-05:2", year: 1914, zh: "福特公司宣布将工人日薪提高到 5 美元，几乎是当时行业水平的两倍。", en: "Ford announces a $5 daily wage for its workers, roughly double the going rate in the industry." },
+    { id: "history:01-05:2", year: 1914, zh: "福特汽车公司宣布对符合条件的工人实行每日五美元工资计划，较当时通常的汽车工人工资高出一倍以上。", en: "Ford Motor Company announces a five-dollar workday for eligible workers, more than double the usual automobile wage." },
   ],
   "01-06": [
     { id: "history:01-06:2", year: 1884, zh: "遗传学奠基人门德尔在布尔诺逝世。他的豌豆杂交研究长期未获广泛重视，直到1900年才被重新发现并受到关注。", en: "Gregor Mendel, a founder of genetics, dies in Brno. His pea experiments receive little widespread attention until their rediscovery in 1900." },
@@ -1386,25 +1386,25 @@ const HISTORY_MORE = {
     { id: "history:01-13:2", year: 1910, zh: "纽约大都会歌剧院的演出通过无线电向公众播出，男高音卡鲁索的歌声成为最早的公共广播之一。", en: "A performance at New York's Metropolitan Opera, featuring tenor Enrico Caruso, is among the first public radio broadcasts." },
   ],
   "01-14": [
-    { id: "history:01-14:2", year: 1784, zh: "美国邦联国会批准结束美国独立战争的《巴黎条约》，该条约于同年5月12日正式生效。", en: "The U.S. Congress of the Confederation ratifies the Treaty of Paris ending the American Revolutionary War; the treaty enters into force on May 12." },
+    { id: "history:01-14:2", year: 1784, zh: "美国国会批准《巴黎和约》，该条约结束了美国独立战争。", en: "The United States Congress ratifies the Treaty of Paris, which ended the American Revolutionary War." },
   ],
   "01-15": [
     { id: "history:01-15:2", year: 1759, zh: "大英博物馆在伦敦对公众开放，免费向「所有勤学好奇之人」开放。", en: "The British Museum opens to the public in London, free to 'all studious and curious persons'." },
   ],
   "01-16": [
-    { id: "history:01-16:2", year: 1605, zh: "塞万提斯的《堂吉诃德》第一部在马德里出版，常被视为第一部现代小说。", en: "The first part of Cervantes's Don Quixote is published in Madrid; it is often called the first modern novel." },
+    { id: "history:01-16:2", year: 2006, zh: "埃伦·约翰逊-瑟利夫就任利比里亚总统，成为非洲首位民选女性国家元首。", en: "Ellen Johnson Sirleaf is inaugurated as president of Liberia, becoming Africa's first elected female head of state." },
   ],
   "01-17": [
-    { id: "history:01-17:2", year: 1773, zh: "库克船长的「决心号」成为第一艘驶入南极圈的船只。", en: "Captain James Cook's ship Resolution becomes the first known vessel to cross the Antarctic Circle." },
+    { id: "history:01-17:2", year: 1773, zh: "库克率领的“决心”号和弗诺率领的“冒险”号首次有记录地穿越南极圈。", en: "Cook's Resolution and Furneaux's Adventure make the first recorded crossing of the Antarctic Circle." },
   ],
   "01-18": [
-    { id: "history:01-18:2", year: 1871, zh: "德意志帝国在凡尔赛宫镜厅宣告成立，普鲁士国王威廉一世被宣布为德意志皇帝。", en: "The German Empire is proclaimed in the Hall of Mirrors at Versailles, with Wilhelm I of Prussia as emperor." },
+    { id: "history:01-18:2", year: 1871, zh: "威廉一世在凡尔赛宫镜厅被宣布为德意志皇帝。", en: "William I is proclaimed German emperor in the Hall of Mirrors at Versailles." },
   ],
   "01-19": [
     { id: "history:01-19:2", year: 1736, zh: "瓦特出生于苏格兰格里诺克（旧历1月19日，公历1月30日），他改良的蒸汽机后来推动了工业革命。", en: "James Watt is born in Greenock, Scotland (January 19 Old Style, January 30 Gregorian); his improved steam engine will help drive the Industrial Revolution." },
   ],
   "01-20": [
-    { id: "history:01-20:2", year: 1265, zh: "西蒙·德·孟福尔召集的议会在威斯敏斯特开幕，首次邀请城镇代表参加，被视为英国下议院的雏形。", en: "Simon de Montfort's parliament meets at Westminster, the first to summon town representatives: an early ancestor of the House of Commons." },
+    { id: "history:01-20:2", year: 1265, zh: "西蒙·德·孟福尔召集的议会在威斯敏斯特召开，城市代表与郡骑士共同讨论全国事务（儒略历）。", en: "Simon de Montfort's parliament meets at Westminster, bringing town representatives and knights of the shires together to discuss national affairs (Julian date)." },
   ],
   "01-21": [
     { id: "history:01-21:2", year: 1954, zh: "世界上第一艘核动力潜艇「鹦鹉螺号」在美国下水。", en: "USS Nautilus, the world's first nuclear-powered submarine, is launched in Connecticut." },
@@ -1434,7 +1434,7 @@ const HISTORY_MORE = {
     { id: "history:01-29:2", year: 1845, zh: "爱伦·坡的诗《乌鸦》在纽约《晚镜报》上发表，几乎一夜成名。", en: "Edgar Allan Poe's poem The Raven appears in the New York Evening Mirror and makes him famous almost overnight." },
   ],
   "01-30": [
-    { id: "history:01-30:2", year: 1649, zh: "英格兰国王查理一世在伦敦白厅外被处决，英格兰随后建立共和国，直至1660年王政复辟。", en: "King Charles I of England is executed outside Whitehall in London; England subsequently becomes a republic until the restoration of the monarchy in 1660." },
+    { id: "history:01-30:2", year: 1649, zh: "英格兰国王查理一世在伦敦白厅被处决（儒略历）。", en: "King Charles I of England is executed at Whitehall in London (Julian date)." },
   ],
   "01-31": [
     { id: "history:01-31:2", year: 1797, zh: "奥地利作曲家舒伯特出生于维也纳，他在 31 年的短暂一生中写下六百多首艺术歌曲。", en: "Franz Schubert is born in Vienna; in a life of only 31 years he will write more than 600 songs." },
@@ -1467,16 +1467,16 @@ const HISTORY_MORE = {
     { id: "history:02-09:2", year: 1969, zh: "波音 747 首飞成功，这架「巨无霸」让远程航空旅行走向大众。", en: "The Boeing 747 makes its first flight; the 'jumbo jet' will bring long-haul air travel to the masses." },
   ],
   "02-10": [
-    { id: "history:02-10:2", year: 1763, zh: "英、法、西三国签订《巴黎和约》，七年战争结束，法国失去在北美的大片领土。", en: "The Treaty of Paris ends the Seven Years' War; France cedes most of its North American territory." },
+    { id: "history:02-10:2", year: 1763, zh: "英国、法国和西班牙签订《巴黎和约》，法国将加拿大割让给英国。", en: "Britain, France and Spain sign the Treaty of Paris; France cedes Canada to Britain." },
   ],
   "02-11": [
     { id: "history:02-11:2", year: 1847, zh: "爱迪生出生于美国俄亥俄州米兰镇，一生拥有一千多项美国专利。", en: "Thomas Edison is born in Milan, Ohio; he will hold more than a thousand U.S. patents." },
   ],
   "02-12": [
-    { id: "history:02-12:2", year: 1912, zh: "隆裕太后代清帝溥仪颁布退位诏书，延续两千多年的帝制在中国结束。", en: "The Xuantong Emperor Puyi abdicates, ending more than two thousand years of imperial rule in China." },
+    { id: "history:02-12:2", year: 1912, zh: "隆裕太后颁布宣统帝退位诏书，清朝统治结束。", en: "Empress Dowager Longyu issues the abdication edict for the Xuantong Emperor, ending Qing rule." },
   ],
   "02-13": [
-    { id: "history:02-13:2", year: 1945, zh: "盟军开始轰炸德国德累斯顿，这座有「易北河上的佛罗伦萨」之称的古城几乎被夷为平地。", en: "Allied bombers begin their raids on Dresden; the city once called 'Florence on the Elbe' is largely destroyed." },
+    { id: "history:02-13:2", year: 1945, zh: "盟军开始轰炸德国德累斯顿，城内历史中心遭受严重破坏。", en: "Allied bombing of Dresden, Germany begins; the historic city centre is severely damaged." },
   ],
   "02-14": [
     { id: "history:02-14:2", year: 1990, zh: "旅行者一号将相机转向地球，从约60亿公里外拍下著名的「暗淡蓝点」，照片中的地球不足一个像素大小。", en: "Voyager 1 points its camera toward Earth from about six billion kilometres away, capturing the Pale Blue Dot: Earth smaller than a single pixel." },
@@ -1491,22 +1491,22 @@ const HISTORY_MORE = {
     { id: "history:02-17:2", year: 1904, zh: "普契尼的歌剧《蝴蝶夫人》在米兰斯卡拉歌剧院首演，首演反响冷淡，修改后才大获成功。", en: "Puccini's opera Madama Butterfly premieres at La Scala in Milan; it fails at first and succeeds only after revision." },
   ],
   "02-18": [
-    { id: "history:02-18:2", year: 1564, zh: "米开朗基罗在罗马去世，享年 88 岁，临终前几天仍在雕刻。", en: "Michelangelo dies in Rome at 88, still carving sculpture days before his death." },
+    { id: "history:02-18:2", year: 1564, zh: "意大利艺术家米开朗基罗在罗马去世，享年 88 岁（儒略历）。", en: "Italian artist Michelangelo dies in Rome aged 88 (Julian date)." },
   ],
   "02-19": [
-    { id: "history:02-19:2", year: 1473, zh: "哥白尼出生于波兰托伦，他后来提出了日心说。", en: "Nicolaus Copernicus is born in Toruń, Poland; he will later put the Sun at the centre of the cosmos." },
+    { id: "history:02-19:2", year: 1473, zh: "天文学家尼古拉·哥白尼出生于托伦；他后来提出日心体系（儒略历）。", en: "Astronomer Nicolaus Copernicus is born in Toruń; he later develops a heliocentric system (Julian date)." },
   ],
   "02-20": [
-    { id: "history:02-20:2", year: 1872, zh: "纽约大都会艺术博物馆向公众开放。", en: "The Metropolitan Museum of Art opens to the public in New York." },
+    { id: "history:02-20:2", year: 1947, zh: "英国政府宣布，计划最迟于 1948 年 6 月将英属印度的权力移交印度人。", en: "The British government announces its intention to transfer power in British India to Indian hands by June 1948 at the latest." },
   ],
   "02-21": [
-    { id: "history:02-21:2", year: 1848, zh: "马克思和恩格斯的《共产党宣言》在伦敦出版。", en: "Marx and Engels's Communist Manifesto is published in London." },
+    { id: "history:02-21:2", year: 1965, zh: "马尔科姆·X 在纽约奥杜邦舞厅遇刺身亡。", en: "Malcolm X is assassinated at the Audubon Ballroom in New York." },
   ],
   "02-22": [
     { id: "history:02-22:2", year: 1857, zh: "德国物理学家赫兹出生于汉堡，他首次证实了电磁波的存在，频率单位「赫兹」即以他命名。", en: "Physicist Heinrich Hertz is born in Hamburg; he will prove that electromagnetic waves exist, and the unit of frequency bears his name." },
   ],
   "02-23": [
-    { id: "history:02-23:2", year: 1685, zh: "作曲家亨德尔出生于哈雷（今德国），他后来在伦敦创作清唱剧《弥赛亚》。", en: "George Frideric Handel is born in Halle (now Germany); he will later compose the oratorio Messiah in London." },
+    { id: "history:02-23:2", year: 1685, zh: "作曲家格奥尔格·弗里德里希·亨德尔出生于哈雷（儒略历；公历为 3 月 5 日）。", en: "Composer George Frideric Handel is born in Halle (Julian date; 5 March in the Gregorian calendar)." },
   ],
   "02-24": [
     { id: "history:02-24:2", year: 1786, zh: "威廉·格林出生于德国哈瑙，他和哥哥雅各布一起收集整理了《格林童话》。", en: "Wilhelm Grimm is born in Hanau, Germany; with his brother Jacob he will collect Grimms' Fairy Tales." },
@@ -1545,7 +1545,7 @@ const HISTORY_MORE = {
     { id: "history:03-06:2", year: 1899, zh: "拜耳公司注册「阿司匹林」商标，这种药至今仍是世界上用量最大的药物之一。", en: "Bayer registers the trademark Aspirin, still one of the most widely used medicines in the world." },
   ],
   "03-07": [
-    { id: "history:03-07:2", year: 1274, zh: "神学家托马斯·阿奎那去世，他试图让亚里士多德哲学与基督教信仰相互调和。", en: "Theologian Thomas Aquinas dies; he sought to reconcile Aristotle's philosophy with Christian faith." },
+    { id: "history:03-07:2", year: 1274, zh: "神学家托马斯·阿奎那去世；他的著作将亚里士多德哲学与基督教思想结合（儒略历）。", en: "Theologian Thomas Aquinas dies; his writings brought Aristotelian philosophy together with Christian thought (Julian date)." },
   ],
   "03-08": [
     { id: "history:03-08:2", year: 1917, zh: "彼得格勒妇女在国际妇女节举行罢工和游行（俄历2月23日，公历3月8日），揭开推翻沙皇统治的二月革命序幕。", en: "Women in Petrograd strike and march on International Women's Day (February 23 Old Style, March 8 Gregorian), sparking the February Revolution that topples the tsar." },
@@ -1563,13 +1563,13 @@ const HISTORY_MORE = {
     { id: "history:03-12:2", year: 1925, zh: "孙中山在北京病逝，终年58岁。1979年，中国将这一天定为植树节。", en: "Sun Yat-sen dies in Beijing, aged 58. In 1979 China made the date its national Tree Planting Day." },
   ],
   "03-13": [
-    { id: "history:03-13:2", year: 1733, zh: "化学家普里斯特利出生于英格兰，他后来分离出了氧气。", en: "Chemist Joseph Priestley is born in England; he will later isolate oxygen." },
+    { id: "history:03-13:2", year: 1733, zh: "化学家约瑟夫·普里斯特利出生于英格兰；他后来分离出氧气（儒略历）。", en: "Chemist Joseph Priestley is born in England; he later isolates oxygen (Julian date)." },
   ],
   "03-14": [
     { id: "history:03-14:2", year: 1883, zh: "马克思在伦敦逝世，3月17日安葬于海格特公墓。", en: "Karl Marx dies in London and is buried at Highgate Cemetery on March 17." },
   ],
   "03-15": [
-    { id: "history:03-15:2", year: 1493, zh: "哥伦布结束第一次航行，回到西班牙帕洛斯港。", en: "Columbus returns to the Spanish port of Palos at the end of his first voyage." },
+    { id: "history:03-15:2", year: 1493, zh: "克里斯托弗·哥伦布在首次航行后返回西班牙帕洛斯（儒略历）。", en: "Christopher Columbus returns to Palos, Spain, after his first voyage (Julian date)." },
   ],
   "03-16": [
     { id: "history:03-16:2", year: 1802, zh: "美国西点军校成立。", en: "The United States Military Academy at West Point is founded." },
@@ -1578,13 +1578,13 @@ const HISTORY_MORE = {
     { id: "history:03-17:2", year: 1958, zh: "美国发射先锋一号卫星，它至今仍在轨道上，是在轨时间最长的人造物体。", en: "The U.S. launches Vanguard 1; still in orbit today, it is the oldest human-made object still in orbit." },
   ],
   "03-18": [
-    { id: "history:03-18:2", year: 1662, zh: "帕斯卡参与创办的公共马车线路在巴黎开通，被视为世界上最早的公共交通。", en: "A public carriage service co-founded by Blaise Pascal begins in Paris, often called the first public transit." },
+    { id: "history:03-18:2", year: 1662, zh: "帕斯卡参与创办的公共马车公司在巴黎开通第一条定线服务。", en: "The public carriage company co-founded by Pascal opens its first scheduled route in Paris." },
   ],
   "03-19": [
     { id: "history:03-19:2", year: 1918, zh: "美国《标准时间法》正式成为法律，确立联邦标准时区制度，并引入夏令时。", en: "The U.S. Standard Time Act is signed into law, establishing federal standard time zones and introducing daylight saving time." },
   ],
   "03-20": [
-    { id: "history:03-20:2", year: 1800, zh: "伏打写信给英国皇家学会，介绍他发明的伏打电堆，这是世界上第一个电池。", en: "Alessandro Volta writes to the Royal Society describing his voltaic pile, the first electric battery." },
+    { id: "history:03-20:2", year: 1800, zh: "亚历山德罗·伏特致信英国皇家学会主席，介绍能够持续产生电流的伏打电堆。", en: "Alessandro Volta writes to the president of the Royal Society describing the voltaic pile, which could produce a continuous electric current." },
   ],
   "03-21": [
     { id: "history:03-21:2", year: 2006, zh: "推特联合创始人杰克·多西发出第一条推文。", en: "Twitter co-founder Jack Dorsey sends the first tweet." },
@@ -1596,7 +1596,7 @@ const HISTORY_MORE = {
     { id: "history:03-23:2", year: 1857, zh: "纽约一家安装了奥蒂斯客运电梯的百货商店正式开业，成为现代客运电梯发展史上的重要里程碑。", en: "A New York department store equipped with an Otis passenger elevator opens, marking a milestone in the development of modern passenger elevators." },
   ],
   "03-24": [
-    { id: "history:03-24:2", year: 1603, zh: "英国女王伊丽莎白一世去世，苏格兰国王詹姆斯六世继位，英格兰与苏格兰同戴一顶王冠。", en: "Queen Elizabeth I dies; James VI of Scotland succeeds her, uniting the crowns of England and Scotland." },
+    { id: "history:03-24:2", year: 1603, zh: "英格兰女王伊丽莎白一世去世，苏格兰国王詹姆斯六世继承英格兰王位（儒略历）。", en: "Queen Elizabeth I of England dies and King James VI of Scotland succeeds to the English throne (Julian date)." },
   ],
   "03-25": [
     { id: "history:03-25:2", year: 1655, zh: "惠更斯发现土星最大的卫星土卫六（泰坦）。", en: "Christiaan Huygens discovers Titan, Saturn's largest moon." },
@@ -1632,28 +1632,28 @@ const HISTORY_MORE = {
     { id: "history:04-04:2", year: 1968, zh: "马丁·路德·金在田纳西州孟菲斯遇刺身亡，年仅 39 岁。", en: "Martin Luther King Jr. is assassinated in Memphis, Tennessee, at the age of 39." },
   ],
   "04-05": [
-    { id: "history:04-05:2", year: 1588, zh: "英国哲学家霍布斯出生，他在《利维坦》中探讨了国家权力的来源。", en: "Philosopher Thomas Hobbes is born in England; in Leviathan he will ask where the power of the state comes from." },
+    { id: "history:04-05:2", year: 1588, zh: "英国哲学家霍布斯出生（儒略历），后来在《利维坦》中探讨国家权力。", en: "English philosopher Thomas Hobbes is born (Julian calendar); he later explores state power in Leviathan." },
   ],
   "04-06": [
     { id: "history:04-06:2", year: 1917, zh: "美国对德国宣战，加入第一次世界大战。", en: "The United States declares war on Germany and enters the First World War." },
   ],
   "04-07": [
-    { id: "history:04-07:2", year: 1795, zh: "法国通过法律，正式采用「米」作为长度单位，公制由此诞生。", en: "France adopts the metre by law as its unit of length, giving birth to the metric system." },
+    { id: "history:04-07:2", year: 1795, zh: "法国颁布度量衡法，规定面积、容积和重量单位的名称。", en: "France passes a weights and measures law establishing names for units of area, capacity and weight." },
   ],
   "04-08": [
     { id: "history:04-08:2", year: 1904, zh: "英国与法国签订《英法协约》，了结多项殖民地争端，两国关系由此显著改善。", en: "Britain and France sign the Entente Cordiale, settling colonial disputes and markedly improving Anglo-French relations." },
   ],
   "04-09": [
-    { id: "history:04-09:2", year: 1682, zh: "法国探险家拉萨尔抵达密西西比河口，宣布整个流域归法国所有，命名为路易斯安那。", en: "French explorer La Salle reaches the mouth of the Mississippi and claims its basin for France, naming it Louisiana." },
+    { id: "history:04-09:2", year: 1682, zh: "法国探险家拉萨尔在密西西比河口附近举行仪式，宣称该地区归法国所有，命名为路易斯安那。", en: "Near the Mississippi's mouth, French explorer La Salle holds a ceremony claiming the territory for France and naming it Louisiana." },
   ],
   "04-10": [
     { id: "history:04-10:2", year: 1971, zh: "美国乒乓球队抵达中国访问，「乒乓外交」打开了中美交往的大门。", en: "The U.S. table tennis team arrives in China; 'ping-pong diplomacy' opens the door between the two countries." },
   ],
   "04-11": [
-    { id: "history:04-11:2", year: 1814, zh: "拿破仑签署《枫丹白露条约》宣布退位，随后被流放到厄尔巴岛。", en: "Napoleon abdicates under the Treaty of Fontainebleau and is exiled to the island of Elba." },
+    { id: "history:04-11:2", year: 1814, zh: "《枫丹白露条约》签订，规定拿破仑成为厄尔巴岛的统治者。", en: "The Treaty of Fontainebleau is signed, making Napoleon sovereign of the island of Elba." },
   ],
   "04-12": [
-    { id: "history:04-12:2", year: 1981, zh: "哥伦比亚号航天飞机首次发射，这是世界上第一架可重复使用的航天器。", en: "The space shuttle Columbia makes its first launch, the first reusable spacecraft." },
+    { id: "history:04-12:2", year: 1981, zh: "哥伦比亚号升空，完成航天飞机的首次发射。", en: "Columbia lifts off on the first Space Shuttle flight." },
   ],
   "04-13": [
     { id: "history:04-13:2", year: 1743, zh: "托马斯·杰斐逊出生于弗吉尼亚，他后来起草了《独立宣言》。", en: "Thomas Jefferson is born in Virginia; he will draft the Declaration of Independence." },
@@ -1662,13 +1662,13 @@ const HISTORY_MORE = {
     { id: "history:04-14:2", year: 1865, zh: "林肯在华盛顿福特剧院观剧时遭枪击，次日清晨去世。", en: "Abraham Lincoln is shot at Ford's Theatre in Washington and dies the next morning." },
   ],
   "04-15": [
-    { id: "history:04-15:2", year: 1452, zh: "达·芬奇出生于意大利芬奇镇附近。", en: "Leonardo da Vinci is born near the town of Vinci, Italy." },
+    { id: "history:04-15:2", year: 1452, zh: "达·芬奇出生于芬奇附近（儒略历）。", en: "Leonardo da Vinci is born near Vinci (Julian calendar)." },
   ],
   "04-16": [
-    { id: "history:04-16:2", year: 1746, zh: "卡洛登战役在苏格兰高地爆发，这是英国本土上的最后一场激战。", en: "The Battle of Culloden is fought in the Scottish Highlands, the last pitched battle on British soil." },
+    { id: "history:04-16:2", year: 1746, zh: "卡洛登战役在苏格兰爆发（儒略历），是英国本岛最后一场会战。", en: "The Battle of Culloden is fought in Scotland (Julian calendar), the last pitched battle on the British mainland." },
   ],
   "04-17": [
-    { id: "history:04-17:2", year: 1895, zh: "中日签订《马关条约》，中国割让台湾，并赔款白银两亿两。", en: "China and Japan sign the Treaty of Shimonoseki; China cedes Taiwan and pays an indemnity of 200 million taels of silver." },
+    { id: "history:04-17:2", year: 1895, zh: "中日签订《马关条约》，条约规定割让台湾，并赔款白银两亿两。", en: "China and Japan sign the Treaty of Shimonoseki, which provides for the cession of Taiwan and an indemnity of 200 million taels." },
   ],
   "04-18": [
     { id: "history:04-18:2", year: 1955, zh: "爱因斯坦在美国普林斯顿去世，享年 76 岁。", en: "Albert Einstein dies in Princeton, New Jersey, at the age of 76." },
@@ -1677,13 +1677,13 @@ const HISTORY_MORE = {
     { id: "history:04-19:2", year: 1882, zh: "达尔文在英国唐恩宅去世，后来被安葬于威斯敏斯特教堂，与牛顿相距不远。", en: "Charles Darwin dies at Down House in England; he is later buried in Westminster Abbey, near Isaac Newton." },
   ],
   "04-20": [
-    { id: "history:04-20:2", year: 1862, zh: "巴斯德和贝尔纳进行早期巴氏杀菌实验，利用加热减少液体中的微生物。", en: "Louis Pasteur and Claude Bernard conduct an early pasteurisation experiment, using heat to reduce microbial populations in liquids." },
+    { id: "history:04-20:2", year: 1814, zh: "拿破仑在枫丹白露向帝国近卫军告别。", en: "Napoleon bids farewell to his Imperial Guard at Fontainebleau." },
   ],
   "04-21": [
     { id: "history:04-21:2", year: 1836, zh: "圣哈辛托战役中，得克萨斯军队在十几分钟内击溃墨西哥军队，次日俘获圣安纳将军。", en: "At the Battle of San Jacinto, Texan forces rout the Mexican army in under twenty minutes; General Santa Anna is captured the next day." },
   ],
   "04-22": [
-    { id: "history:04-22:2", year: 1724, zh: "哲学家康德出生于柯尼斯堡，他一生几乎没有离开过这座城市。", en: "Philosopher Immanuel Kant is born in Königsberg, a city he will barely leave in his lifetime." },
+    { id: "history:04-22:2", year: 1724, zh: "哲学家康德出生于柯尼斯堡。", en: "Philosopher Immanuel Kant is born in Königsberg." },
   ],
   "04-23": [
     { id: "history:04-23:2", year: 2005, zh: "YouTube 上传了第一段视频《我在动物园》，只有 19 秒。", en: "The first YouTube video, Me at the zoo, is uploaded. It is 19 seconds long." },
@@ -1695,10 +1695,10 @@ const HISTORY_MORE = {
     { id: "history:04-25:2", year: 1859, zh: "苏伊士运河在塞得港破土动工，十年后通航。", en: "Ground is broken for the Suez Canal at Port Said; it will open ten years later." },
   ],
   "04-26": [
-    { id: "history:04-26:2", year: 1564, zh: "莎士比亚在斯特拉特福受洗，他的确切生日没有留下记录。", en: "William Shakespeare is baptised in Stratford-upon-Avon; his exact birth date is not recorded." },
+    { id: "history:04-26:2", year: 1564, zh: "莎士比亚在斯特拉特福受洗（儒略历），他的确切生日没有留下记录。", en: "William Shakespeare is baptised in Stratford-upon-Avon (Julian calendar); his exact birth date is not recorded." },
   ],
   "04-27": [
-    { id: "history:04-27:2", year: 1667, zh: "弥尔顿签约出售《失乐园》的版权，首付5英镑，另有附条件的后续付款。", en: "John Milton signs a contract for the copyright of Paradise Lost, with £5 upfront and further conditional payments." },
+    { id: "history:04-27:2", year: 1667, zh: "弥尔顿与出版商就《失乐园》达成协议（儒略历）。", en: "John Milton and a publisher agree on the publication of Paradise Lost (Julian calendar)." },
   ],
   "04-28": [
     { id: "history:04-28:2", year: 1789, zh: "「邦蒂号」上发生叛变，船长布莱和 18 名船员被放到一条小艇上漂流。", en: "Mutiny breaks out on HMS Bounty; Captain Bligh and 18 men are set adrift in a small boat." },
@@ -1716,7 +1716,7 @@ const HISTORY_MORE = {
     { id: "history:05-02:2", year: 1945, zh: "柏林守军向苏军投降，欧洲战场的战事接近尾声。", en: "The Berlin garrison surrenders to the Soviet army, as the war in Europe nears its end." },
   ],
   "05-03": [
-    { id: "history:05-03:2", year: 1469, zh: "马基雅维利出生于佛罗伦萨，后来写出《君主论》。", en: "Niccolò Machiavelli is born in Florence; he will write The Prince." },
+    { id: "history:05-03:2", year: 1469, zh: "马基雅维利出生于佛罗伦萨（儒略历），后来写出《君主论》。", en: "Niccolò Machiavelli is born in Florence (Julian calendar); he will write The Prince." },
   ],
   "05-04": [
     { id: "history:05-04:2", year: 1904, zh: "查尔斯·罗尔斯与亨利·莱斯在曼彻斯特会面，劳斯莱斯的故事由此开始。", en: "Charles Rolls meets Henry Royce in Manchester, beginning the story of Rolls-Royce." },
@@ -1734,13 +1734,13 @@ const HISTORY_MORE = {
     { id: "history:05-08:2", year: 1980, zh: "世界卫生组织正式宣布天花已被消灭，这是人类消灭的第一种传染病。", en: "The World Health Organization declares smallpox eradicated, the first human disease ever wiped out." },
   ],
   "05-09": [
-    { id: "history:05-09:2", year: 1671, zh: "托马斯·布拉德企图从伦敦塔盗走英国王冠珠宝，失手被擒，后来竟获国王赦免。", en: "Thomas Blood tries to steal the Crown Jewels from the Tower of London; caught, he is later pardoned by the king." },
+    { id: "history:05-09:2", year: 1927, zh: "澳大利亚堪培拉的临时议会大厦正式启用，由约克公爵主持开幕。", en: "The Duke of York opens Australia's provisional Parliament House in Canberra." },
   ],
   "05-10": [
     { id: "history:05-10:2", year: 1869, zh: "「金道钉」在犹他州打下，美国第一条横贯大陆铁路全线贯通。", en: "The golden spike is driven in Utah, completing the first transcontinental railroad in the United States." },
   ],
   "05-11": [
-    { id: "history:05-11:2", year: 330, zh: "君士坦丁大帝为新都君士坦丁堡举行落成典礼。", en: "Emperor Constantine dedicates his new capital, Constantinople." },
+    { id: "history:05-11:2", year: 330, zh: "君士坦丁堡举行正式落成典礼（儒略历）。", en: "Constantinople is formally dedicated (Julian calendar)." },
   ],
   "05-12": [
     { id: "history:05-12:2", year: 2008, zh: "四川汶川发生大地震（中国地震局测定面波震级8.0，美国地质调查局测定矩震级7.9），近七万人遇难。", en: "A major earthquake strikes Wenchuan, Sichuan (surface-wave magnitude 8.0 according to CEA; moment magnitude 7.9 according to USGS), killing nearly 70,000 people." },
@@ -1764,7 +1764,7 @@ const HISTORY_MORE = {
     { id: "history:05-18:2", year: 1872, zh: "哲学家罗素出生于威尔士，后来获得诺贝尔文学奖。", en: "Philosopher Bertrand Russell is born in Wales; he will later win the Nobel Prize in Literature." },
   ],
   "05-19": [
-    { id: "history:05-19:2", year: 1536, zh: "英王亨利八世的第二任王后安妮·博林在伦敦塔被处决。", en: "Anne Boleyn, second wife of Henry VIII, is executed at the Tower of London." },
+    { id: "history:05-19:2", year: 1536, zh: "英王亨利八世的第二任王后安妮·博林在伦敦塔被处决（儒略历）。", en: "Anne Boleyn, second wife of Henry VIII, is executed at the Tower of London (Julian calendar)." },
   ],
   "05-20": [
     { id: "history:05-20:2", year: 1873, zh: "雅各布·戴维斯与利维·施特劳斯公司获得用金属铆钉加固口袋开口的专利，标志着现代牛仔裤的诞生。", en: "Jacob Davis and Levi Strauss & Co. receive a patent for reinforcing pocket openings with metal rivets, marking the birth of modern blue jeans." },
@@ -1785,7 +1785,7 @@ const HISTORY_MORE = {
     { id: "history:05-25:2", year: 1977, zh: "电影《星球大战》在美国上映。", en: "Star Wars opens in American cinemas." },
   ],
   "05-26": [
-    { id: "history:05-26:2", year: 1897, zh: "布拉姆·斯托克的小说《德古拉》在伦敦出版。", en: "Bram Stoker's novel Dracula is published in London." },
+    { id: "history:05-26:2", year: 1923, zh: "首届勒芒 24 小时耐力赛在法国开赛。", en: "The first 24 Hours of Le Mans endurance race starts in France." },
   ],
   "05-27": [
     { id: "history:05-27:2", year: 1703, zh: "彼得大帝在涅瓦河口建城，圣彼得堡由此诞生。", en: "Peter the Great founds Saint Petersburg at the mouth of the Neva." },
@@ -1794,10 +1794,10 @@ const HISTORY_MORE = {
     { id: "history:05-28:2", year: 1937, zh: "德国大众汽车公司成立，「大众」意即「人民的汽车」。", en: "Volkswagen is founded in Germany; its name means 'the people's car'." },
   ],
   "05-29": [
-    { id: "history:05-29:2", year: 1453, zh: "奥斯曼军队攻陷君士坦丁堡，延续千年的拜占庭帝国灭亡。", en: "Ottoman forces capture Constantinople, ending the thousand-year Byzantine Empire." },
+    { id: "history:05-29:2", year: 1453, zh: "奥斯曼军队攻陷君士坦丁堡（儒略历），延续千年的拜占庭帝国灭亡。", en: "Ottoman forces capture Constantinople (Julian calendar), ending the thousand-year Byzantine Empire." },
   ],
   "05-30": [
-    { id: "history:05-30:2", year: 1431, zh: "圣女贞德在法国鲁昂被处以火刑，年仅 19 岁。", en: "Joan of Arc is burned at the stake in Rouen, France, aged 19." },
+    { id: "history:05-30:2", year: 1431, zh: "圣女贞德在法国鲁昂被处以火刑（儒略历）。", en: "Joan of Arc is burned at the stake in Rouen, France (Julian calendar)." },
   ],
   "05-31": [
     { id: "history:05-31:2", year: 1859, zh: "伦敦威斯敏斯特宫的大钟「大本钟」开始走时。", en: "The great clock of Big Ben at the Palace of Westminster begins keeping time." },
@@ -1821,7 +1821,7 @@ const HISTORY_MORE = {
     { id: "history:06-06:2", year: 1844, zh: "基督教青年会（YMCA）在伦敦成立。", en: "The Young Men's Christian Association (YMCA) is founded in London." },
   ],
   "06-07": [
-    { id: "history:06-07:2", year: 1494, zh: "西班牙和葡萄牙签订《托尔德西里亚斯条约》，沿一条经线瓜分欧洲以外的新发现土地。", en: "Spain and Portugal sign the Treaty of Tordesillas, dividing newly found lands outside Europe along a meridian." },
+    { id: "history:06-07:2", year: 1494, zh: "卡斯蒂利亚与阿拉贡王室同葡萄牙签订《托尔德西里亚斯条约》，划定一条由极到极的分界线（儒略历）。", en: "Castile and Aragon and Portugal sign the Treaty of Tordesillas, drawing a pole-to-pole demarcation line (Julian date)." },
   ],
   "06-08": [
     { id: "history:06-08:2", year: 1867, zh: "建筑师弗兰克·劳埃德·赖特出生于美国威斯康星州。", en: "Architect Frank Lloyd Wright is born in Wisconsin." },
@@ -1830,7 +1830,7 @@ const HISTORY_MORE = {
     { id: "history:06-09:2", year: 1928, zh: "金斯福德·史密斯及其机组共四人抵达澳大利亚布里斯班，完成首次跨太平洋飞行。", en: "Charles Kingsford Smith and his three fellow crew members land in Brisbane, completing the first transpacific flight." },
   ],
   "06-10": [
-    { id: "history:06-10:2", year: 1935, zh: "「匿名戒酒会」在美国俄亥俄州阿克伦成立。", en: "Alcoholics Anonymous is founded in Akron, Ohio." },
+    { id: "history:06-10:2", year: 1935, zh: "匿名戒酒会把这一天视为其成立纪念日。", en: "Alcoholics Anonymous observes this date as its founding anniversary." },
   ],
   "06-11": [
     { id: "history:06-11:2", year: 1776, zh: "大陆会议任命包括杰斐逊、富兰克林在内的五人委员会起草《独立宣言》。", en: "The Continental Congress appoints a committee of five, including Jefferson and Franklin, to draft the Declaration of Independence." },
@@ -1845,10 +1845,10 @@ const HISTORY_MORE = {
     { id: "history:06-14:2", year: 1951, zh: "为美国人口普查局研制的 UNIVAC I 在费城举行正式启用仪式，它是最早的商用电子计算机之一。", en: "A dedication ceremony for the U.S. Census Bureau's UNIVAC I, one of the earliest commercial electronic computers, is held in Philadelphia." },
   ],
   "06-15": [
-    { id: "history:06-15:2", year: 1844, zh: "固特异获得橡胶硫化法的专利，橡胶从此不再遇热发黏、遇冷变脆。", en: "Charles Goodyear patents vulcanised rubber, which no longer turns sticky in heat or brittle in cold." },
+    { id: "history:06-15:2", year: 1844, zh: "固特异获得橡胶加工专利，硫化处理使橡胶在冷热变化下更稳定。", en: "Charles Goodyear receives a patent for rubber treatment; vulcanization makes rubber more stable across temperature changes." },
   ],
   "06-16": [
-    { id: "history:06-16:2", year: 1903, zh: "福特汽车公司在美国底特律成立。", en: "The Ford Motor Company is incorporated in Detroit." },
+    { id: "history:06-16:2", year: 1903, zh: "福特汽车公司在密歇根州订立的创立文件标注了这一天的日期。", en: "Ford Motor Company's articles of association, created in Michigan, bear this date." },
   ],
   "06-17": [
     { id: "history:06-17:2", year: 1631, zh: "莫卧儿王后慕塔芝·玛哈尔去世，沙贾汗为她修建了泰姬陵。", en: "Mughal empress Mumtaz Mahal dies; Shah Jahan will build the Taj Mahal in her memory." },
@@ -1875,10 +1875,10 @@ const HISTORY_MORE = {
     { id: "history:06-24:2", year: 1859, zh: "索尔费里诺战役爆发，目睹惨状的杜南后来倡议成立红十字会。", en: "The Battle of Solferino is fought; Henry Dunant, who witnesses its aftermath, will go on to found the Red Cross." },
   ],
   "06-25": [
-    { id: "history:06-25:2", year: 1876, zh: "小大角战役中，卡斯特率领的美军骑兵被拉科塔等部族联军全歼。", en: "At the Battle of the Little Bighorn, Lakota and allied warriors wipe out Custer's U.S. cavalry force." },
+    { id: "history:06-25:2", year: 1876, zh: "小大角战役中，拉科塔等部族战士击败卡斯特指挥的美军骑兵，他所率的五个连全部覆灭。", en: "At Little Bighorn, Lakota and allied warriors defeat Custer's cavalry; the five companies under his command are destroyed." },
   ],
   "06-26": [
-    { id: "history:06-26:2", year: 1974, zh: "俄亥俄州一家超市第一次用扫描仪读取商品条形码，商品是一包口香糖。", en: "A supermarket in Ohio scans the first product barcode at a checkout: a pack of chewing gum." },
+    { id: "history:06-26:2", year: 1974, zh: "俄亥俄州一家超市首次用扫描仪读取统一产品代码完成商品结账，商品是一包口香糖。", en: "The first supermarket checkout using a UPC scanner records a pack of chewing gum in Ohio." },
   ],
   "06-27": [
     { id: "history:06-27:2", year: 1967, zh: "世界上第一台自动取款机在伦敦恩菲尔德的巴克莱银行投入使用。", en: "The world's first cash machine goes into service at a Barclays branch in Enfield, London." },
@@ -1890,7 +1890,7 @@ const HISTORY_MORE = {
     { id: "history:06-29:2", year: 1900, zh: "《小王子》作者圣埃克苏佩里出生于法国里昂。", en: "Antoine de Saint-Exupéry, author of The Little Prince, is born in Lyon, France." },
   ],
   "06-30": [
-    { id: "history:06-30:2", year: 1859, zh: "法国杂技演员布隆丹走钢丝横跨尼亚加拉大瀑布。", en: "French acrobat Charles Blondin crosses Niagara Falls on a tightrope." },
+    { id: "history:06-30:2", year: 1859, zh: "法国杂技演员布隆丹在尼亚加拉河峡谷走钢丝横过河流。", en: "French acrobat Charles Blondin crosses the Niagara River gorge on a tightrope." },
   ],
   "07-01": [
     { id: "history:07-01:2", year: 1867, zh: "加拿大联邦成立，这一天后来成为加拿大国庆日。", en: "Canadian Confederation takes effect; the day is now celebrated as Canada Day." },
@@ -1908,7 +1908,7 @@ const HISTORY_MORE = {
     { id: "history:07-05:2", year: 1996, zh: "克隆羊多莉在苏格兰出生，她是第一只由成年体细胞克隆的哺乳动物。", en: "Dolly the sheep is born in Scotland, the first mammal cloned from an adult cell." },
   ],
   "07-06": [
-    { id: "history:07-06:2", year: 1535, zh: "托马斯·莫尔因拒绝承认亨利八世为英国教会首脑而被处决，他是《乌托邦》的作者。", en: "Thomas More, author of Utopia, is executed for refusing to accept Henry VIII as head of the English church." },
+    { id: "history:07-06:2", year: 1535, zh: "《乌托邦》作者托马斯·莫尔因拒绝承认亨利八世的教会最高权威而被处决（儒略历）。", en: "Thomas More, author of Utopia, is executed for refusing Henry VIII's royal supremacy (Julian date)." },
   ],
   "07-07": [
     { id: "history:07-07:2", year: 1928, zh: "美国密苏里州一家面包店首次出售切片面包。", en: "Sliced bread is sold for the first time, by a bakery in Chillicothe, Missouri." },
@@ -1923,7 +1923,7 @@ const HISTORY_MORE = {
     { id: "history:07-10:2", year: 1856, zh: "特斯拉出生于今克罗地亚境内，他后来推动了交流电的普及。", en: "Nikola Tesla is born in what is now Croatia; he will champion alternating current." },
   ],
   "07-11": [
-    { id: "history:07-11:2", year: 1405, zh: "郑和率领船队第一次下西洋，这一天后来定为中国航海日。", en: "Zheng He sets out on the first of his great voyages to the Western Oceans; the day is now China's Maritime Day." },
+    { id: "history:07-11:2", year: 1979, zh: "美国「天空实验室」空间站重返地球大气层并解体，碎片散落在印度洋和澳大利亚。", en: "The U.S. Skylab space station reenters Earth's atmosphere and breaks apart, scattering debris over the Indian Ocean and Australia." },
   ],
   "07-12": [
     { id: "history:07-12:2", year: 1817, zh: "梭罗出生于马萨诸塞州康科德，后来写出《瓦尔登湖》。", en: "Henry David Thoreau is born in Concord, Massachusetts; he will write Walden." },
@@ -1941,7 +1941,7 @@ const HISTORY_MORE = {
     { id: "history:07-16:2", year: 1969, zh: "阿波罗 11 号从佛罗里达发射升空，飞向月球。", en: "Apollo 11 lifts off from Florida, bound for the Moon." },
   ],
   "07-17": [
-    { id: "history:07-17:2", year: 1717, zh: "亨德尔的《水上音乐》在泰晤士河上为英王乔治一世首演。", en: "Handel's Water Music is first performed for King George I on the River Thames." },
+    { id: "history:07-17:2", year: 1717, zh: "亨德尔的音乐在泰晤士河上为英王乔治一世的游船演奏，后来称作《水上音乐》（儒略历）。", en: "Handel's music, later known as Water Music, is played for George I's party on the Thames (Julian date)." },
   ],
   "07-18": [
     { id: "history:07-18:2", year: 1918, zh: "曼德拉出生于南非姆维佐村，他的生日后来被联合国定为「纳尔逊·曼德拉国际日」。", en: "Nelson Mandela is born in Mvezo, South Africa; the UN later makes his birthday Nelson Mandela International Day." },
@@ -1950,19 +1950,19 @@ const HISTORY_MORE = {
     { id: "history:07-19:2", year: 1848, zh: "塞尼卡福尔斯会议在纽约州召开，这是美国第一次女性权利大会。", en: "The Seneca Falls Convention opens in New York, the first women's rights convention in the United States." },
   ],
   "07-20": [
-    { id: "history:07-20:2", year: 1304, zh: "诗人彼特拉克出生于意大利阿雷佐，他被称为「人文主义之父」。", en: "Poet Petrarch is born in Arezzo, Italy; he will be called the father of humanism." },
+    { id: "history:07-20:2", year: 1304, zh: "诗人彼特拉克出生于意大利阿雷佐，他被称为「人文主义之父」（儒略历）。", en: "Poet Petrarch is born in Arezzo, Italy; he will be called the father of humanism (Julian date)." },
   ],
   "07-21": [
     { id: "history:07-21:2", year: 1899, zh: "海明威出生于美国伊利诺伊州橡树园，后来写出《老人与海》。", en: "Ernest Hemingway is born in Oak Park, Illinois; he will write The Old Man and the Sea." },
   ],
   "07-22": [
-    { id: "history:07-22:2", year: 1812, zh: "萨拉曼卡战役中，威灵顿率领的英葡联军击败法军。", en: "At the Battle of Salamanca, Wellington's Anglo-Portuguese army defeats the French." },
+    { id: "history:07-22:2", year: 1812, zh: "萨拉曼卡战役中，威灵顿率领的英、西、葡联军击败法军。", en: "At Salamanca, Wellington's British, Spanish and Portuguese forces defeat the French." },
   ],
   "07-23": [
-    { id: "history:07-23:2", year: 1829, zh: "美国人伯特获得「打字机」专利，这是美国最早的打字机专利。", en: "William Austin Burt patents his 'typographer', the first American patent for a typewriter." },
+    { id: "history:07-23:2", year: 1829, zh: "伯特获得一项「打字机」专利，他称这种装置为 typographer。", en: "William Austin Burt receives a patent for a typewriting device called the typographer." },
   ],
   "07-24": [
-    { id: "history:07-24:2", year: 1847, zh: "摩门教先驱者进入大盐湖谷，在那里建起了盐湖城。", en: "Mormon pioneers enter the Salt Lake Valley, where they will build Salt Lake City." },
+    { id: "history:07-24:2", year: 1847, zh: "杨百翰抵达大盐湖谷的先驱者营地，队伍中的先遣人员两天前已到。", en: "Brigham Young reaches the pioneers' Salt Lake Valley camp; the advance party arrived two days earlier." },
   ],
   "07-25": [
     { id: "history:07-25:2", year: 1909, zh: "布莱里奥驾驶单翼机飞越英吉利海峡，用时约 37 分钟。", en: "Louis Blériot flies a monoplane across the English Channel in about 37 minutes." },
@@ -1974,7 +1974,7 @@ const HISTORY_MORE = {
     { id: "history:07-27:2", year: 1866, zh: "跨大西洋海底电报电缆铺设成功，欧美之间的消息从几天缩短到几分钟。", en: "A transatlantic telegraph cable is successfully completed, cutting news between Europe and America from days to minutes." },
   ],
   "07-28": [
-    { id: "history:07-28:2", year: 1976, zh: "河北唐山发生 7.8 级大地震，整座城市几乎被夷为平地。", en: "A magnitude 7.8 earthquake strikes Tangshan, Hebei, levelling most of the city." },
+    { id: "history:07-28:2", year: 1976, zh: "河北唐山发生 7.8 级地震，约八成半建筑倒塌或严重受损。", en: "A magnitude 7.8 earthquake strikes Tangshan, Hebei; about 85% of buildings collapse or are severely damaged." },
   ],
   "07-29": [
     { id: "history:07-29:2", year: 1836, zh: "巴黎凯旋门落成，距拿破仑下令修建已过去三十年。", en: "The Arc de Triomphe is inaugurated in Paris, thirty years after Napoleon ordered it built." },
@@ -1983,7 +1983,7 @@ const HISTORY_MORE = {
     { id: "history:07-30:2", year: 1818, zh: "艾米莉·勃朗特出生于英格兰约克郡，后来写出《呼啸山庄》。", en: "Emily Brontë is born in Yorkshire, England; she will write Wuthering Heights." },
   ],
   "07-31": [
-    { id: "history:07-31:2", year: 1790, zh: "美国颁发第一项专利，内容是一种制造钾肥的方法。", en: "The United States issues its first patent, for a method of making potash." },
+    { id: "history:07-31:2", year: 1790, zh: "美国颁发第一项专利，内容是制造钾碱和珍珠灰的方法。", en: "The United States issues its first patent, for a method of making potash and pearl ash." },
   ],
   "08-01": [
     { id: "history:08-01:2", year: 1774, zh: "普里斯特利加热氧化汞，分离出一种能让蜡烛烧得更旺的气体：氧气。", en: "Joseph Priestley heats mercuric oxide and isolates a gas that makes candles burn brighter: oxygen." },
@@ -2016,31 +2016,31 @@ const HISTORY_MORE = {
     { id: "history:08-10:2", year: 1846, zh: "美国国会立法建立史密森学会，经费来自一位从未到过美国的英国科学家的遗赠。", en: "Congress establishes the Smithsonian Institution, funded by the bequest of a British scientist who never visited America." },
   ],
   "08-11": [
-    { id: "history:08-11:2", year: 1919, zh: "德国《魏玛宪法》签署，德国成为议会制共和国。", en: "The Weimar Constitution is signed, making Germany a parliamentary republic." },
+    { id: "history:08-11:2", year: 1919, zh: "德国《魏玛宪法》获签署，确立议会制共和国体制，并于三天后生效。", en: "Germany's Weimar Constitution is signed, establishing a parliamentary republic; it takes effect three days later." },
   ],
   "08-12": [
     { id: "history:08-12:2", year: 1990, zh: "古生物学家苏·亨德里克森在美国南达科他州发现一具保存极为完整的霸王龙化石，后来以她的名字命名为「苏」。", en: "Fossil hunter Sue Hendrickson finds one of the most complete Tyrannosaurus rex skeletons ever, in South Dakota; it is named Sue after her." },
   ],
   "08-13": [
-    { id: "history:08-13:2", year: 1913, zh: "英国冶金学家哈里·布雷尔利在谢菲尔德炼出早期不锈钢，为其工业应用奠定基础。", en: "Harry Brearley produces an early stainless steel in Sheffield, England, helping lay the foundation for its industrial use." },
+    { id: "history:08-13:2", year: 1899, zh: "电影导演阿尔弗雷德·希区柯克出生于英格兰莱顿斯通。", en: "Film director Alfred Hitchcock is born in Leytonstone, England." },
   ],
   "08-14": [
     { id: "history:08-14:2", year: 1959, zh: "美国探险者六号卫星拍下第一张从地球轨道上拍摄的地球照片。", en: "The U.S. satellite Explorer 6 takes the first photograph of Earth from orbit." },
   ],
   "08-15": [
-    { id: "history:08-15:2", year: 1947, zh: "印度脱离英国殖民统治获得独立，尼赫鲁发表《与命运的约会》演讲。", en: "India gains independence from British rule, and Nehru gives his 'Tryst with Destiny' speech." },
+    { id: "history:08-15:2", year: 1947, zh: "印度脱离英国统治获得独立；8月14日至15日午夜之际，尼赫鲁发表《与命运的约会》演讲。", en: "India gains independence from British rule; around midnight on August 14–15, Nehru gives his 'Tryst with Destiny' speech." },
   ],
   "08-16": [
     { id: "history:08-16:2", year: 1896, zh: "加拿大育空地区的克朗代克河支流发现黄金，引发淘金热。", en: "Gold is discovered in a tributary of the Klondike River in Canada's Yukon, setting off a gold rush." },
   ],
   "08-17": [
-    { id: "history:08-17:2", year: 1807, zh: "富尔顿的蒸汽船「克莱蒙特号」从纽约启航，开始在哈德逊河上的首航。", en: "Robert Fulton's steamboat leaves New York on its first voyage up the Hudson River." },
+    { id: "history:08-17:2", year: 1807, zh: "富尔顿的「北河蒸汽船」从纽约启航，沿哈德逊河驶向奥尔巴尼。", en: "Robert Fulton's North River Steamboat leaves New York for Albany along the Hudson River." },
   ],
   "08-18": [
     { id: "history:08-18:2", year: 1850, zh: "法国作家巴尔扎克在巴黎去世，留下九十多部作品组成的《人间喜剧》。", en: "French novelist Honoré de Balzac dies in Paris, leaving more than ninety works of The Human Comedy." },
   ],
   "08-19": [
-    { id: "history:08-19:2", year: 1839, zh: "法国政府公开达盖尔银版摄影法，供公众免费使用，但英国因专利保护而例外。", en: "The French government publicly releases the daguerreotype process for free use, except in Britain, where patent protection applies." },
+    { id: "history:08-19:2", year: 1839, zh: "达盖尔银版摄影法的步骤在巴黎公开；法国政府购得其技术权益并向公众公布。", en: "The daguerreotype process is publicly explained in Paris after the French government acquires the rights and makes the method public." },
   ],
   "08-20": [
     { id: "history:08-20:2", year: 1968, zh: "华约军队入侵捷克斯洛伐克，「布拉格之春」改革被终止。", en: "Warsaw Pact troops invade Czechoslovakia, ending the reforms of the Prague Spring." },
@@ -2049,19 +2049,19 @@ const HISTORY_MORE = {
     { id: "history:08-21:2", year: 1911, zh: "《蒙娜丽莎》从卢浮宫被盗，两年后才在佛罗伦萨找回。", en: "The Mona Lisa is stolen from the Louvre; it will be recovered in Florence two years later." },
   ],
   "08-22": [
-    { id: "history:08-22:2", year: 1485, zh: "博斯沃思原野战役中，理查三世战死，都铎王朝开始。", en: "Richard III is killed at the Battle of Bosworth Field, and the Tudor dynasty begins." },
+    { id: "history:08-22:2", year: 1862, zh: "法国作曲家德彪西出生于圣日耳曼昂莱。", en: "French composer Claude Debussy is born in Saint-Germain-en-Laye." },
   ],
   "08-23": [
-    { id: "history:08-23:2", year: 1305, zh: "苏格兰民族英雄威廉·华莱士在伦敦被处决。", en: "Scottish patriot William Wallace is executed in London." },
+    { id: "history:08-23:2", year: 1305, zh: "苏格兰民族英雄威廉·华莱士在伦敦被处决（儒略历日期）。", en: "Scottish patriot William Wallace is executed in London (Julian calendar date)." },
   ],
   "08-24": [
     { id: "history:08-24:2", year: 2006, zh: "国际天文学联合会决定将冥王星降级为矮行星，太阳系从此只有八大行星。", en: "The International Astronomical Union reclassifies Pluto as a dwarf planet, leaving the Solar System with eight planets." },
   ],
   "08-25": [
-    { id: "history:08-25:2", year: 1609, zh: "伽利略在威尼斯向元老院展示他制作的望远镜。", en: "Galileo demonstrates his telescope to the Venetian Senate." },
+    { id: "history:08-25:2", year: 1989, zh: "「旅行者2号」近距离飞掠海王星，首次让人类近观这颗行星（世界时日期）。", en: "Voyager 2 flies close to Neptune, giving humanity its first close-up view of the planet (UTC date)." },
   ],
   "08-26": [
-    { id: "history:08-26:2", year: 1768, zh: "库克船长乘「奋进号」从英国普利茅斯启航，开始第一次太平洋航行。", en: "Captain Cook sails from Plymouth aboard the Endeavour on his first Pacific voyage." },
+    { id: "history:08-26:2", year: 1789, zh: "法国制宪议会通过《人权和公民权宣言》的最后条文。", en: "France's Constituent Assembly adopts the final articles of the Declaration of the Rights of Man and of the Citizen." },
   ],
   "08-27": [
     { id: "history:08-27:2", year: 1859, zh: "德雷克在宾夕法尼亚州泰特斯维尔钻出石油，现代石油工业由此开始。", en: "Edwin Drake strikes oil at Titusville, Pennsylvania, starting the modern petroleum industry." },
@@ -2082,7 +2082,7 @@ const HISTORY_MORE = {
     { id: "history:09-01:2", year: 1923, zh: "日本关东大地震发生，东京和横滨遭受严重破坏。", en: "The Great Kantō earthquake devastates Tokyo and Yokohama." },
   ],
   "09-02": [
-    { id: "history:09-02:2", year: 1666, zh: "伦敦大火从布丁巷一家面包房燃起，烧了四天，烧毁了大半个伦敦城。", en: "The Great Fire of London breaks out in a bakery on Pudding Lane and burns for four days, destroying much of the City." },
+    { id: "history:09-02:2", year: 1666, zh: "伦敦大火从布丁巷一家面包房燃起（儒略历日期），延烧四天，烧毁伦敦城大部分地区。", en: "The Great Fire begins in a Pudding Lane bakery (Julian calendar date), burning for four days and destroying much of the City of London." },
   ],
   "09-03": [
     { id: "history:09-03:2", year: 1939, zh: "英国和法国对德国宣战。", en: "Britain and France declare war on Germany." },
@@ -2100,7 +2100,7 @@ const HISTORY_MORE = {
     { id: "history:09-07:2", year: 1940, zh: "德国空军开始对伦敦进行持续轰炸，即「伦敦大轰炸」。", en: "The German air force begins the Blitz, its sustained bombing of London." },
   ],
   "09-08": [
-    { id: "history:09-08:2", year: 1504, zh: "米开朗基罗的大卫像在佛罗伦萨领主广场揭幕。", en: "Michelangelo's David is unveiled in Florence's Piazza della Signoria." },
+    { id: "history:09-08:2", year: 1504, zh: "米开朗基罗的大卫像在佛罗伦萨领主广场揭幕（儒略历日期）。", en: "Michelangelo's David is unveiled in Florence's Piazza della Signoria (Julian calendar date)." },
   ],
   "09-09": [
     { id: "history:09-09:2", year: 1828, zh: "托尔斯泰出生于俄国图拉附近的亚斯纳亚·波利亚纳庄园。", en: "Leo Tolstoy is born on the estate of Yasnaya Polyana near Tula, Russia." },
@@ -2109,10 +2109,10 @@ const HISTORY_MORE = {
     { id: "history:09-10:2", year: 1846, zh: "伊莱亚斯·豪获得缝纫机专利。", en: "Elias Howe is granted a patent for his sewing machine." },
   ],
   "09-11": [
-    { id: "history:09-11:2", year: 1297, zh: "斯特灵桥战役中，威廉·华莱士和安德鲁·莫雷率领苏格兰军队击败英格兰军队。", en: "At the Battle of Stirling Bridge, Scottish forces led by William Wallace and Andrew Moray defeat the English army." },
+    { id: "history:09-11:2", year: 1297, zh: "斯特灵桥战役中，威廉·华莱士和安德鲁·莫雷率苏格兰军队击败英军（儒略历日期）。", en: "At Stirling Bridge, Scottish forces led by William Wallace and Andrew Moray defeat the English (Julian calendar date)." },
   ],
   "09-12": [
-    { id: "history:09-12:2", year: 1940, zh: "四个少年在法国拉斯科发现洞穴，里面有一万七千年前的壁画。", en: "Four teenagers in France discover the Lascaux cave and its paintings, some 17,000 years old." },
+    { id: "history:09-12:2", year: 1940, zh: "四个少年在法国发现拉斯科洞穴，洞中保存着史前壁画。", en: "Four teenagers in France discover the Lascaux cave and its prehistoric paintings." },
   ],
   "09-13": [
     { id: "history:09-13:2", year: 1916, zh: "作家罗尔德·达尔出生于威尔士，后来写出《查理和巧克力工厂》。", en: "Writer Roald Dahl is born in Wales; he will write Charlie and the Chocolate Factory." },
@@ -2121,13 +2121,13 @@ const HISTORY_MORE = {
     { id: "history:09-14:2", year: 1752, zh: "英国改用格里高利历：前一天还是 9 月 2 日，这一天就成了 9 月 14 日。", en: "Britain adopts the Gregorian calendar: yesterday was 2 September, and today is 14 September." },
   ],
   "09-15": [
-    { id: "history:09-15:2", year: 1830, zh: "利物浦—曼彻斯特铁路通车，这是第一条完全依靠蒸汽机车运营的城际铁路。", en: "The Liverpool and Manchester Railway opens, the first intercity line run entirely by steam locomotives." },
+    { id: "history:09-15:2", year: 1830, zh: "利物浦—曼彻斯特铁路通车，城际客运列车由蒸汽机车牵引。", en: "The Liverpool and Manchester Railway opens, with intercity passenger trains hauled by steam locomotives." },
   ],
   "09-16": [
     { id: "history:09-16:2", year: 1908, zh: "通用汽车公司在美国成立。", en: "General Motors is founded in the United States." },
   ],
   "09-17": [
-    { id: "history:09-17:2", year: 1630, zh: "波士顿建城。", en: "The city of Boston is founded." },
+    { id: "history:09-17:2", year: 1630, zh: "殖民地法院命名波士顿聚居地（公历9月17日；当时旧历9月7日）。", en: "A colonial court establishes the settlement's name as Boston (September 17 Gregorian; September 7 Old Style)." },
   ],
   "09-18": [
     { id: "history:09-18:2", year: 1931, zh: "日军制造柳条湖事件，九一八事变爆发，日本开始侵占中国东北。", en: "Japanese troops stage the Mukden Incident and begin the occupation of northeast China." },
@@ -2151,10 +2151,10 @@ const HISTORY_MORE = {
     { id: "history:09-24:2", year: 1896, zh: "菲茨杰拉德出生于美国明尼苏达州，后来写出《了不起的盖茨比》。", en: "F. Scott Fitzgerald is born in Minnesota; he will write The Great Gatsby." },
   ],
   "09-25": [
-    { id: "history:09-25:2", year: 1066, zh: "斯坦福桥战役中，英王哈罗德二世击败挪威国王哈拉尔，三周后他将战死在黑斯廷斯。", en: "At Stamford Bridge, Harold II of England defeats the Norwegian king; three weeks later he will fall at Hastings." },
+    { id: "history:09-25:2", year: 1066, zh: "斯坦福桥战役中，英王哈罗德二世击败挪威国王哈拉尔；19天后他战死在黑斯廷斯（儒略历）。", en: "At Stamford Bridge, Harold II defeats Norway's king; 19 days later he dies at Hastings (Julian calendar dates)." },
   ],
   "09-26": [
-    { id: "history:09-26:2", year: 1580, zh: "德雷克率「金鹿号」回到英国普利茅斯，完成环球航行。", en: "Francis Drake sails the Golden Hind back into Plymouth, completing his circumnavigation." },
+    { id: "history:09-26:2", year: 1580, zh: "德雷克率「金鹿号」回到英国普利茅斯，完成环球航行（儒略历日期）。", en: "Francis Drake sails the Golden Hind back into Plymouth, completing his circumnavigation (Julian calendar date)." },
   ],
   "09-27": [
     { id: "history:09-27:2", year: 1905, zh: "《物理学年鉴》收到爱因斯坦阐述质能关系的论文，这一关系后来以 E = mc² 闻名。", en: "Annalen der Physik receives Einstein's paper on mass–energy equivalence, a relationship later expressed as E = mc²." },
@@ -2178,7 +2178,7 @@ const HISTORY_MORE = {
     { id: "history:10-03:2", year: 1942, zh: "德国 V-2 火箭首次成功发射，它是后来航天运载火箭的先驱。", en: "The German V-2 rocket makes its first successful launch; it is a forerunner of the rockets that will later carry people into space." },
   ],
   "10-04": [
-    { id: "history:10-04:2", year: 1883, zh: "东方快车从巴黎开出第一班列车，驶向君士坦丁堡方向。", en: "The Orient Express makes its first run from Paris toward Constantinople." },
+    { id: "history:10-04:2", year: 1883, zh: "东方快车在巴黎举行开通典礼，旅客可转乘火车和轮船前往君士坦丁堡。", en: "The Orient Express is inaugurated in Paris, with onward train and ship connections to Constantinople." },
   ],
   "10-05": [
     { id: "history:10-05:2", year: 1969, zh: "英国喜剧节目《蒙提·派森的飞行马戏团》在 BBC 首播。", en: "Monty Python's Flying Circus is first broadcast on the BBC." },
@@ -2193,7 +2193,7 @@ const HISTORY_MORE = {
     { id: "history:10-08:2", year: 1956, zh: "唐·拉森在世界大赛中投出完全比赛，至今仍是世界大赛历史上唯一的一场。", en: "Don Larsen pitches a perfect game in the World Series, still the only one in its history." },
   ],
   "10-09": [
-    { id: "history:10-09:2", year: 1604, zh: "天文学家首次观测到后来被称为开普勒超新星的天体，开普勒本人于10月17日开始观测。", en: "Astronomers first observe the object later known as Kepler's supernova; Kepler himself begins observing it on October 17." },
+    { id: "history:10-09:2", year: 1604, zh: "天文学家首次观测到后来被称为开普勒超新星的天体；开普勒于10月17日开始观测。", en: "Astronomers first observe the object later known as Kepler's supernova; Kepler begins observing it on October 17." },
   ],
   "10-10": [
     { id: "history:10-10:2", year: 1846, zh: "英国天文学家拉塞尔发现海王星最大的卫星海卫一。", en: "Astronomer William Lassell discovers Triton, the largest moon of Neptune." },
@@ -2202,13 +2202,13 @@ const HISTORY_MORE = {
     { id: "history:10-11:2", year: 1962, zh: "梵蒂冈第二次大公会议开幕，天主教会开始了一系列改革。", en: "The Second Vatican Council opens, beginning a series of reforms in the Catholic Church." },
   ],
   "10-12": [
-    { id: "history:10-12:2", year: 1892, zh: "纽约市学生在哥伦布日纪念活动中率先集体朗诵《效忠誓词》，全国性学校庆典随后于 10 月 21 日举行。", en: "New York City students are the first large group to recite the Pledge of Allegiance; the nationwide school celebration follows on October 21." },
+    { id: "history:10-12:2", year: 1968, zh: "赤道几内亚脱离西班牙殖民统治，正式独立。", en: "Equatorial Guinea gains independence from Spain." },
   ],
   "10-13": [
     { id: "history:10-13:2", year: 1792, zh: "美国总统官邸白宫奠基。", en: "The cornerstone of the White House is laid in Washington." },
   ],
   "10-14": [
-    { id: "history:10-14:2", year: 1066, zh: "黑斯廷斯战役中，诺曼底公爵威廉击败英王哈罗德二世，诺曼人征服英格兰。", en: "At the Battle of Hastings, William of Normandy defeats Harold II, beginning the Norman Conquest of England." },
+    { id: "history:10-14:2", year: 1066, zh: "黑斯廷斯战役中，诺曼底公爵威廉击败英王哈罗德二世，开启诺曼征服。（儒略历）", en: "At the Battle of Hastings, William of Normandy defeats Harold II, beginning the Norman Conquest of England. (Julian calendar)" },
   ],
   "10-15": [
     { id: "history:10-15:2", year: 2003, zh: "杨利伟乘神舟五号飞船进入太空，中国成为第三个独立将人送入太空的国家。", en: "Yang Liwei flies aboard Shenzhou 5, making China the third country to send a person into space on its own." },
@@ -2223,10 +2223,10 @@ const HISTORY_MORE = {
     { id: "history:10-18:2", year: 1922, zh: "英国广播公司（BBC）成立。", en: "The British Broadcasting Company, the BBC, is founded." },
   ],
   "10-19": [
-    { id: "history:10-19:2", year: 1987, zh: "「黑色星期一」：道琼斯指数单日暴跌 22.6%，至今仍是历史最大单日跌幅。", en: "Black Monday: the Dow Jones falls 22.6% in a single day, still its largest one-day percentage drop." },
+    { id: "history:10-19:2", year: 1987, zh: "「黑色星期一」：道琼斯指数单日暴跌22.6%，至今仍是其最大单日百分比跌幅。", en: "Black Monday: the Dow Jones falls 22.6% in a single day, still its largest one-day percentage drop." },
   ],
   "10-20": [
-    { id: "history:10-20:2", year: 1818, zh: "英美签订条约，以北纬 49 度线作为两国在西部的大部分边界。", en: "Britain and the United States agree on the 49th parallel as much of their western border." },
+    { id: "history:10-20:2", year: 1818, zh: "英美签订条约，将森林湖至落基山脉的边界定在北纬49度线。", en: "Britain and the United States sign a treaty setting the boundary from the Lake of the Woods to the Rockies along the 49th parallel." },
   ],
   "10-21": [
     { id: "history:10-21:2", year: 1805, zh: "特拉法尔加海战中，纳尔逊率领英国舰队击败法西联合舰队，自己却中弹身亡。", en: "At the Battle of Trafalgar, Nelson's fleet defeats the French and Spanish, but Nelson himself is killed." },
@@ -2250,7 +2250,7 @@ const HISTORY_MORE = {
     { id: "history:10-27:2", year: 1858, zh: "西奥多·罗斯福出生于纽约，泰迪熊的名字就来自他。", en: "Theodore Roosevelt is born in New York; the teddy bear is named after him." },
   ],
   "10-28": [
-    { id: "history:10-28:2", year: 1636, zh: "马萨诸塞湾殖民地议会投票拨款建立学院，即后来的哈佛大学。", en: "The Massachusetts Bay Colony votes to fund a college, which will become Harvard University." },
+    { id: "history:10-28:2", year: 1636, zh: "马萨诸塞湾殖民地议会投票拨款建立学院，即后来的哈佛大学。（儒略历）", en: "The Massachusetts Bay Colony votes to fund a college, later Harvard University. (Julian calendar)" },
   ],
   "10-29": [
     { id: "history:10-29:2", year: 1923, zh: "土耳其共和国成立，凯末尔当选为第一任总统。", en: "The Republic of Turkey is proclaimed, with Mustafa Kemal as its first president." },
@@ -2262,10 +2262,10 @@ const HISTORY_MORE = {
     { id: "history:10-31:2", year: 1926, zh: "魔术师胡迪尼在底特律去世。", en: "Escape artist Harry Houdini dies in Detroit." },
   ],
   "11-01": [
-    { id: "history:11-01:2", year: 1755, zh: "里斯本大地震发生，随后的海啸和大火几乎摧毁了整座城市。", en: "The Lisbon earthquake strikes; the tsunami and fires that follow almost destroy the city." },
+    { id: "history:11-01:2", year: 1755, zh: "里斯本发生大地震，随后的海啸和大火对城市造成严重破坏。", en: "A major earthquake strikes Lisbon; the tsunami and fires that follow cause severe damage to the city." },
   ],
   "11-02": [
-    { id: "history:11-02:2", year: 1920, zh: "美国匹兹堡 KDKA 电台开播，第一次广播的内容是总统选举结果。", en: "Radio station KDKA in Pittsburgh begins commercial broadcasting, reporting the presidential election results." },
+    { id: "history:11-02:2", year: 1920, zh: "美国匹兹堡一家后来称为KDKA的电台开始广播，播报总统选举结果。", en: "A Pittsburgh station later known as KDKA begins broadcasting, reporting the presidential election results." },
   ],
   "11-03": [
     { id: "history:11-03:2", year: 1903, zh: "巴拿马宣布脱离哥伦比亚独立。", en: "Panama declares independence from Colombia." },
@@ -2289,7 +2289,7 @@ const HISTORY_MORE = {
     { id: "history:11-09:2", year: 1918, zh: "德国宣布德皇威廉二世退位，德意志共和国宣告成立。", en: "Germany announces the abdication of Kaiser Wilhelm II, and a German republic is proclaimed." },
   ],
   "11-10": [
-    { id: "history:11-10:2", year: 1483, zh: "马丁·路德出生于德国艾斯莱本，后来掀起宗教改革。", en: "Martin Luther is born in Eisleben, Germany; he will spark the Reformation." },
+    { id: "history:11-10:2", year: 1483, zh: "马丁·路德出生于德国艾斯莱本，后来掀起宗教改革。（儒略历）", en: "Martin Luther is born in Eisleben, Germany; he will spark the Reformation. (Julian calendar)" },
   ],
   "11-11": [
     { id: "history:11-11:2", year: 1821, zh: "陀思妥耶夫斯基出生于莫斯科，后来写出《罪与罚》。", en: "Fyodor Dostoevsky is born in Moscow; he will write Crime and Punishment." },
@@ -2307,16 +2307,16 @@ const HISTORY_MORE = {
     { id: "history:11-15:2", year: 1971, zh: "英特尔推出 4004，这是第一款商用微处理器。", en: "Intel introduces the 4004, the first commercially available microprocessor." },
   ],
   "11-16": [
-    { id: "history:11-16:2", year: 1532, zh: "皮萨罗在卡哈马卡俘虏印加皇帝阿塔瓦尔帕。", en: "Francisco Pizarro captures the Inca emperor Atahualpa at Cajamarca." },
+    { id: "history:11-16:2", year: 1532, zh: "皮萨罗在卡哈马卡俘虏印加皇帝阿塔瓦尔帕。（儒略历）", en: "Francisco Pizarro captures the Inca emperor Atahualpa at Cajamarca. (Julian calendar)" },
   ],
   "11-17": [
-    { id: "history:11-17:2", year: 1558, zh: "伊丽莎白一世继承英格兰王位，开启了「伊丽莎白时代」。", en: "Elizabeth I succeeds to the throne of England, beginning the Elizabethan age." },
+    { id: "history:11-17:2", year: 1558, zh: "伊丽莎白一世继承英格兰王位，开启了「伊丽莎白时代」。（儒略历）", en: "Elizabeth I succeeds to the throne of England, beginning the Elizabethan age. (Julian calendar)" },
   ],
   "11-18": [
-    { id: "history:11-18:2", year: 1883, zh: "美国和加拿大的铁路采用标准时区，各地不再各用各的地方时。", en: "Railways in the U.S. and Canada adopt standard time zones, ending a patchwork of local times." },
+    { id: "history:11-18:2", year: 1883, zh: "美国铁路采用标准时间，推动各地逐渐从地方时转向标准时区。", en: "U.S. railroads adopt standard time, encouraging communities to move gradually from local time to standardized zones." },
   ],
   "11-19": [
-    { id: "history:11-19:2", year: 1493, zh: "哥伦布第二次航行中登上波多黎各岛。", en: "On his second voyage, Columbus lands on the island of Puerto Rico." },
+    { id: "history:11-19:2", year: 1493, zh: "哥伦布第二次航行的船队在波多黎各西岸停泊。（儒略历）", en: "On his second voyage, Columbus's ships anchor off the west coast of Puerto Rico. (Julian calendar)" },
   ],
   "11-20": [
     { id: "history:11-20:2", year: 1945, zh: "纽伦堡审判开庭，纳粹德国主要战犯接受国际军事法庭审判。", en: "The Nuremberg trials open, putting leading Nazi war criminals before an international tribunal." },
@@ -2325,10 +2325,10 @@ const HISTORY_MORE = {
     { id: "history:11-21:2", year: 1783, zh: "罗齐尔和达尔朗德乘孟格菲热气球在巴黎上空飞行，这是人类第一次自由载人飞行。", en: "Pilâtre de Rozier and the Marquis d'Arlandes fly over Paris in a Montgolfier balloon, the first free flight by humans." },
   ],
   "11-22": [
-    { id: "history:11-22:2", year: 1718, zh: "海盗「黑胡子」在北卡罗来纳海岸外被英国海军击毙。", en: "The pirate Blackbeard is killed off the coast of North Carolina by a Royal Navy force." },
+    { id: "history:11-22:2", year: 1718, zh: "海盗「黑胡子」在北卡罗来纳海岸外被英国海军击毙。（儒略历）", en: "The pirate Blackbeard is killed off the coast of North Carolina by a Royal Navy force. (Julian calendar)" },
   ],
   "11-23": [
-    { id: "history:11-23:2", year: 1889, zh: "旧金山一家酒吧装上了投币式留声机，这是最早的点唱机。", en: "A coin-operated phonograph is installed in a San Francisco saloon, the first jukebox." },
+    { id: "history:11-23:2", year: 1889, zh: "旧金山一家酒吧公开展示投币式留声机，成为日后点唱机的先驱。", en: "A coin-operated phonograph is publicly demonstrated in a San Francisco saloon, a forerunner of the jukebox." },
   ],
   "11-24": [
     { id: "history:11-24:2", year: 1874, zh: "格利登获得带刺铁丝网的专利，美国西部的开放牧场从此逐渐被围了起来。", en: "Joseph Glidden patents barbed wire, which will fence in the open range of the American West." },
@@ -2340,7 +2340,7 @@ const HISTORY_MORE = {
     { id: "history:11-26:2", year: 1789, zh: "美国举行第一个由总统宣布的全国感恩节。", en: "The United States observes the first national Thanksgiving proclaimed by a president." },
   ],
   "11-27": [
-    { id: "history:11-27:2", year: 1701, zh: "瑞典天文学家摄尔修斯出生，摄氏温标就以他命名。", en: "Swedish astronomer Anders Celsius is born; the Celsius temperature scale bears his name." },
+    { id: "history:11-27:2", year: 1701, zh: "瑞典天文学家摄尔修斯出生，摄氏温标以他命名。（瑞典历；公历12月7日）", en: "Swedish astronomer Anders Celsius is born; the Celsius temperature scale bears his name. (Swedish calendar; December 7 Gregorian)" },
   ],
   "11-28": [
     { id: "history:11-28:2", year: 1757, zh: "英国诗人、画家布莱克出生于伦敦。", en: "Poet and painter William Blake is born in London." },
@@ -2352,13 +2352,13 @@ const HISTORY_MORE = {
     { id: "history:11-30:2", year: 1835, zh: "马克·吐温出生于美国密苏里州，那年哈雷彗星正好经过地球附近。", en: "Mark Twain is born in Missouri, in a year when Halley's Comet passes near Earth." },
   ],
   "12-01": [
-    { id: "history:12-01:2", year: 1913, zh: "福特公司在高地公园工厂启用移动式装配线，一辆 T 型车的装配时间从十几个小时缩短到约一个半小时。", en: "Ford starts its moving assembly line at Highland Park, cutting the time to build a Model T from over twelve hours to about ninety minutes." },
+    { id: "history:12-01:2", year: 1959, zh: "十二个国家在华盛顿签署《南极条约》，约定南极洲只用于和平目的。", en: "Twelve countries sign the Antarctic Treaty in Washington, providing that Antarctica be used for peaceful purposes." },
   ],
   "12-02": [
     { id: "history:12-02:2", year: 1804, zh: "拿破仑在巴黎圣母院加冕为法国皇帝，他在教皇面前亲手把皇冠戴到自己头上。", en: "Napoleon is crowned Emperor of the French in Notre-Dame, placing the crown on his own head as the Pope looks on." },
   ],
   "12-03": [
-    { id: "history:12-03:2", year: 1992, zh: "一位英国工程师用电脑向同事的手机发出「Merry Christmas」，这是世界上第一条SMS短信。", en: "A British engineer sends 'Merry Christmas' from a computer to a colleague's phone: the world's first SMS message." },
+    { id: "history:12-03:2", year: 1992, zh: "工程师尼尔·帕普沃思通过沃达丰网络向理查德·贾维斯的手机发出短信「Merry Christmas」。", en: "Engineer Neil Papworth sends Richard Jarvis's mobile phone the text message 'Merry Christmas' over Vodafone's network." },
   ],
   "12-04": [
     { id: "history:12-04:2", year: 1791, zh: "英国《观察家报》创刊，是世界上历史最悠久的星期日报纸。", en: "The Observer is first published in Britain; it is the world's oldest Sunday newspaper." },
@@ -2367,22 +2367,22 @@ const HISTORY_MORE = {
     { id: "history:12-05:2", year: 1791, zh: "莫扎特在维也纳去世，年仅 35 岁，《安魂曲》没能写完。", en: "Mozart dies in Vienna at 35, leaving his Requiem unfinished." },
   ],
   "12-06": [
-    { id: "history:12-06:2", year: 1240, zh: "蒙古军队攻陷基辅。", en: "Mongol forces capture and sack Kyiv." },
+    { id: "history:12-06:2", year: 1865, zh: "美国宪法第十三修正案获得所需数量的州批准，禁止奴隶制及非自愿劳役，但对犯罪惩罚设有例外。", en: "The Thirteenth Amendment gains the required state ratifications, prohibiting slavery and involuntary servitude except as punishment for a crime." },
   ],
   "12-07": [
-    { id: "history:12-07:2", year: 1787, zh: "特拉华州第一个批准美国宪法，因此被称为「第一州」。", en: "Delaware becomes the first state to ratify the U.S. Constitution, earning the name 'the First State'." },
+    { id: "history:12-07:2", year: 1787, zh: "特拉华州代表签署批准美国宪法的文件，使特拉华成为首个正式批准宪法的州。", en: "Delaware's delegates sign the document approving the U.S. Constitution, making it the first state to formally approve it." },
   ],
   "12-08": [
     { id: "history:12-08:2", year: 1980, zh: "约翰·列侬在纽约寓所外遭枪杀，年仅 40 岁。", en: "John Lennon is shot dead outside his apartment building in New York, aged 40." },
   ],
   "12-09": [
-    { id: "history:12-09:2", year: 1608, zh: "英国诗人弥尔顿出生于伦敦，后来在双目失明后口述完成《失乐园》。", en: "John Milton is born in London; blind in later life, he will dictate Paradise Lost." },
+    { id: "history:12-09:2", year: 1608, zh: "英国诗人弥尔顿出生于伦敦（儒略历）；他后来在失明后口述了《失乐园》的大部分内容。", en: "John Milton is born in London (Julian calendar); after losing his sight he will dictate much of Paradise Lost." },
   ],
   "12-10": [
     { id: "history:12-10:2", year: 1815, zh: "艾达·洛夫莱斯出生于伦敦，她为分析机写下的算法被视为最早的计算机程序。", en: "Ada Lovelace is born in London; her algorithm for the Analytical Engine is regarded as the first computer program." },
   ],
   "12-11": [
-    { id: "history:12-11:2", year: 1936, zh: "英王爱德华八世为与辛普森夫人结婚而宣布退位。", en: "King Edward VIII abdicates in order to marry Wallis Simpson." },
+    { id: "history:12-11:2", year: 1936, zh: "爱德华八世的退位在英国生效：他前一天签署的退位文书经议会立法后获得法律效力。", en: "Edward VIII's abdication takes effect in the United Kingdom after legislation gives effect to the instrument he signed the day before." },
   ],
   "12-12": [
     { id: "history:12-12:2", year: 1821, zh: "法国作家福楼拜出生于鲁昂，后来写出《包法利夫人》。", en: "French writer Gustave Flaubert is born in Rouen; he will write Madame Bovary." },
@@ -2424,25 +2424,25 @@ const HISTORY_MORE = {
     { id: "history:12-24:2", year: 1968, zh: "阿波罗 8 号宇航员在环月轨道上拍下《地出》：地球从月平线上升起。", en: "Apollo 8 astronauts photograph Earthrise: the Earth rising over the lunar horizon." },
   ],
   "12-25": [
-    { id: "history:12-25:2", year: 800, zh: "查理曼在罗马圣彼得大教堂由教皇加冕为皇帝。", en: "Charlemagne is crowned emperor by the Pope in St Peter's Basilica, Rome." },
+    { id: "history:12-25:2", year: 800, zh: "查理曼在罗马圣彼得大教堂由教皇加冕为皇帝（儒略历）。", en: "Charlemagne is crowned emperor by the Pope in St Peter's Basilica, Rome (Julian calendar)." },
   ],
   "12-26": [
     { id: "history:12-26:2", year: 1776, zh: "华盛顿率军于25日夜间至26日凌晨渡过特拉华河，随后在特伦顿取得突袭胜利。", en: "Washington's army crosses the Delaware River overnight on December 25–26 and wins a surprise victory at Trenton." },
   ],
   "12-27": [
-    { id: "history:12-27:2", year: 1571, zh: "开普勒出生于德国魏尔，后来发现了行星运动三定律。", en: "Johannes Kepler is born in Weil der Stadt, Germany; he will discover the three laws of planetary motion." },
+    { id: "history:12-27:2", year: 1571, zh: "开普勒出生于德国魏尔（儒略历），后来发现了行星运动三定律。", en: "Johannes Kepler is born in Weil der Stadt, Germany (Julian calendar); he will discover the three laws of planetary motion." },
   ],
   "12-28": [
     { id: "history:12-28:2", year: 1612, zh: "伽利略在观测木星时记下了海王星的位置，却把它当成了一颗恒星。", en: "Galileo records the position of Neptune while observing Jupiter, but takes it for a fixed star." },
   ],
   "12-29": [
-    { id: "history:12-29:2", year: 1170, zh: "坎特伯雷大主教贝克特在大教堂内被刺杀。", en: "Archbishop Thomas Becket is murdered inside Canterbury Cathedral." },
+    { id: "history:12-29:2", year: 1170, zh: "坎特伯雷大主教贝克特在大教堂内被刺杀（儒略历）。", en: "Archbishop Thomas Becket is murdered inside Canterbury Cathedral (Julian calendar)." },
   ],
   "12-30": [
     { id: "history:12-30:2", year: 1865, zh: "吉卜林出生于印度孟买，后来写出《丛林之书》。", en: "Rudyard Kipling is born in Bombay, India; he will write The Jungle Book." },
   ],
   "12-31": [
-    { id: "history:12-31:2", year: 1600, zh: "英国东印度公司获得伊丽莎白一世颁发的特许状成立。", en: "The English East India Company is chartered by Elizabeth I." },
+    { id: "history:12-31:2", year: 1999, zh: "俄罗斯总统叶利钦宣布辞职，时任总理普京成为代总统。", en: "Russian President Boris Yeltsin resigns, and Prime Minister Vladimir Putin becomes acting president." },
   ],
 };
 
