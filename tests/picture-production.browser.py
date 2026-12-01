@@ -109,6 +109,8 @@ INSPECT_PNG = """kind => {
                            K.asterisms[sig.key].line);
     else required.push(K.fallback);
   }
+  required.push(lang === 'zh' ? '此时，还有 · Now, and More' :
+    'Now, and More · 此时，还有', 'now.orangely.xyz');
   // The real composer can wrap text, or split the English postcard title.
   const compact = value => value.replace(/\\s+/g, '');
   const painted = compact(window.pictureCaptionCalls.map(c => c.text).join(''));
@@ -117,6 +119,7 @@ INSPECT_PNG = """kind => {
     opaque: opaque / samples, colors: colors.size, contrast: max-min,
     varied: 1-Math.max(...colors.values())/samples, paper: paper / panel,
     titleInk: ink(artH+15, artH+82), bodyInk: ink(artH+98, artH+270),
+    signatureInk: ink(h - 65, h - 8),
     noteInk: kind === 'chart' || kind === 'moon' ? ink(1320, 1355) : null,
     creditInk: kind === 'moon' ? ink(1356, 1391) : null,
     missing: required.filter(text => text && !painted.includes(compact(text))),
@@ -140,7 +143,7 @@ def check_ready_and_download(page, kind, language):
     assert result["opaque"] > .99 and result["colors"] > 8, where
     assert result["contrast"] > 40 and result["varied"] > .02, where
     assert result["paper"] > .65 and result["titleInk"] > 100 and result["bodyInk"] > 100, where
-    assert not result["missing"] and result["creditDrawn"], where
+    assert not result["missing"] and result["creditDrawn"] and result["signatureInk"] > 100, where
     if kind in ("chart", "moon"):
         assert result["noteInk"] > 100, where
     if kind == "moon":

@@ -3,26 +3,26 @@
    every cache write is guarded, and a failure here must never break the page. */
 "use strict";
 
-var CACHE_NAME = "nam-v71";
+var CACHE_NAME = "nam-v72";
 var GOSSIP_ORIGIN = "https://now-and-more.orangely.workers.dev";
 
 var APP_SHELL = [
   "/",
   "/index.html",
-  "/css/style.css?v=71",
-  "/css/pwa-update.css?v=71",
-  "/js/pwa-update.js?v=71",
-  "/js/data.js?v=71",
-  "/js/dedup.js?v=71",
-  "/gossip-service/news-id.js?v=71",
-  "/js/gossip.js?v=71",
-  "/js/sky-engine-adapter.js?v=71",
-  "/js/horoscope-advice.js?v=71",
-  "/js/astro.js?v=71",
-  "/js/almanac-rules.js?v=71",
-  "/js/lunar.js?v=71",
-  "/js/globe.js?v=71",
-  "/js/app.js?v=71",
+  "/css/style.css?v=72",
+  "/css/pwa-update.css?v=72",
+  "/js/pwa-update.js?v=72",
+  "/js/data.js?v=72",
+  "/js/dedup.js?v=72",
+  "/gossip-service/news-id.js?v=72",
+  "/js/gossip.js?v=72",
+  "/js/sky-engine-adapter.js?v=72",
+  "/js/horoscope-advice.js?v=72",
+  "/js/astro.js?v=72",
+  "/js/almanac-rules.js?v=72",
+  "/js/lunar.js?v=72",
+  "/js/globe.js?v=72",
+  "/js/app.js?v=72",
   "/vendor/sky-engine/0.2.0/sky-engine.mjs",
   "/vendor/sky-engine/0.2.0/stars.json",
   "/vendor/sky-engine/0.2.0/manifest.json",
