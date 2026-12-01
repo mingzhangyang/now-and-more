@@ -22,12 +22,28 @@ test("share includes the original file, application title and canonical URL", as
   assert.deepEqual(calls, [{ files: [file], title, url }]);
 });
 
-test("share preflight falls back to files only when a mixed payload is unsupported or throws", async () => {
+test("share preflight preserves the title when only the URL is unsupported or throws", async () => {
   for (const throws of [false, true]) {
     const calls = [];
     const nav = {
       canShare(data) {
         if (!data.url) return true;
+        if (throws) throw new TypeError("unsupported");
+        return false;
+      },
+      share: async data => calls.push(data),
+    };
+    await api.shareCapture(file, nav, title);
+    assert.deepEqual(calls, [{ files: [file], title }]);
+  }
+});
+
+test("share preflight falls back to files only when title and URL are unsupported", async () => {
+  for (const throws of [false, true]) {
+    const calls = [];
+    const nav = {
+      canShare(data) {
+        if (!data.title && !data.url) return true;
         if (throws) throw new TypeError("unsupported");
         return false;
       },
@@ -63,7 +79,28 @@ test("mixed-payload rejection retries only with live activation, never after can
     };
     await api.shareCapture(file, nav, title);
     assert.equal(calls.length, expected, name);
-    if (expected === 2) assert.deepEqual(calls[1], { files: [file] });
+    if (expected === 2) assert.deepEqual(calls[1], { files: [file], title });
+  }
+});
+
+test("runtime fallback probes legacy payloads and skips retry if none is supported", async () => {
+  for (const mode of ["file-only", "throws", "unsupported"]) {
+    const calls = [];
+    const nav = {
+      canShare(data) {
+        if (data.url) return true;
+        if (data.title && mode === "throws") throw new TypeError("unsupported");
+        return !data.title && mode !== "unsupported";
+      },
+      userActivation: { isActive: true },
+      share: async data => {
+        calls.push(data);
+        if (calls.length === 1) throw new TypeError("unsupported URL");
+      },
+    };
+    await api.shareCapture(file, nav, title);
+    assert.deepEqual(calls, mode === "unsupported" ? [{ files: [file], title, url }] :
+      [{ files: [file], title, url }, { files: [file] }]);
   }
 });
 

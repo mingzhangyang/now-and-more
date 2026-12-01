@@ -4263,20 +4263,20 @@ function drawPictureSignature(ctx, serif, right, baseline, maxWidth) {
   ctx.fillText(signature, right, baseline, maxWidth);
 }
 
-// Test the complete payload, not just the PNG. Some native share sheets
-// accept files but not a file together with a URL and title.
-function captureShareData(file, shareNavigator = navigator, title = document.title) {
+// Prefer the complete payload, then keep the legacy file + title when
+// only the URL is unsupported, and finally try the file alone.
+function captureShareData(file, shareNavigator = navigator, title = document.title, includeUrl = true) {
   if (!file || typeof shareNavigator.share !== "function" ||
       typeof shareNavigator.canShare !== "function") return null;
   const image = { files: [file] };
-  try {
-    if (!shareNavigator.canShare(image)) return null;
-  } catch (e) { return null; }
-  const branded = { ...image, title, url: KEEPSAKE_SITE_URL };
-  try {
-    if (shareNavigator.canShare(branded)) return branded;
-  } catch (e) { /* keep the supported file-only payload */ }
-  return image;
+  const titled = { ...image, title };
+  const candidates = includeUrl ? [{ ...titled, url: KEEPSAKE_SITE_URL }, titled, image] : [titled, image];
+  for (const data of candidates) {
+    try {
+      if (shareNavigator.canShare(data)) return data;
+    } catch (e) { /* try the next, less restrictive payload */ }
+  }
+  return null;
 }
 
 async function shareCapture(file, shareNavigator = navigator, title = document.title) {
@@ -4290,7 +4290,10 @@ async function shareCapture(file, shareNavigator = navigator, title = document.t
     // otherwise the existing download button remains available.
     if (data.url && (e?.name === "TypeError" || e?.name === "NotSupportedError") &&
         shareNavigator.userActivation?.isActive) {
-      try { await shareNavigator.share({ files: data.files }); } catch (_) { /* download remains available */ }
+      const fallback = captureShareData(file, shareNavigator, title, false);
+      if (fallback) {
+        try { await shareNavigator.share(fallback); } catch (_) { /* download remains available */ }
+      }
     }
   }
 }
