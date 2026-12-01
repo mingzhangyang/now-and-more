@@ -4236,6 +4236,64 @@ document.addEventListener("keydown", (e) => {
    in .controls, so ambient mode hides it like the other controls. */
 const KEEP_W = 1080;
 const KEEP_H = 1350;
+const KEEPSAKE_SITE_URL = "https://now.orangely.xyz/";
+const KEEPSAKE_SITE_HOST = new URL(KEEPSAKE_SITE_URL).hostname;
+
+function keepsakeBrand(language = lang) {
+  return language === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有";
+}
+
+function keepsakeFooter(encounterText) {
+  return encounterText ? encounterText + " · " + KEEPSAKE_SITE_HOST : KEEPSAKE_SITE_HOST;
+}
+
+// One discreet signature for standalone pictures; keep the original panel
+// heights and leave room for the postcard's seal and astronomy credits.
+function drawPictureSignature(ctx, serif, right, baseline, maxWidth) {
+  const signature = keepsakeBrand() + " · " + KEEPSAKE_SITE_HOST;
+  let size = 22;
+  ctx.fillStyle = PC_INK_SOFT;
+  ctx.textAlign = "right";
+  setLetterSpacing(ctx, "0px");
+  ctx.font = `400 ${size}px ${serif}`;
+  while (ctx.measureText(signature).width > maxWidth && size > 18) {
+    size -= 1;
+    ctx.font = `400 ${size}px ${serif}`;
+  }
+  ctx.fillText(signature, right, baseline, maxWidth);
+}
+
+// Test the complete payload, not just the PNG. Some native share sheets
+// accept files but not a file together with a URL and title.
+function captureShareData(file, shareNavigator = navigator, title = document.title) {
+  if (!file || typeof shareNavigator.share !== "function" ||
+      typeof shareNavigator.canShare !== "function") return null;
+  const image = { files: [file] };
+  try {
+    if (!shareNavigator.canShare(image)) return null;
+  } catch (e) { return null; }
+  const branded = { ...image, title, url: KEEPSAKE_SITE_URL };
+  try {
+    if (shareNavigator.canShare(branded)) return branded;
+  } catch (e) { /* keep the supported file-only payload */ }
+  return image;
+}
+
+async function shareCapture(file, shareNavigator = navigator, title = document.title) {
+  const data = captureShareData(file, shareNavigator, title);
+  if (!data) return;
+  try {
+    await shareNavigator.share(data);
+  } catch (e) {
+    // Never reopen a share sheet after cancellation. Retry an unsupported
+    // combination only if the original click still grants user activation;
+    // otherwise the existing download button remains available.
+    if (data.url && (e?.name === "TypeError" || e?.name === "NotSupportedError") &&
+        shareNavigator.userActivation?.isActive) {
+      try { await shareNavigator.share({ files: data.files }); } catch (_) { /* download remains available */ }
+    }
+  }
+}
 
 function capturePalette() {
   // Read from <body>, not <html>: special-day dressing overrides the
@@ -4666,7 +4724,6 @@ function renderPostcardKeepsake(sel, img, serif) {
   const title = lang === "zh" ? copy.titleZh : copy.titleEn;
   const subtitle = lang === "zh" ? copy.subZh : copy.subEn;
   const passage = lang === "zh" ? copy.passZh : copy.passEn;
-  const brand = lang === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有";
   const mp = postcardMetaParts(sel);
 
   // The cream paper backs the whole card (it is what the text zone is
@@ -4756,12 +4813,7 @@ function renderPostcardKeepsake(sel, img, serif) {
   ctx.font = `900 17px ${serif}`;
   ctx.textAlign = "center";
   ctx.fillText("时", tx + 12.5, 1399 + 18);
-  ctx.textAlign = "right";
-  ctx.fillStyle = PC_INK_SOFT;
-  ctx.font = `400 22px ${serif}`;
-  setLetterSpacing(ctx, "2px");
-  ctx.fillText(brand, tx + tw, 1420);
-  setLetterSpacing(ctx, "0px");
+  drawPictureSignature(ctx, serif, tx + tw, 1420, tw - 45);
 
   return cv;
 }
@@ -4788,7 +4840,6 @@ async function renderSkyArtKeepsake(sel, serif, paintedArt = null) {
   const ctx = cv.getContext("2d");
   const K = t().sky;
   const sc = sel.summary;
-  const brand = lang === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有";
 
   ctx.fillStyle = PC_PAPER;
   ctx.fillRect(0, 0, KEEP_W, SKY_KEEP_H);
@@ -4855,11 +4906,7 @@ async function renderSkyArtKeepsake(sel, serif, paintedArt = null) {
 
   // Last row: the brand at the right. (No approximation note, as
   // on the card: the place's coordinates are exact.)
-  ctx.font = `400 22px ${serif}`;
-  setLetterSpacing(ctx, "2px");
-  ctx.textAlign = "right";
-  ctx.fillText(brand, tx + tw, SKY_KEEP_H - 38);
-  setLetterSpacing(ctx, "0px");
+  drawPictureSignature(ctx, serif, tx + tw, SKY_KEEP_H - 38, tw);
 
   return cv;
 }
@@ -4879,7 +4926,6 @@ function renderAstronomyPicture(sel, art, serif) {
   const facts = moon ? [s.world.moonIllum(m.illum) + " · " + s.world.moonAge(m.age)] :
     [bits.look, bits.line].filter(Boolean);
   const notes = moon ? [K.approx, K.moonCredit] : [K.approx];
-  const brand = lang === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有";
   const tx = 56, tw = KEEP_W - tx * 2;
   ctx.fillStyle = PC_PAPER;
   ctx.fillRect(0, 0, cv.width, cv.height);
@@ -4919,8 +4965,7 @@ function renderAstronomyPicture(sel, art, serif) {
   ctx.moveTo(tx, 1395);
   ctx.lineTo(tx + tw, 1395);
   ctx.stroke();
-  ctx.textAlign = "right";
-  fitLine(brand, 22, 400, tx + tw, 1422, tw);
+  drawPictureSignature(ctx, serif, tx + tw, 1422, tw);
   return cv;
 }
 
@@ -4956,7 +5001,7 @@ function showCapture(blob, frozen) {
   try {
     captureFile = new File([blob], fname, { type: "image/png" });
   } catch (e) { captureFile = null; }
-  const canShare = !!(captureFile && navigator.canShare && navigator.canShare({ files: [captureFile] }));
+  const canShare = !!captureShareData(captureFile);
   $("capture-share").hidden = !canShare;
   showModal("capture-overlay");
   $("capture-close-btn").focus();
@@ -5015,9 +5060,8 @@ async function captureSkyPanelSnap(sel, frozen) {
     meta,
     blocks,
     skyCanvas: cv,
-    brand: lang === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有",
-    footer: (encounter > 0 ? s.encounter(encounter) : "") ?
-      `${s.encounter(encounter)} · now.orangely.xyz` : "now.orangely.xyz",
+    brand: keepsakeBrand(),
+    footer: keepsakeFooter(encounter > 0 ? s.encounter(encounter) : ""),
   };
 }
 
@@ -5081,8 +5125,8 @@ async function captureKeepsake() {
       skyCanvas: currentSelection && currentSelection.cat === "sky" &&
         (currentSelection.form === "chart" || currentSelection.form === "moon")
         ? $("card-body").querySelector("canvas.sky-canvas") : null,
-      brand: lang === "zh" ? "此时，还有 · Now, and More" : "Now, and More · 此时，还有",
-      footer: enc ? `${enc} · now.orangely.xyz` : "now.orangely.xyz",
+      brand: keepsakeBrand(),
+      footer: keepsakeFooter(enc),
     };
     const pal = capturePalette();
     await ensureCaptureFonts();
@@ -5098,12 +5142,7 @@ $("capture-close-btn").addEventListener("click", closeCapture);
 $("capture-overlay").addEventListener("click", (e) => {
   if (e.target === $("capture-overlay")) closeCapture();
 });
-$("capture-share").addEventListener("click", async () => {
-  if (!captureFile) return;
-  try {
-    await navigator.share({ files: [captureFile], title: document.title });
-  } catch (e) { /* user cancelled or share failed: the download still works */ }
-});
+$("capture-share").addEventListener("click", () => shareCapture(captureFile));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("capture-overlay").hidden) closeCapture();
 });
