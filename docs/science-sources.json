@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scope": "Three audited SCIENCE records in js/data.js; other science cards are outside this review.",
+  "baselineCommit": "61998f5aad232753bcc68f3297c3147411e28d12",
+  "records": {
+    "science:013": {
+      "status": "verified",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "Smithsonian's National Zoo and Conservation Biology Institute",
+          "url": "https://www.nationalzoo.si.edu/migratory-birds/hummingbirds",
+          "claim": "Hummingbirds are birds with high metabolic demands; the ruby-throated hummingbird beats its wings about 70 times per second in direct flight and its heart rate exceeds 1,200 per minute in flight.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Corrected animal classification, specified species and flight conditions, and aligned zh/en."
+    },
+    "science:088": {
+      "status": "verified",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "claim": "Vaccines prepare immune defenses; breakthrough infections occur and vaccination can reduce severe disease.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "WHO",
+          "url": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work",
+          "claim": "Vaccines may deliver antigens or DNA/RNA instructions for antigens; immune memory enables a faster response; protection is not absolute.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Removed guarantee of pathogen clearance before symptoms; included genetic-instruction vaccines."
+    },
+    "science:092": {
+      "status": "verified",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "American Red Cross",
+          "url": "https://www.redcrossblood.org/local-homepage/news/article/know-your-blood-type-facts.html",
+          "claim": "O Rh-negative red cells have broad donor compatibility; AB Rh-positive patients can receive red cells from all eight common ABO/RhD types.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Australian Red Cross Lifeblood",
+          "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/emergency-provision-of-red-cells",
+          "claim": "Emergency release may use group O RhD-negative or RhD-positive red cells depending on clinical circumstances, with subsequent compatibility testing.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        },
+        {
+          "publisher": "Australian Red Cross Lifeblood",
+          "url": "https://www.lifeblood.com.au/health-professionals/clinical-practice/transfusion-process/pretransfusion-specimen-collection-compatibility-testing",
+          "claim": "ABO/RhD typing, clinically significant red-cell antibody screening, and appropriate crossmatching guide compatible transfusion.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-01",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Restricted universal-donor/recipient language to red cells and ABO/RhD compatibility; other antigens and clinical protocols remain relevant."
+    }
+  }
+}
