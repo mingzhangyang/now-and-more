@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Three audited SCIENCE records in js/data.js; other science cards are outside this review.",
+  "scope": "Five audited SCIENCE records in js/data.js; other science cards are outside this review. The top-level baselineCommit identifies the initial audit; later records specify their own baselineCommit.",
   "baselineCommit": "61998f5aad232753bcc68f3297c3147411e28d12",
   "records": {
     "science:013": {
@@ -83,6 +83,53 @@
         }
       ],
       "notes": "Restricted universal-donor/recipient language to red cells and ABO/RhD compatibility; other antigens and clinical protocols remain relevant."
+    },
+    "science:098": {
+      "status": "verified",
+      "checkedAt": "2026-12-02",
+      "baselineCommit": "4703f438e2a44709f738fef89a409d2f1460f686",
+      "sources": [
+        {
+          "publisher": "Proceedings of the National Academy of Sciences (Nelsen et al., 2016; indexed by PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26787881/",
+          "claim": "The authors reject the evolutionary-lag hypothesis and favour a combination of persistently wet tropical conditions and widespread depositional systems during Pangaea assembly.",
+          "sourceType": "primary",
+          "accessStatus": "restricted",
+          "accessCheckedAt": "2026-12-02",
+          "evidenceStatus": "direct",
+          "provenance": "indexed_abstract",
+          "accessNote": "Direct opening did not expose the abstract; the indexed abstract was available and checked against the institutional copy below."
+        },
+        {
+          "publisher": "Smithsonian Institution Research Repository (Nelsen et al., PNAS 2016)",
+          "url": "https://repository.si.edu/items/52e46b6c-12ec-44d5-8ce6-160781d13956",
+          "claim": "The same paper reports evidence of decay and identifies climate and widespread depositional settings rather than delayed lignin decomposition as the likely drivers of the late Paleozoic coal peak.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-02",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "DOI: 10.1073/pnas.1517943113. The indexed full-text article also describes oxygen-poor waterlogged substrates and subsiding basins that permit long-term burial. Removed the unsupported claim about most coal burned today and framed the evolutionary-lag explanation as not established."
+    },
+    "science:101": {
+      "status": "verified",
+      "checkedAt": "2026-12-02",
+      "baselineCommit": "4703f438e2a44709f738fef89a409d2f1460f686",
+      "sources": [
+        {
+          "publisher": "U.S. National Park Service",
+          "url": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm",
+          "claim": "Permineralization deposits minerals within existing pores, while replacement substitutes minerals for dissolved original hard material; they may occur together. Trace fossils, impressions and amber-preserved remains need not be petrified.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-02",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Distinguished permineralization from replacement, noted that original material may survive, and included examples of non-petrified fossils."
     }
   }
 }
