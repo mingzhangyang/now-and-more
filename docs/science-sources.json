@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Three audited SCIENCE records in js/data.js; other science cards are outside this review.",
+  "scope": "Five audited SCIENCE records in js/data.js; other science cards are outside this review. The top-level baselineCommit is the initial audit baseline; later audit baselines are recorded in notes.",
   "baselineCommit": "61998f5aad232753bcc68f3297c3147411e28d12",
   "records": {
     "science:013": {
@@ -83,6 +83,40 @@
         }
       ],
       "notes": "Restricted universal-donor/recipient language to red cells and ABO/RhD compatibility; other antigens and clinical protocols remain relevant."
+    },
+    "science:098": {
+      "status": "verified",
+      "checkedAt": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "Proceedings of the National Academy of Sciences (Nelsen et al., 2016)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26787881/",
+          "claim": "The study rejects the proposed evolutionary lag in lignin decay as the explanation for the Paleozoic coal peak; persistently wet tropical conditions and extensive depositional systems during Pangaea assembly likely favoured organic carbon burial.",
+          "sourceType": "primary",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-02",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Removed the unsupported claim about the majority of coal burned today; presented the climatic and depositional explanation with appropriate uncertainty. Audit baseline: 4703f438e2a44709f738fef89a409d2f1460f686."
+    },
+    "science:101": {
+      "status": "verified",
+      "checkedAt": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "U.S. National Park Service",
+          "url": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm",
+          "claim": "Permineralization fills pores of original material, whereas replacement substitutes minerals for dissolved hard parts; these processes can coincide, and impressions, carbonized remains and amber inclusions need not be petrified.",
+          "sourceType": "official",
+          "accessStatus": "accessible",
+          "accessCheckedAt": "2026-12-02",
+          "evidenceStatus": "direct",
+          "provenance": "direct_fetch"
+        }
+      ],
+      "notes": "Distinguished pore filling, mineral replacement and other preservation forms; removed the blanket mineral-replica claim. Audit baseline: 4703f438e2a44709f738fef89a409d2f1460f686."
     }
   }
 }
