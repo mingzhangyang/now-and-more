@@ -171,5 +171,7 @@ retry URLs to the canonical versioned module cache key.
 
 Run the focused Chromium regression with Python Playwright installed:
 `python tests/sky-retry.browser.py` (set `CHROMIUM_PATH` to an installed Chromium
-if needed). It serves the production adapter, card retry/event handlers, and
+if needed). It runs in CI in the `picture-browser` job. Its fixture page
+stubs the stage surface (`stageSurface`, `stageShowsEnvelope`,
+`imageModalSel`); keep those stubs in step when the card handlers change. It serves the production adapter, card retry/event handlers, and
 service worker with a small SDK fixture; it does not render astronomical scenes.

@@ -34,3 +34,4 @@ jobs:
       - run: python tests/card-focus.browser.py
       - run: python tests/pwa-navigation.browser.py
       - run: python tests/globe.browser.py
+      - run: python tests/sky-retry.browser.py

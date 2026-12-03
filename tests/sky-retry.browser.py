@@ -29,6 +29,13 @@ const $ = id => document.getElementById(id);
 const t = () => ({sky:{retry:"Try again",reload:"Reload page"}});
 const esc = s => s;
 let currentSelection = {observer:{lat:39,lon:-77,tz:"UTC",when:new Date()}};
+// Since picture envelopes (v33) the handlers are scoped to a surface. This
+// fixture is the stage outside ambient mode, with no picture modal open and
+// the sky card rendered directly (not as an envelope).
+const stageSurface = () => ({stage: true, card: $("card"), body: $("card-body")});
+const imageModalSel = null;
+const stageShowsEnvelope = () => false;
+function openImageModal(){ throw new Error("fixture never opens the picture modal"); }
 window.draws = 0;
 window.fixtureToken = Math.random();
 function drawCard(){window.draws++;}
