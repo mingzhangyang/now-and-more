@@ -153,11 +153,15 @@ published tolerance).
   `$SKY_ENGINE_CACHE_DIR`, else `$XDG_CACHE_HOME/now-and-more/sky-engine/<version>/`,
   else `~/.cache/now-and-more/sky-engine/<version>/`. A cached archive is
   re-hashed on every run.
-- No cache and no network: the test is skipped and the skip reason names the
-  URL and the cache directory. A checksum mismatch, an HTTP error or a fixture
-  failure fails the test.
-- CI: the `dedup` job's `node --test` now downloads about 360 KB from the
-  GitHub release once per run. No npm package or workflow step was added.
+- Local runs only: with no cached archive, a rejected download can skip the
+  test with a reason naming the release and cache directory. A corrupt cache
+  is replaced only after a verified download; if it cannot be repaired, the
+  test fails. HTTP errors, download checksum mismatches and fixture failures
+  also fail the test.
+- CI (`CI=true` or `CI=1`): the shared fixtures are mandatory. The `dedup` job's
+  `node --test` downloads about 360 KB from the GitHub release once per run;
+  an unavailable download without a verified cache fails the job. No npm
+  package or workflow step was added.
 - On an upgrade, bump `VERSION` in that test with the adapter.
 
 

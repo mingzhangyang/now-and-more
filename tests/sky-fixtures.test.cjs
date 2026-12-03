@@ -10,8 +10,8 @@
 
    Cache: $SKY_ENGINE_CACHE_DIR, else $XDG_CACHE_HOME/now-and-more/sky-engine,
    else ~/.cache/now-and-more/sky-engine. A cached archive is re-hashed on
-   every run. Without a cached archive and without network the test is
-   skipped and says why; a checksum mismatch or an HTTP error fails. */
+   every run. Only a local run with no cached archive may skip on a fetch
+   rejection. CI, an unrepaired corrupt cache, and HTTP/checksum errors fail. */
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
@@ -66,29 +66,95 @@ function untar(buf) {
 }
 
 /* Returns the archive bytes, or { skip: reason }. */
-async function archiveBytes(expected) {
-  const cached = path.join(cacheDir, ARCHIVE);
-  if (fs.existsSync(cached)) {
+async function archiveBytes(expected, { directory = cacheDir, download = fetch,
+  ci = process.env.CI === "true" || process.env.CI === "1" } = {}) {
+  const cached = path.join(directory, ARCHIVE);
+  const corrupt = fs.existsSync(cached);
+  if (corrupt) {
     const buf = fs.readFileSync(cached);
     if (sha256(buf) === expected) return buf;
-    fs.rmSync(cached); // stale or partial: fetch again
+    // Keep the bad bytes until a verified replacement is ready. Otherwise a
+    // second offline attempt could mistake a corrupt cache for a cold cache.
   }
   let res;
   try {
-    res = await fetch(URL_BASE + ARCHIVE, { signal: AbortSignal.timeout(30000) });
+    res = await download(URL_BASE + ARCHIVE, { signal: AbortSignal.timeout(30000) });
   } catch (err) {
-    return { skip: `offline: cannot download ${ARCHIVE} from the ${TAG} release ` +
-      `(${err.cause?.code || err.name}: ${err.message}) and no cached copy in ${cacheDir}` };
+    const reason = `cannot download ${ARCHIVE} from the ${TAG} release ` +
+      `(${err.cause?.code || err.name}: ${err.message})`;
+    if (corrupt) throw new Error(`${cached} does not match the published SHA256SUMS; ${reason}`, { cause: err });
+    if (ci) throw new Error(`CI requires verified release fixtures: ${reason}`, { cause: err });
+    return { skip: `offline: ${reason} and no cached copy in ${directory}` };
   }
   assert.ok(res.ok, `${ARCHIVE} HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
   assert.equal(sha256(buf), expected, `${ARCHIVE} does not match the published SHA256SUMS`);
-  fs.mkdirSync(cacheDir, { recursive: true });
+  fs.mkdirSync(directory, { recursive: true });
   const tmp = cached + "." + process.pid + ".tmp";
   fs.writeFileSync(tmp, buf);
   fs.renameSync(tmp, cached);
   return buf;
 }
+
+test("Sky Engine archive download policy", async (t) => {
+  const valid = Buffer.from("verified fixture archive");
+  const bad = Buffer.from("corrupt archive");
+  const expected = sha256(valid);
+  const offline = async () => { throw new Error("fetch failed", { cause: { code: "ECONNRESET" } }); };
+  const response = (bytes) => async () => new Response(bytes);
+  const cache = (sub, bytes) => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sky-fixtures-test-"));
+    sub.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+    if (bytes) fs.writeFileSync(path.join(directory, ARCHIVE), bytes);
+    return directory;
+  };
+
+  await t.test("CI cold cache fails on network rejection", async (sub) => {
+    await assert.rejects(archiveBytes(expected, { directory: cache(sub), download: offline, ci: true }),
+      /CI requires verified release fixtures.*ECONNRESET/);
+  });
+  await t.test("local cold cache can skip offline", async (sub) => {
+    const got = await archiveBytes(expected, { directory: cache(sub), download: offline, ci: false });
+    assert.match(got.skip, /offline:.*ECONNRESET.*no cached copy/);
+  });
+  await t.test("default policy follows CI environment", async (sub) => {
+    const got = archiveBytes(expected, { directory: cache(sub), download: offline });
+    if (process.env.CI === "true" || process.env.CI === "1") {
+      await assert.rejects(got, /CI requires verified release fixtures/);
+    } else {
+      assert.match((await got).skip, /offline:/);
+    }
+  });
+  for (const ci of [false, true]) {
+    await t.test(`corrupt cache cannot skip (CI=${ci})`, async (sub) => {
+      const directory = cache(sub, bad);
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await assert.rejects(archiveBytes(expected, { directory, download: offline, ci }),
+          /does not match the published SHA256SUMS.*ECONNRESET/);
+        assert.deepEqual(fs.readFileSync(path.join(directory, ARCHIVE)), bad);
+      }
+    });
+  }
+  await t.test("verified cache works offline in CI", async (sub) => {
+    const directory = cache(sub, valid);
+    assert.deepEqual(await archiveBytes(expected, { directory, download: offline, ci: true }), valid);
+  });
+  await t.test("verified download repairs corrupt cache", async (sub) => {
+    const directory = cache(sub, bad);
+    assert.deepEqual(await archiveBytes(expected, { directory, download: response(valid), ci: true }), valid);
+    assert.deepEqual(fs.readFileSync(path.join(directory, ARCHIVE)), valid);
+  });
+  await t.test("HTTP error fails even locally", async (sub) => {
+    await assert.rejects(archiveBytes(expected, { directory: cache(sub), ci: false,
+      download: async () => new Response(null, { status: 503 }) }), /HTTP 503/);
+  });
+  await t.test("invalid download cannot replace corrupt cache or skip", async (sub) => {
+    const directory = cache(sub, bad);
+    await assert.rejects(archiveBytes(expected, { directory, download: response(bad), ci: false }),
+      /does not match the published SHA256SUMS/);
+    assert.deepEqual(fs.readFileSync(path.join(directory, ARCHIVE)), bad);
+  });
+});
 
 test(`Sky Engine ${VERSION} passes its shared release fixtures`, async (t) => {
   const expected = publishedSha(ARCHIVE);
