@@ -6,10 +6,10 @@
 "use strict";
 
 (function () {
-  var VERSION = "0.2.0";
-  var SOURCE_COMMIT = "c177b659cf1bc5200698c11d3ec408890fbcc297";
-  var RELEASE_TAG = "sky-engine-v0.2.0";
-  var BASE = "vendor/sky-engine/0.2.0/";
+  var VERSION = "0.3.0";
+  var SOURCE_COMMIT = "526b1a93abaca9c64f09a47f7d34c852b8b6d910";
+  var RELEASE_TAG = "sky-engine-v0.3.0";
+  var BASE = "vendor/sky-engine/0.3.0/";
   var SCENE_LIMIT = 6;
 
   var enginePromise = null;

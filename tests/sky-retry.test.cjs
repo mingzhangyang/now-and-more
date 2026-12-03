@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const test = require("node:test");
 const read = (name) => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
-const moduleURL = "https://test.invalid/vendor/sky-engine/0.2.0/sky-engine.mjs";
+const moduleURL = "https://test.invalid/vendor/sky-engine/0.3.0/sky-engine.mjs";
 const observer = {lat: 39, lon: -77, tz: "UTC", when: new Date()};
 
 function adapter() {

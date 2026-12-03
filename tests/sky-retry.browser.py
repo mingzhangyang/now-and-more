@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = "/vendor/sky-engine/0.2.0/sky-engine.mjs"
+MODULE = "/vendor/sky-engine/0.3.0/sky-engine.mjs"
 ADAPTER = (ROOT / "js/sky-engine-adapter.js").read_text()
 APP = (ROOT / "js/app.js").read_text()
 SW = (ROOT / "sw.js").read_text()
@@ -29,6 +29,13 @@ const $ = id => document.getElementById(id);
 const t = () => ({sky:{retry:"Try again",reload:"Reload page"}});
 const esc = s => s;
 let currentSelection = {observer:{lat:39,lon:-77,tz:"UTC",when:new Date()}};
+// Since picture envelopes (v33) the handlers are scoped to a surface. This
+// fixture is the stage outside ambient mode, with no picture modal open and
+// the sky card rendered directly (not as an envelope).
+const stageSurface = () => ({stage: true, card: $("card"), body: $("card-body")});
+const imageModalSel = null;
+const stageShowsEnvelope = () => false;
+function openImageModal(){ throw new Error("fixture never opens the picture modal"); }
 window.draws = 0;
 window.fixtureToken = Math.random();
 function drawCard(){window.draws++;}
