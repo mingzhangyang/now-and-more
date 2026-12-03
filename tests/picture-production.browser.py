@@ -431,7 +431,7 @@ def check_locale(browser, origin, language):
                 fault["retried"] += 1
                 route.continue_()
 
-        context.route("**/vendor/sky-engine/0.2.0/moon-lroc.jpg", moon_texture)
+        context.route("**/vendor/sky-engine/0.3.0/moon-lroc.jpg", moon_texture)
         page.goto(origin + "/index.html", wait_until="domcontentloaded")
         page.wait_for_function("() => initialDrawDone && !drawGate.pending && encounter > 0", timeout=30000)
         assert page.locator("html").get_attribute("lang") == ("zh-CN" if language == "zh" else "en")

@@ -592,6 +592,6 @@ test("HTML load order and offline precache match the release version", () => {
     if (v) assert.equal(v[1], stamp, url);
   }
   for (const asset of ["sky-engine.mjs", "stars.json", "moon-lroc.jpg"]) {
-    assert.ok(cached.has("/vendor/sky-engine/0.2.0/" + asset));
+    assert.ok(cached.has("/vendor/sky-engine/0.3.0/" + asset));
   }
 });

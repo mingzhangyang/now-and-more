@@ -1,0 +1,423 @@
+{
+  "origin": "127.0.0.1 (same-origin)",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.36",
+  "scenes": [
+    {
+      "name": "20-v030-night-gaithersburg",
+      "form": "illustration",
+      "what": "night, north, Cassiopeia across north, moon up",
+      "ms": 719,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -47.87,
+        "az": 283.4
+      },
+      "moon": {
+        "alt": 56.31,
+        "visible": true,
+        "phase": "full",
+        "illum": 0.995
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "cassiopeia",
+        "az": 359.2,
+        "alt": 68.2
+      },
+      "wrap": {
+        "az": [
+          8,
+          13,
+          342,
+          350,
+          358
+        ],
+        "crossesNorth": true
+      }
+    },
+    {
+      "name": "21-v030-chart-gaithersburg",
+      "form": "chart",
+      "what": "chart, same instant",
+      "ms": 322,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -47.87,
+        "az": 283.4
+      },
+      "moon": {
+        "alt": 56.31,
+        "visible": true,
+        "phase": "full",
+        "illum": 0.995
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "cassiopeia",
+        "az": 359.2,
+        "alt": 68.2
+      },
+      "wrap": {
+        "az": [
+          8,
+          13,
+          342,
+          350,
+          358
+        ],
+        "crossesNorth": true
+      }
+    },
+    {
+      "name": "22-v030-day-london",
+      "form": "illustration",
+      "what": "day (forced noon)",
+      "ms": 611,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": 17.89,
+        "az": 183.16
+      },
+      "moon": {
+        "alt": -13.62,
+        "visible": false,
+        "phase": "full",
+        "illum": 0.999
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "cassiopeia",
+        "az": 24.6,
+        "alt": 28.4
+      },
+      "wrap": {
+        "az": [
+          16,
+          21,
+          25,
+          29,
+          31
+        ],
+        "crossesNorth": false
+      }
+    },
+    {
+      "name": "23-v030-twilight-reykjavik",
+      "form": "illustration",
+      "what": "twilight, moon down",
+      "ms": 639,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -0.07,
+        "az": 20.67
+      },
+      "moon": {
+        "alt": -11.51,
+        "visible": false,
+        "phase": "first-quarter",
+        "illum": 0.419
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "triangle",
+        "az": 174.7,
+        "alt": 55.6
+      },
+      "wrap": {
+        "az": [
+          143,
+          173,
+          203
+        ],
+        "crossesNorth": false
+      }
+    },
+    {
+      "name": "24-v030-south-sydney",
+      "form": "illustration",
+      "what": "southern hemisphere, moon up",
+      "ms": 794,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -37.3,
+        "az": 274.98
+      },
+      "moon": {
+        "alt": 40.44,
+        "visible": true,
+        "phase": "first-quarter",
+        "illum": 0.444
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "crux",
+        "az": 203,
+        "alt": 60
+      },
+      "wrap": {
+        "az": [
+          199,
+          200,
+          206,
+          207
+        ],
+        "crossesNorth": false
+      }
+    },
+    {
+      "name": "25-v030-chart-johannesburg",
+      "form": "chart",
+      "what": "southern chart, moon down",
+      "ms": 309,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -22.89,
+        "az": 257.79
+      },
+      "moon": {
+        "alt": -11.85,
+        "visible": false,
+        "phase": "new",
+        "illum": 0.037
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "orion",
+        "az": 304,
+        "alt": 50
+      },
+      "wrap": {
+        "az": [
+          290,
+          296,
+          304,
+          304,
+          304,
+          309,
+          318
+        ],
+        "crossesNorth": false
+      }
+    },
+    {
+      "name": "26-v030-moon-gaithersburg",
+      "form": "moon",
+      "what": "moon up, full",
+      "ms": 637,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -47.87,
+        "az": 283.4
+      },
+      "moon": {
+        "alt": 56.31,
+        "visible": true,
+        "phase": "full",
+        "illum": 0.995
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "cassiopeia",
+        "az": 359.2,
+        "alt": 68.2
+      },
+      "wrap": {
+        "az": [
+          8,
+          13,
+          342,
+          350,
+          358
+        ],
+        "crossesNorth": true
+      }
+    },
+    {
+      "name": "27-v030-moon-johannesburg",
+      "form": "moon",
+      "what": "moon below horizon, crescent",
+      "ms": 368,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -22.89,
+        "az": 257.79
+      },
+      "moon": {
+        "alt": -11.85,
+        "visible": false,
+        "phase": "new",
+        "illum": 0.037
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "orion",
+        "az": 304,
+        "alt": 50
+      },
+      "wrap": {
+        "az": [
+          290,
+          296,
+          304,
+          304,
+          304,
+          309,
+          318
+        ],
+        "crossesNorth": false
+      }
+    }
+  ],
+  "console": [
+    "requestfailed: /assets/fonts/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2 net::ERR_FAILED",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "requestfailed: /assets/fonts/fonts.css net::ERR_FAILED",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "requestfailed: /gossip net::ERR_INTERNET_DISCONNECTED",
+    "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "checks": {
+    "startupLoadedSdk": true,
+    "sdkRequests": [
+      "/vendor/sky-engine/0.3.0/sky-engine.mjs",
+      "/vendor/sky-engine/0.3.0/sky-engine.mjs",
+      "/vendor/sky-engine/0.3.0/stars.json",
+      "/vendor/sky-engine/0.3.0/manifest.json",
+      "/vendor/sky-engine/0.3.0/moon-lroc.jpg",
+      "/vendor/sky-engine/0.3.0/stars.json",
+      "/vendor/sky-engine/0.3.0/moon-lroc.jpg"
+    ],
+    "serviceWorker": {
+      "keys": [
+        "nam-v74"
+      ],
+      "active": true,
+      "sdk": [
+        "/js/sky-engine-adapter.js",
+        "/vendor/sky-engine/0.3.0/sky-engine.mjs",
+        "/vendor/sky-engine/0.3.0/stars.json",
+        "/vendor/sky-engine/0.3.0/manifest.json",
+        "/vendor/sky-engine/0.3.0/moon-lroc.jpg"
+      ]
+    },
+    "offline": {
+      "serverRequestsWhileOffline": [
+        "/sw.js"
+      ],
+      "ms": 924,
+      "version": "0.3.0",
+      "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+      "sun": {
+        "alt": -47.87,
+        "az": 283.4
+      },
+      "moon": {
+        "alt": 56.31,
+        "visible": true,
+        "phase": "full",
+        "illum": 0.995
+      },
+      "stars": 5070,
+      "provenance": "clear",
+      "sig": {
+        "key": "cassiopeia",
+        "az": 359.2,
+        "alt": 68.2
+      },
+      "wrap": {
+        "az": [
+          8,
+          13,
+          342,
+          350,
+          358
+        ],
+        "crossesNorth": true
+      }
+    },
+    "retry": {
+      "fault": {
+        "active": false,
+        "failed": 2,
+        "passed": 1
+      },
+      "errInfo": {
+        "name": "SkyEngineError",
+        "code": "ASSET_FAILED",
+        "message": "Failed to fetch",
+        "text": "The sky did not load this time.\nTry again"
+      },
+      "retryMs": 778,
+      "after": {
+        "ms": 1094,
+        "version": "0.3.0",
+        "commit": "526b1a93abaca9c64f09a47f7d34c852b8b6d910",
+        "sun": {
+          "alt": -37.3,
+          "az": 274.98
+        },
+        "moon": {
+          "alt": 40.44,
+          "visible": true,
+          "phase": "first-quarter",
+          "illum": 0.444
+        },
+        "stars": 5070,
+        "provenance": "clear",
+        "sig": {
+          "key": "crux",
+          "az": 203,
+          "alt": 60
+        },
+        "wrap": {
+          "az": [
+            199,
+            200,
+            206,
+            207
+          ],
+          "crossesNorth": false
+        }
+      }
+    },
+    "moonTiming": {
+      "size": 1080,
+      "medianMs": 74,
+      "runs": [
+        69,
+        71,
+        74,
+        91,
+        91
+      ]
+    },
+    "moonTiming020": {
+      "size": 1080,
+      "medianMs": 164,
+      "runs": [
+        145,
+        155,
+        164,
+        168,
+        198
+      ]
+    }
+  }
+}

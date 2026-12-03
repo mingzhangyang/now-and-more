@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = "/vendor/sky-engine/0.2.0/sky-engine.mjs"
+MODULE = "/vendor/sky-engine/0.3.0/sky-engine.mjs"
 ADAPTER = (ROOT / "js/sky-engine-adapter.js").read_text()
 APP = (ROOT / "js/app.js").read_text()
 SW = (ROOT / "sw.js").read_text()

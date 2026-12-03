@@ -10,11 +10,12 @@ rule, the place guess, the clear-sky disclosure, and the signature asterisms.
 
 | | |
 | --- | --- |
-| Version | 0.2.0 |
-| Tag | `sky-engine-v0.2.0` |
-| Source commit | `c177b659cf1bc5200698c11d3ec408890fbcc297` (Elsewhere `main`) |
-| Release | https://github.com/mingzhangyang/elsewhere/releases/tag/sky-engine-v0.2.0 |
-| Files | `vendor/sky-engine/0.2.0/` |
+| Version | 0.3.0 |
+| Tag | `sky-engine-v0.3.0` |
+| Source commit | `526b1a93abaca9c64f09a47f7d34c852b8b6d910` (Elsewhere `main`) |
+| Release | https://github.com/mingzhangyang/elsewhere/releases/tag/sky-engine-v0.3.0 |
+| Files | `vendor/sky-engine/0.3.0/` |
+| Rollback | `vendor/sky-engine/0.2.0/` (commit `c177b659cf1bc5200698c11d3ec408890fbcc297`), kept, not precached |
 
 Those five files are the release artifacts, byte for byte. Do not reformat or
 patch `sky-engine.mjs` or `stars.json`. Licences travel with them:
@@ -24,7 +25,7 @@ notices). The page never fetches Elsewhere, GitHub, or an npm CDN at runtime.
 Check a checkout:
 
 ```sh
-cd vendor/sky-engine/0.2.0
+cd vendor/sky-engine/0.3.0
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
@@ -32,8 +33,25 @@ sha256sum -c SHA256SUMS --ignore-missing
 optional Moon-texture archive, and `moon-lroc.jpg`. This site vendors the
 browser module, the catalog, the notices, and `moon-lroc.jpg` (NASA public
 domain, sha256 `f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170`).
-It does not vendor the npm tarball or the landscape archive. Illustrations
-use the procedural `ridge` landscape. `stars.json` is the same bytes as 0.1.0.
+It does not vendor the npm tarball, the landscape archive, or the 0.3.0
+`sky-engine.lite.mjs` (the page uses the full build, which bundles the Temporal
+polyfill). Illustrations use the procedural `ridge` landscape. `stars.json` and
+`moon-lroc.jpg` are the same bytes as 0.2.0 (`stars.json` also as 0.1.0).
+
+### 0.3.0 notes
+
+- The page calls only stable root exports: `createSkyScene`,
+  `starCatalogLoaded`, `decodeStarColumns`, `renderIllustration`,
+  `renderSkyChart`, `installMoonTexture`, `renderMoonPhase`. None of the
+  0.3.0 removals (`STAR_CATALOG`, `CONSTELLATIONS`) or the functions moved to
+  `advanced` are used; `tests/sky-fixtures.test.cjs` checks this.
+- Engine failures are `SkyEngineError` with a `code`. A cancellation still has
+  `name === "AbortError"` (`code: "CANCELLED"`). `js/app.js` decides whether a
+  paint is stale from its own `AbortController` signal, not from the error, so
+  nothing there changed.
+- Fixed-scene positions are unchanged; `tests/fixtures/sky-scenes.json` was
+  not re-pinned. Moon portraits render about 2.5 times faster and may differ
+  by at most 1 in an RGB channel.
 
 ## Who does what
 
@@ -75,7 +93,7 @@ The shell cache name in `sw.js` precaches `sky-engine.mjs`, `stars.json`, and
 `moon-lroc.jpg` for this exact directory, plus the adapter. Activating the
 worker deletes every other cache name, so an older shell cannot pair a new
 module with an old catalog or an old lunar map. The version lives in the
-path (`0.2.0`), not in `latest`.
+path (`0.3.0`), not in `latest`.
 
 ## Upgrade
 
@@ -114,6 +132,33 @@ keepsake, offline reload, failed fetch then retry) are in
 The circular chart and the moon card are now `renderSkyChart` and
 `renderMoonPhase`. A new browser pass for those two surfaces is in
 `docs/sky-engine/evidence/` (`17-chart-v020.png`, `18-moon-v020.png`).
+The 0.3.0 pass (day, twilight, night, both hemispheres, Cassiopeia across
+north, moon up and down, chart and illustration, offline reload, failed fetch
+then retry) is `20`–`30` plus `report-v030.json`.
+
+### Shared release fixtures (M5)
+
+Since 0.3.0 the npm archive `orangely-sky-engine-<version>.tgz` carries
+Elsewhere's own reference results, `package/fixtures/sky-engine-fixtures.json`
+(the `@orangely/sky-engine/fixtures.json` export), and their checker,
+`package/fixtures/verify.mjs`, which uses only the public API.
+`tests/sky-fixtures.test.cjs` downloads that archive from the pinned release,
+checks it against the vendored `SHA256SUMS`, unpacks the two files, and runs
+`verifySkyEngineFixtures` against `vendor/sky-engine/<version>/sky-engine.mjs`
+(astronomy for every fixture observer, and lunar portrait pixels within the
+published tolerance).
+
+- The archive and the two files are not part of the site. They are cached
+  outside the repository (the repository root is the deployed site):
+  `$SKY_ENGINE_CACHE_DIR`, else `$XDG_CACHE_HOME/now-and-more/sky-engine/<version>/`,
+  else `~/.cache/now-and-more/sky-engine/<version>/`. A cached archive is
+  re-hashed on every run.
+- No cache and no network: the test is skipped and the skip reason names the
+  URL and the cache directory. A checksum mismatch, an HTTP error or a fixture
+  failure fails the test.
+- CI: the `dedup` job's `node --test` now downloads about 360 KB from the
+  GitHub release once per run. No npm package or workflow step was added.
+- On an upgrade, bump `VERSION` in that test with the adapter.
 
 
 ### Module-load recovery regression

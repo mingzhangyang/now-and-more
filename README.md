@@ -90,7 +90,7 @@ npx wrangler pages deploy . --project-name now-and-more
 │   ├── sky-engine-adapter.js  # 版本化 Sky Engine 加载与场景缓存 / pinned SDK loader
 │   ├── globe.js      # 与此同时的小地球（Natural Earth 陆地 + 逐像素绘制）/ the Meanwhile globe
 │   └── app.js        # 时钟引擎、样式切换、随机轮转、产品星空规则 / engine
-├── vendor/sky-engine/0.2.0/  # 正式发布的 SDK 与星表（勿手改）/ published SDK, do not edit
+├── vendor/sky-engine/0.3.0/  # 正式发布的 SDK 与星表（勿手改）/ published SDK, do not edit
 ├── docs/sky-engine.md
 ├── assets/
 │   ├── fonts/        # 自托管字体切片（勿改回 CDN）/ self-hosted font slices
