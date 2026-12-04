@@ -3113,32 +3113,76 @@ function globeThemeFrom(pal) {
   }
   return { dark, accent: pal.accent };
 }
-function drawGlobeAt(ctx, cx, cy, r, g, theme) {
+function drawGlobeAt(ctx, cx, cy, r, g, theme, spin) {
   NAM_GLOBE.draw(ctx, cx, cy, r, {
     lat: g.lat, lon: g.lon, sun: subsolarPoint(new Date(g.when)),
-    dark: theme.dark, accent: theme.accent,
+    dark: theme.dark, accent: theme.accent, spin: spin || 0,
   });
 }
-/* Paint every globe canvas inside `root` at device resolution, from the
-   inputs stored on the canvas (data-lat/lon/when) and the current theme.
-   Called when a world card renders and again when the effective theme
-   changes; a repaint never draws a new card. Never throws: a globe that
+/* One frame of a stage globe at device resolution, from the inputs stored
+   on the canvas (data-lat/lon/when) and the theme last handed to it. The
+   canvas is taller than wide: the axis pokes out above and below. */
+function paintGlobe(cv, spin) {
+  const w = cv.clientWidth || 76, h = cv.clientHeight || 96;
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  const W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext("2d");
+  if (!ctx) throw new Error("no 2D context");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = Math.min(w / 2 - 1, (h / 2 - 1) / NAM_GLOBE.AXIS);
+  drawGlobeAt(ctx, w / 2, h / 2, r,
+    { lat: +cv.dataset.lat, lon: +cv.dataset.lon, when: +cv.dataset.when },
+    cv._globeTheme, spin);
+}
+/* The spin-in: the Earth turns eastward about its axis and brings the
+   city in from the left to the centre, the night side holding still as
+   the land passes under it. GLOBE_SPIN_DEG is how far it turns. */
+const GLOBE_SPIN_DEG = 150, GLOBE_SPIN_MS = 2600;
+function spinGlobe(cv) {
+  if (cv._spinning) return;
+  cv._spinning = true;
+  const t0 = performance.now();
+  const step = (now) => {
+    if (!cv.isConnected || cv.hidden) { cv._spinning = false; return; }
+    const p = Math.min(1, Math.max(0, (now - t0) / GLOBE_SPIN_MS));
+    const ease = 1 - Math.pow(1 - p, 3);
+    try { paintGlobe(cv, GLOBE_SPIN_DEG * (1 - ease)); }
+    catch (e) { cv.hidden = true; cv._spinning = false; return; }
+    if (p < 1) requestAnimationFrame(step); else cv._spinning = false;
+  };
+  try { paintGlobe(cv, GLOBE_SPIN_DEG); }
+  catch (e) { cv._spinning = false; throw e; }
+  requestAnimationFrame(step);
+}
+/* Paint every globe canvas inside `root`. Called when a world card renders
+   (opts.spin: play the spin-in, unless the reader prefers reduced motion)
+   and again when the effective theme changes; a repaint never draws a new
+   card, and a globe mid-spin simply carries on in the new colours. A mouse
+   passing over the globe plays the spin again. Never throws: a globe that
    cannot be painted (no 2D context, canvas pressure, missing globe.js)
    is hidden and the city, time and facts stand on their own. */
-function paintGlobes(root) {
+function paintGlobes(root, opts) {
   if (!root || !root.querySelectorAll) return;
-  root.querySelectorAll("canvas.globe").forEach((cv) => {
+  const canvases = root.querySelectorAll("canvas.globe");
+  if (!canvases.length) return;
+  let theme = null;
+  const motion = !reducedMotionQuery.matches;
+  canvases.forEach((cv) => {
     try {
       if (typeof NAM_GLOBE === "undefined") throw new Error("globe.js missing");
-      const css = cv.clientWidth || 76;
-      const dpr = Math.min(3, window.devicePixelRatio || 1);
-      cv.width = cv.height = Math.round(css * dpr);
-      const ctx = cv.getContext("2d");
-      if (!ctx) throw new Error("no 2D context");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawGlobeAt(ctx, css / 2, css / 2, css / 2 - 1,
-        { lat: +cv.dataset.lat, lon: +cv.dataset.lon, when: +cv.dataset.when },
-        globeThemeFrom(capturePalette()));
+      cv._globeTheme = theme || (theme = globeThemeFrom(capturePalette()));
+      if (cv._spinning) return; // the next frame picks up the new theme
+      if (opts && opts.spin && motion) spinGlobe(cv);
+      else paintGlobe(cv, 0);
+      if (!cv._hoverSpin) {
+        cv._hoverSpin = true;
+        cv.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse" && !reducedMotionQuery.matches && !cv.hidden) spinGlobe(cv);
+        });
+      }
       cv.hidden = false;
     } catch (e) {
       cv.hidden = true; // the card reads fine without it
@@ -3503,7 +3547,7 @@ function renderSelection(sel, surface) {
     : s.categories[sel.cat];
   surface.meta.textContent = meta;
   surface.body.innerHTML = body;
-  if (sel.cat === "world") paintGlobes(surface.body);
+  if (sel.cat === "world") paintGlobes(surface.body, { spin: true });
 
   // Static full passages and generated horoscope explanations get the same
   // quiet reading door, outside the body so keepsakes stay faithful to
@@ -4482,8 +4526,10 @@ function layoutKeepsakeBody(ctx, blocks, pal, maxWidth, scale, maxHeight) {
     }
     if (b.type === "globe") {
       const size = Math.round(150 * scale);
+      // Room above and below for the rotation axis.
+      const axisH = typeof NAM_GLOBE !== "undefined" ? NAM_GLOBE.AXIS : 1;
       items.push({ type: "globe", yOff: y, size, lat: b.lat, lon: b.lon, when: b.when });
-      insetUntil = y + size;
+      insetUntil = y + Math.round(size * axisH);
       insetW = size + Math.round(24 * scale);
       y -= gap; // takes no height of its own
       continue;
@@ -4653,7 +4699,7 @@ function renderKeepsakeCanvas(snap, pal) {
     if (it.type === "globe") {
       if (typeof NAM_GLOBE !== "undefined") {
         const r = it.size / 2;
-        try { drawGlobeAt(ctx, textX + textW - r, bodyTop + it.yOff + r, r, it, globeThemeFrom(pal)); } catch (e) { /* keepsake without globe */ }
+        try { drawGlobeAt(ctx, textX + textW - r, bodyTop + it.yOff + r * NAM_GLOBE.AXIS, r, it, globeThemeFrom(pal)); } catch (e) { /* keepsake without globe */ }
       }
       continue;
     }
