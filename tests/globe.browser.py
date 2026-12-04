@@ -106,6 +106,14 @@ def open_page(browser, init=None, scheme="light", theme=None, motion="reduce"):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE + "/index.html")
     page.wait_for_function("typeof deckState !== 'undefined' && typeof NAM_GLOBE !== 'undefined'")
+    # The opening draw can still be queued or waiting for the notes library.
+    # Wait for its transaction and pause further draws atomically, before
+    # any test installs a spy or creates its own card.
+    page.wait_for_function("""() => {
+      if (!initialDrawDone || !currentSelection || drawGate.pending) return false;
+      drawsReady = false;
+      return true;
+    }""")
     return context, page, errors
 
 
@@ -303,9 +311,10 @@ def terminator_stays_fixed(browser):
 def enabling_reduced_motion_stops_spin(browser):
     context, page, errors = open_page(browser)
     try:
-        page.evaluate(DRAW_WORLD)
+        r = page.evaluate(DRAW_WORLD)
+        assert r["error"] is None and not r["globeHidden"], r
         page.emulate_media(reduced_motion="no-preference")
-        page.wait_for_function("!matchMedia('(prefers-reduced-motion: reduce)').matches")
+        page.wait_for_function("!reducedMotionQuery.matches")
         page.evaluate(SPY)
         # Start a replay on the already settled card, without a new draw.
         started = page.evaluate("""() => {
@@ -316,10 +325,14 @@ def enabling_reduced_motion_stops_spin(browser):
         assert started, "hover did not start a spin"
         page.emulate_media(reduced_motion="reduce")
         page.wait_for_function("!window.__cv._spinning && window.__globeCalls.at(-1).spin === 0", timeout=1200)
+        assert page.evaluate("reducedMotionQuery.matches"), "media preference did not update"
+        assert page.evaluate("window.__cv.isConnected"), "the world card was replaced while settling"
         before = page.evaluate("window.__globeCalls.length")
         page.evaluate("""() => window.__cv.dispatchEvent(new PointerEvent('pointerenter', {pointerType: 'mouse'}))""")
         page.wait_for_timeout(150)
-        assert page.evaluate("window.__cv.isConnected && !window.__cv._spinning")
+        assert page.evaluate("window.__cv.isConnected"), "the world card was replaced after settling"
+        assert page.evaluate("reducedMotionQuery.matches"), "reduced motion is no longer active"
+        assert page.evaluate("!window.__cv._spinning"), "hover restarted the spin under reduced motion"
         assert page.evaluate("window.__globeCalls.length") == before
         assert not errors, errors
     finally:
