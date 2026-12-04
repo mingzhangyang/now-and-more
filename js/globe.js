@@ -18,11 +18,17 @@
    the caller passes the subsolar point, so the day/night line follows the
    same solar model as the card's sunrise and sunset.
 
-   The rotation axis is drawn through the poles and out past them by
-   AXIS (in globe radii). Only what a viewer could see is stroked: the
+   The rotation axis is drawn through the poles and out past them (AXIS
+   globe radii from the centre; longer when seen steeply, see axisGeom). Only what a viewer could see is stroked: the
    stub rising from the near pole in front of the disc, and any length
    that clears the limb; the part inside the Earth is only a faint dashed
-   line from pole to pole. As the
+   line from pole to pole.
+
+   A small ring with an arrowhead circles the axis on the end whose pole
+   faces the viewer (the North Pole on the equator), showing the turn:
+   its near side runs left to right, west to east, as the Earth's surface
+   facing us does. Its flattening follows the view (|sin φ0|) but never
+   below RING_MIN, so it still reads as a ring on the equator. As the
    view is centred on the city, the axis is the screen's vertical, tipped
    toward the viewer by the city's latitude.
 
@@ -37,6 +43,9 @@ const NAM_GLOBE = (() => {
   const MW = 360 * PPD, MH = 180 * PPD;
   const RAD = Math.PI / 180;
   const AXIS = 1.24;                // the axis reaches this far out, in radii
+  const RING_MIN = 0.35;            // the arrow ring's flattest b/a
+  const RING_A = 0.2;               // the arrow ring's half-width, in radii
+  const DOT_CLEAR = 0.17;           // the ring keeps this far from the city
   let mask = null;
   let scratch = null;               // reused offscreen canvas (animation frames)
 
@@ -102,16 +111,34 @@ const NAM_GLOBE = (() => {
     dark: { ocean: [74, 82, 98], land: [142, 130, 106], night: [8, 10, 16], nightA: 0.7, rim: "rgba(236,229,213,0.30)", halo: "rgba(23,21,18,0.95)", axis: "rgba(236,229,213,0.85)", axisHalo: "rgba(23,21,18,0.8)" },
   };
 
+  /* Where the axis ends and where its rotation ring sits, for a view
+     centred at latitude phi0. Screen distances are in radii from the
+     centre, measured toward the end whose pole faces us (sign: +1 north,
+     −1 south; the north end on the equator).
+     The rod is AXIS radii long at low latitudes. Seen steeply from above
+     a pole it is foreshortened to a nub, so there it is made longer (it
+     is still drawn in true perspective): long enough to carry the ring
+     clear of the city dot, never reaching further on screen than AXIS. */
+  function axisGeom(phi0) {
+    const sp = Math.sin(phi0), cp = Math.max(0.05, Math.cos(phi0));
+    const sign = sp >= 0 ? 1 : -1;
+    const a = RING_A, b = a * Math.max(RING_MIN, Math.abs(sp));
+    const yc = Math.max(DOT_CLEAR + b, cp * (1 + AXIS) / 2);
+    const reach = Math.min(AXIS, Math.max(AXIS * cp, yc + b * 0.6 + 0.05));
+    return { sign, cp, a, b, yc, reach, tEnd: reach / cp };
+  }
+
   /* The visible pieces of the axis, as [t0, t1] spans along it in radii
      (t = 1 is the North Pole), for a view centred at latitude phi0. */
   function axisSpans(phi0) {
     const s = Math.sin(phi0), c = Math.cos(phi0);
+    const T = axisGeom(phi0).tEnd;
     const spans = [];
     for (const sign of [1, -1]) {
       // In front of the disc from the pole if that pole faces us;
       // otherwise only once it clears the limb (|t|·cos φ0 > 1).
-      let from = sign * s >= 0 ? 1 : (c > 1 / AXIS ? 1 / c : Infinity);
-      if (from < AXIS) spans.push([sign * from, sign * AXIS]);
+      const from = sign * s >= 0 ? 1 : (c * T > 1 ? 1 / c : Infinity);
+      if (from < T) spans.push([sign * from, sign * T]);
     }
     return spans;
   }
@@ -125,13 +152,65 @@ const NAM_GLOBE = (() => {
     }
   }
 
+  /* The rotation ring around the near end of the axis (see the top).
+     part "back": the far half, faint, drawn before the rod so the rod
+     passes in front of it; part "front": the near half and arrowhead. */
+  function drawSpinArrow(ctx, cx, cy, r, phi0, col, part) {
+    const g = axisGeom(phi0);
+    const s = g.sign;
+    const ex = cx, ey = cy - s * g.yc * r;
+    const a = g.a * r, b = g.b * r;
+    // Param θ: x = a cos θ, y = s·b sin θ. For a northern view the near
+    // side is down the screen (θ = 90°), for a southern one up; either way
+    // it moves right (west to east) as θ decreases.
+    const pt = (th) => [ex + a * Math.cos(th), ey + s * b * Math.sin(th)];
+    const arc = (th0, th1) => {
+      ctx.beginPath();
+      for (let k = 0; k <= 24; k++) {
+        const [x, y] = pt(th0 + (th1 - th0) * k / 24);
+        if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+    };
+    const w = Math.max(0.9, r * 0.03);
+    const halo = Math.max(0.8, r * 0.022) * 2;
+    ctx.save();
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (part === "back") {
+      arc(Math.PI, 2 * Math.PI);
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = col.axis; ctx.lineWidth = w * 0.8; ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    const th0 = Math.PI, th1 = 28 * RAD;
+    const [hx, hy] = pt(th1);
+    let dx = a * Math.sin(th1), dy = -s * b * Math.cos(th1); // direction of travel
+    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const hl = Math.max(2.4, r * 0.095), hw = hl * 0.55;
+    const tip = [hx + dx * hl * 0.55, hy + dy * hl * 0.55];
+    const head = () => {
+      ctx.beginPath();
+      ctx.moveTo(tip[0], tip[1]);
+      ctx.lineTo(tip[0] - dx * hl - dy * hw, tip[1] - dy * hl + dx * hw);
+      ctx.lineTo(tip[0] - dx * hl + dy * hw, tip[1] - dy * hl - dx * hw);
+      ctx.closePath();
+    };
+    arc(th0, th1); ctx.strokeStyle = col.axisHalo; ctx.lineWidth = w + halo; ctx.stroke();
+    head(); ctx.lineWidth = halo; ctx.stroke();
+    arc(th0, th1); ctx.strokeStyle = col.axis; ctx.lineWidth = w; ctx.stroke();
+    head(); ctx.fillStyle = col.axis; ctx.fill();
+    ctx.restore();
+  }
+
   /* Draw a globe of radius r (canvas units) centred at (cx, cy) on ctx.
      opts: { lat, lon } — the city, the view centre once spin is 0;
            sun: { lat, lon } — the subsolar point;
            spin: degrees the Earth is still to turn (default 0);
-           axis: false to leave the rotation axis out;
+           axis: false to leave the rotation axis (and arrow) out;
+           arrow: false to keep the axis but drop the rotation arrow;
            dark: boolean; accent: CSS colour for the city dot.
-     With the axis, the drawing reaches AXIS·r above and below centre. */
+     With the axis, the drawing reaches at most AXIS·r above and below
+     centre. */
   function draw(ctx, cx, cy, r, opts) {
     const scale = (ctx.getTransform ? ctx.getTransform().a : 1) || 1;
     const R = Math.max(8, Math.round(r * scale)); // device pixels
@@ -194,6 +273,7 @@ const NAM_GLOBE = (() => {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
+      if (opts.arrow !== false) drawSpinArrow(ctx, cx, cy, r, phi0, col, "back");
       ctx.lineCap = "round";
       axisPath(ctx, cx, cy, r, phi0, spans);
       ctx.strokeStyle = col.axisHalo;
@@ -205,6 +285,7 @@ const NAM_GLOBE = (() => {
       ctx.stroke();
       ctx.restore();
     }
+    if (opts.axis !== false && opts.arrow !== false) drawSpinArrow(ctx, cx, cy, r, phi0, col, "front");
     // The city: at the centre of the view once the spin is done; while
     // turning, wherever the Earth has carried it, if on the near side.
     const d = -spin * RAD;
@@ -227,5 +308,5 @@ const NAM_GLOBE = (() => {
     ctx.restore();
   }
 
-  return { draw, isLand, axisSpans, AXIS };
+  return { draw, isLand, axisSpans, axisGeom, AXIS };
 })();

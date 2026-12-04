@@ -10,7 +10,8 @@
 3. The rotation axis and the spin-in: a new world card turns the globe in
    over a few frames and settles with the city dot at the centre and the
    axis above the disc; with reduced motion it is painted once, already
-   settled. The axis spans hide the part inside the Earth.
+   settled. The axis spans hide the part inside the Earth; the rotation
+   ring is drawn, clear of the city dot.
 
 Set PW_CHROMIUM to a Chromium binary to run against a preinstalled browser.
 """
@@ -176,27 +177,55 @@ def axis_spans_hide_the_inside(browser):
     context, page, errors = open_page(browser)
     try:
         r = page.evaluate("""() => {
-          const A = NAM_GLOBE.AXIS, rad = Math.PI / 180;
-          return {
-            A,
-            equator: NAM_GLOBE.axisSpans(0),
-            north50: NAM_GLOBE.axisSpans(50 * rad),
-            south34: NAM_GLOBE.axisSpans(-34 * rad),
-            north80: NAM_GLOBE.axisSpans(80 * rad),
-          };
+          const rad = Math.PI / 180, out = { A: NAM_GLOBE.AXIS };
+          for (const [k, lat] of [["equator", 0], ["north50", 50], ["south34", -34], ["north80", 80], ["north78", 78.2]])
+            out[k] = { spans: NAM_GLOBE.axisSpans(lat * rad), geom: NAM_GLOBE.axisGeom(lat * rad) };
+          return out;
         }""")
         A = r["A"]
-        assert r["equator"] == [[1, A], [-1, -A]], r
-        # Northern city: the North Pole faces us; the south end is behind
-        # the Earth until it clears the limb, which at 50° it never does.
-        assert r["north50"] == [[1, A]], r
-        # Sydney-like: the South Pole faces us; the far (north) end just
-        # clears the limb past t = 1/cos 34° (axis kept short of that above
-        # about 36°, as at 50° north).
-        far, south = r["south34"]
-        assert south == [-1, -A], r
-        assert abs(far[0] - 1 / math.cos(math.radians(34))) < 1e-9 and far[1] == A, r
-        assert r["north80"] == [[1, A]], r
+        assert r["equator"]["spans"] == [[1, A], [-1, -A]], r
+        # Northern city: the North Pole faces us; the south end stays
+        # behind the Earth.
+        n50 = r["north50"]["spans"]
+        assert len(n50) == 1 and n50[0][0] == 1 and n50[0][1] >= A, r
+        # Sydney-like: the South Pole faces us; the far (north) end shows
+        # only past the limb, from t = 1/cos 34°.
+        far, south = r["south34"]["spans"]
+        assert south[0] == -1 and south[1] <= -A, r
+        assert abs(far[0] - 1 / math.cos(math.radians(34))) < 1e-9 and far[1] == -south[1], r
+        for k in ("equator", "north50", "south34", "north80", "north78"):
+            g = r[k]["geom"]
+            # Never further on screen than AXIS (the canvas is sized for it),
+            # the ring clear of the city dot, and the rod through the ring.
+            assert g["reach"] <= A + 1e-9, (k, g)
+            assert g["yc"] - g["b"] >= 0.17 - 1e-9, (k, g)
+            assert g["reach"] > g["yc"], (k, g)
+            assert g["sign"] == (-1 if k == "south34" else 1), (k, g)
+        assert not errors, errors
+    finally:
+        context.close()
+
+
+def arrow_is_drawn(browser):
+    context, page, errors = open_page(browser)
+    try:
+        diff = page.evaluate("""() => {
+          const paint = (arrow) => {
+            const cv = document.createElement('canvas'); cv.width = 200; cv.height = 240;
+            const ctx = cv.getContext('2d');
+            NAM_GLOBE.draw(ctx, 100, 120, 80, { lat: 0, lon: 0, sun: { lat: 0, lon: 0 }, arrow });
+            return ctx.getImageData(0, 0, 200, 240).data;
+          };
+          const a = paint(true), b = paint(false);
+          // Count changed pixels in the band around the north end of the axis.
+          let n = 0;
+          for (let y = 0; y < 40; y++) for (let x = 60; x < 140; x++) {
+            const k = (y * 200 + x) * 4;
+            if (Math.abs(a[k + 3] - b[k + 3]) > 40) n++;
+          }
+          return n;
+        }""")
+        assert diff > 40, diff
         assert not errors, errors
     finally:
         context.close()
@@ -266,9 +295,10 @@ if __name__ == "__main__":
             theme_buttons_repaint(browser)
             auto_follows_system_scheme(browser)
             axis_spans_hide_the_inside(browser)
+            arrow_is_drawn(browser)
             spin_in_settles(browser)
             reduced_motion_paints_once(browser)
         finally:
             browser.close()
             server.shutdown()
-    print("globe browser regressions: 6 passed")
+    print("globe browser regressions: 7 passed")
