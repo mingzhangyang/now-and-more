@@ -225,7 +225,7 @@ const NAM_GLOBE = (() => {
     const octx = off.getContext("2d");
     const img = octx.createImageData(D, D);
     const px = img.data;
-    const phi0 = opts.lat * RAD, lam0 = (opts.lon + spin) * RAD;
+    const phi0 = opts.lat * RAD, lam0 = opts.lon * RAD, spinRad = spin * RAD;
     const sinP0 = Math.sin(phi0), cosP0 = Math.cos(phi0);
     const sd = Math.sin(opts.sun.lat * RAD), cd = Math.cos(opts.sun.lat * RAD), ls = opts.sun.lon * RAD;
     for (let j = 0; j < D; j++) {
@@ -239,7 +239,8 @@ const NAM_GLOBE = (() => {
         const z = Math.sqrt(Math.max(0, 1 - Math.min(1, rho) ** 2));
         const phi = Math.asin(Math.max(-1, Math.min(1, z * sinP0 + y * cosP0)));
         const lam = lam0 + Math.atan2(x, z * cosP0 - y * sinP0);
-        const cover = landCover(phi / RAD, ((lam / RAD + 540) % 360) - 180);
+        // Rotate the terrain, not the screen-fixed solar illumination.
+        const cover = landCover(phi / RAD, (((lam + spinRad) / RAD + 540) % 360) - 180);
         // Sun altitude: day above 0°, full night by about −7°.
         const sinAlt = Math.sin(phi) * sd + Math.cos(phi) * cd * Math.cos(lam - ls);
         const t = Math.min(1, Math.max(0, (0.015 - sinAlt) / 0.135));

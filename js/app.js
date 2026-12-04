@@ -3147,7 +3147,8 @@ function spinGlobe(cv) {
   const t0 = performance.now();
   const step = (now) => {
     if (!cv.isConnected || cv.hidden) { cv._spinning = false; return; }
-    const p = Math.min(1, Math.max(0, (now - t0) / GLOBE_SPIN_MS));
+    // A preference change during a spin must settle it on the next frame.
+    const p = reducedMotionQuery.matches ? 1 : Math.min(1, Math.max(0, (now - t0) / GLOBE_SPIN_MS));
     const ease = 1 - Math.pow(1 - p, 3);
     try { paintGlobe(cv, GLOBE_SPIN_DEG * (1 - ease)); }
     catch (e) { cv.hidden = true; cv._spinning = false; return; }

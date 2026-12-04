@@ -71,7 +71,7 @@ SPY = """() => {
   window.__globeCalls = [];
   const draw = NAM_GLOBE.draw;
   NAM_GLOBE.draw = (ctx, cx, cy, r, o) => {
-    window.__globeCalls.push({ dark: o.dark, lat: o.lat, lon: o.lon, sunLat: o.sun.lat, sunLon: o.sun.lon });
+    window.__globeCalls.push({ dark: o.dark, lat: o.lat, lon: o.lon, sunLat: o.sun.lat, sunLon: o.sun.lon, spin: o.spin });
     return draw(ctx, cx, cy, r, o);
   };
 }"""
@@ -271,6 +271,61 @@ def spin_in_settles(browser):
         context.close()
 
 
+def terminator_stays_fixed(browser):
+    context, page, errors = open_page(browser)
+    try:
+        result = page.evaluate("""() => {
+          const sample = (spin, sun) => {
+            const cv = document.createElement('canvas'); cv.width = 200; cv.height = 240;
+            const ctx = cv.getContext('2d');
+            NAM_GLOBE.draw(ctx, 100, 120, 80, {lat: 0, lon: 0, sun, spin, axis: false});
+            // Both points are north of the equator, away from the city dot.
+            return [60, 140].map(x => Array.from(ctx.getImageData(x, 80, 1, 1).data));
+          };
+          return [150, 90, 45, 0].map(spin => ({spin,
+            fixed: sample(spin, {lat: 0, lon: 90}),
+            day: sample(spin, {lat: 90, lon: 0}),
+            night: sample(spin, {lat: -90, lon: 0})
+          }));
+        }""")
+        # For each frame the polar references use exactly the same land sample
+        # as the fixed Sun. They isolate illumination from the moving terrain.
+        for frame in result:
+            assert frame["day"][0] != frame["night"][0], frame
+            assert frame["day"][1] != frame["night"][1], frame
+            assert frame["fixed"][0] == frame["night"][0], frame
+            assert frame["fixed"][1] == frame["day"][1], frame
+        assert not errors, errors
+    finally:
+        context.close()
+
+
+def enabling_reduced_motion_stops_spin(browser):
+    context, page, errors = open_page(browser)
+    try:
+        page.evaluate(DRAW_WORLD)
+        page.emulate_media(reduced_motion="no-preference")
+        page.wait_for_function("!matchMedia('(prefers-reduced-motion: reduce)').matches")
+        page.evaluate(SPY)
+        # Start a replay on the already settled card, without a new draw.
+        started = page.evaluate("""() => {
+          window.__cv = document.querySelector('#card-body canvas.globe');
+          window.__cv.dispatchEvent(new PointerEvent('pointerenter', {pointerType: 'mouse'}));
+          return window.__cv._spinning && window.__globeCalls.at(-1).spin === 150;
+        }""")
+        assert started, "hover did not start a spin"
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("!window.__cv._spinning && window.__globeCalls.at(-1).spin === 0", timeout=1200)
+        before = page.evaluate("window.__globeCalls.length")
+        page.evaluate("""() => window.__cv.dispatchEvent(new PointerEvent('pointerenter', {pointerType: 'mouse'}))""")
+        page.wait_for_timeout(150)
+        assert page.evaluate("window.__cv.isConnected && !window.__cv._spinning")
+        assert page.evaluate("window.__globeCalls.length") == before
+        assert not errors, errors
+    finally:
+        context.close()
+
+
 def reduced_motion_paints_once(browser):
     context, page, errors = open_page(browser)
     try:
@@ -298,7 +353,9 @@ if __name__ == "__main__":
             arrow_is_drawn(browser)
             spin_in_settles(browser)
             reduced_motion_paints_once(browser)
+            terminator_stays_fixed(browser)
+            enabling_reduced_motion_stops_spin(browser)
         finally:
             browser.close()
             server.shutdown()
-    print("globe browser regressions: 7 passed")
+    print("globe browser regressions: 9 passed")
