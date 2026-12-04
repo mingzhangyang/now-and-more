@@ -12,7 +12,7 @@ A single-page clock. At the centre, a precise real clock that never moves (certa
 - **真时钟 / A real clock** — 每秒更新，带日期、星期；中文模式附带农历（站内自算：Meeus 朔望 + 节气求解器，按 GB/T 33661-2017 编排，不用浏览器 Intl）。
 - **五种时钟样式 / Five clock styles** — 宣纸大字 (Paper)、极简细体 (Minimal)、模拟表盘 (Analog, SVG 真指针)、翻页钟 (Flip)、竖排 (Vertical)。选择会保存在 localStorage。
 - **六个随机池 / Six random pools**（权重）：
-  - 与此同时 Meanwhile (30)：135 座城市（含极昼极夜之地）此刻的真实当地时间，卡片右侧有一个以该城市为中心的小地球，阴影是此刻的夜半球，外加现场计算的日出、日落与昼长（含极昼/极夜），还有一张实时计算的月相卡。
+  - 与此同时 Meanwhile (30)：135 座城市（含极昼极夜之地）此刻的真实当地时间，卡片右侧有一个以该城市为中心的小地球，阴影是此刻的夜半球；地球带着竖直的自转轴（地内部分为虚线），朝向观者的一端套着一个带箭头的小环，标出自西向东的自转方向，新卡出现时地球向东自转约 150° 把城市转到正中（夜半球不动；鼠标划过可重播，「减少动态效果」时直接静止），外加现场计算的日出、日落与昼长（含极昼/极夜），还有一张实时计算的月相卡。
   - 一首诗 A Poem (25)：中文公版诗与英文公版诗，随机语言模式出对应语种。
   - 历史上的今天 On This Day (15)：按日期索引的历史事件（双语），每个日期有 `HISTORY` 与 `HISTORY_MORE` 两条以上；当天第 n 次抽到就显示该日期的第 n 条（起点按年份轮换），当天的条目用完后随机抽另一天并标注。/ Date-keyed bilingual events, at least two per date (`HISTORY` plus `HISTORY_MORE`); the nth encounter of the day shows the date's nth event (starting point rotated by year), and once they are used up a random other day is drawn and labelled.
   - 一个念头 A Thought (15)：双语认知短句。
