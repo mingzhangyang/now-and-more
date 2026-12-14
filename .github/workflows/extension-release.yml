@@ -1,0 +1,80 @@
+name: Chrome extension release
+# Push a tag vX.Y.Z whose version matches extension/manifest.json:
+#   git tag v1.0.0 && git push origin v1.0.0
+# The job runs the tests, builds the zip and publishes a GitHub Release
+# with the zip and its SHA-256 attached.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: extension-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The V3.2 audit regression reads the pinned V3.1 source from Git.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check the tag matches the manifest version
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="$(node -p 'require("./extension/manifest.json").version')"
+          if [ "$tag" != "v$version" ]; then
+            echo "::error::Tag $tag does not match extension/manifest.json version $version (expected v$version)."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: node --test tests/*.test.cjs
+
+      - name: Build the extension zip
+        run: |
+          node scripts/build-extension.mjs --zip
+          cd dist
+          sha256sum "now-and-more-extension-${{ steps.version.outputs.version }}.zip" > "now-and-more-extension-${{ steps.version.outputs.version }}.zip.sha256"
+          cat ./*.sha256
+
+      - name: Write the release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          zip="now-and-more-extension-${VERSION}.zip"
+          sum="$(cut -d' ' -f1 "dist/${zip}.sha256")"
+          cat > dist/notes.md <<EOF
+          Chrome 插件 v${VERSION}：新标签页上的「此时，还有」——一座一秒不差的钟，下面一张每分钟随机换一次的卡片。
+          Chrome extension v${VERSION}: Now, and More on every new tab — a precise clock, and below it a card that changes every minute.
+
+          **安装试用 / Try it**
+          1. 下载并解压 \`${zip}\`。/ Download and unzip \`${zip}\`.
+          2. 打开 \`chrome://extensions\`，开启「开发者模式」，点「加载已解压的扩展程序」，选解压出的文件夹。/ Open \`chrome://extensions\`, turn on Developer mode, click Load unpacked and pick the folder.
+
+          这个 zip 就是上传 Chrome 应用商店的文件。/ This zip is the file to upload to the Chrome Web Store.
+
+          SHA-256 \`${zip}\`:
+          \`${sum}\`
+          EOF
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/now-and-more-extension-${VERSION}.zip" \
+            "dist/now-and-more-extension-${VERSION}.zip.sha256" \
+            --title "Chrome 插件 v${VERSION} · Chrome extension v${VERSION}" \
+            --notes-file dist/notes.md \
+            --generate-notes \
+            --verify-tag

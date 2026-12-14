@@ -94,7 +94,7 @@ node scripts/build-extension.mjs --zip   # 另出一个上传商店用的 zip / 
 
 版本号在 `extension/manifest.json`，每次上传商店前手动加一。图标由 `favicon.svg` 生成：`node scripts/render-extension-icons.cjs`（需要 Playwright），结果提交在 `extension/icons/`。回归测试：`node --test tests/extension-build.test.cjs`。/ Bump `version` in `extension/manifest.json` before each Web Store upload. Icons are rendered from `favicon.svg` by `scripts/render-extension-icons.cjs` and committed.
 
-发布：每个版本的 zip 作为 GitHub Release（`vX.Y.Z`）的附件保存，与上传商店的是同一份。商店截图与宣传图不进仓库，需要时运行 `node scripts/store-assets.cjs`（先构建）生成到 `dist/store/`；商店文案与隐私问答见 `extension/store/listing.md`。/ Each version's zip is attached to a GitHub Release (`vX.Y.Z`), the same file uploaded to the store. Store screenshots and promo tiles are not committed: generate them into `dist/store/` with `node scripts/store-assets.cjs` after a build; listing copy is in `extension/store/listing.md`.
+发布：改好 `extension/manifest.json` 的版本号并合并到 main 后，推送同名 tag（`git tag v1.0.0 && git push origin v1.0.0`），`.github/workflows/extension-release.yml` 会跑测试、打包，并创建带 zip 与 SHA-256 的 GitHub Release；tag 与版本号不一致时直接失败。这个 zip 就是上传商店的文件。商店截图与宣传图不进仓库，需要时运行 `node scripts/store-assets.cjs`（先构建）生成到 `dist/store/`；商店文案与隐私问答见 `extension/store/listing.md`。/ To release, bump `version` in `extension/manifest.json`, merge to main, then push a matching tag (`git tag v1.0.0 && git push origin v1.0.0`): `.github/workflows/extension-release.yml` tests, builds and publishes a GitHub Release with the zip and its SHA-256, and fails if the tag and version disagree. Upload that zip to the store. Store screenshots and promo tiles are not committed: generate them into `dist/store/` with `node scripts/store-assets.cjs` after a build; listing copy is in `extension/store/listing.md`.
 
 ## 结构 / Repository structure
 
