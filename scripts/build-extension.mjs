@@ -83,11 +83,47 @@ function adaptPage(name, html) {
   });
 
   // Guards: MV3 refuses inline code; catch anything the rules above missed.
-  if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(out)) fail(`${name}: inline <script> left`);
   if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(out)) fail(`${name}: inline event handler`);
   if (/javascript:/i.test(out)) fail(`${name}: javascript: URL`);
   if (/pwa-update|sw\.js|manifest\.webmanifest/.test(out)) fail(`${name}: site-only reference left`);
   return { html: out, moved };
+}
+
+/* Script URLs are different from navigation links: MV3 permits only code
+   packaged with the extension. The source pages are static HTML; accept
+   ordinary attribute syntax and fail closed on ambiguous script tags/paths. */
+function validateScriptSources(name, html) {
+  if (/<base(?=[\t\n\f\r />])/i.test(html)) fail(`${name}: <base> can change script URL resolution`);
+  for (const match of html.matchAll(/<script(?=[\t\n\f\r />])/gi)) {
+    const tag = /^<script((?:[^"'<>]|"[^"]*"|'[^']*')*)>/i.exec(html.slice(match.index));
+    if (!tag) fail(`${name}: malformed <script> tag`);
+    const attrs = tag[1];
+    const attribute = /[\t\n\f\r ]+([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'`=<>]+)))?/gy;
+    let pos = 0;
+    let src;
+    while (!/^[\t\n\f\r ]*$/.test(attrs.slice(pos))) {
+      attribute.lastIndex = pos;
+      const attr = attribute.exec(attrs);
+      if (!attr) fail(`${name}: malformed <script> attribute`);
+      pos = attribute.lastIndex;
+      if (attr[1].toLowerCase() !== "src") continue;
+      if (src !== undefined) fail(`${name}: duplicate script src`);
+      src = attr[2] ?? attr[3] ?? attr[4] ?? "";
+    }
+    if (src === undefined) fail(`${name}: inline <script> left`);
+
+    // Restrict the path to literal package filenames. Reject schemes, //,
+    // traversal, entities, percent escapes and backslashes rather than trying
+    // to guess how the HTML and URL parsers might decode them.
+    const local = /^(\/?[a-z0-9_.-]+(?:\/[a-z0-9_.-]+)*)(?:[?#][^\s"'<>\\]*)?$/i.exec(src);
+    if (!local || local[1].split("/").includes("..")) {
+      fail(`${name}: script src must be a packaged local path: ${src}`);
+    }
+    const file = join(OUT, local[1].replace(/^\//, ""));
+    if (!existsSync(file) || !statSync(file).isFile()) {
+      fail(`${name}: script src is not a packaged file: ${src}`);
+    }
+  }
 }
 
 function folderSize(dir) {
@@ -117,6 +153,7 @@ for (const name of PAGES) {
 // Every local script/style/image the pages name must be in the package.
 for (const name of PAGES) {
   const html = readFileSync(join(OUT, name), "utf8");
+  validateScriptSources(name, html);
   for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (/^[a-z]+:/i.test(url) || url.startsWith("//")) continue;
     const path = url.split("?")[0];
