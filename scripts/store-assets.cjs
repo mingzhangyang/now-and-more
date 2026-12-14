@@ -6,7 +6,8 @@
    fonts and palette.
 
    Usage: node scripts/build-extension.mjs && node scripts/store-assets.cjs
-   Output: extension/store/   (needs Playwright with Chromium) */
+   Output: dist/store/ (not committed; needs Playwright with Chromium).
+   Listing copy and the privacy answers are in extension/store/listing.md. */
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -16,7 +17,7 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
 const EXT = path.join(ROOT, "dist", "extension");
-const OUT = path.join(ROOT, "extension", "store");
+const OUT = path.join(ROOT, "dist", "store");
 
 /* One shot per entry: language, scheme, clock style, card, time zone, and
    the moment the clock shows (Date is pinned; timers still run). */
