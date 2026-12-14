@@ -3,26 +3,31 @@
    every cache write is guarded, and a failure here must never break the page. */
 "use strict";
 
-var CACHE_NAME = "nam-v77";
+var CACHE_NAME = "nam-v78";
 var GOSSIP_ORIGIN = "https://now-and-more.orangely.workers.dev";
 
 var APP_SHELL = [
   "/",
   "/index.html",
-  "/css/style.css?v=77",
-  "/css/pwa-update.css?v=77",
-  "/js/pwa-update.js?v=77",
-  "/js/data.js?v=77",
-  "/js/dedup.js?v=77",
-  "/gossip-service/news-id.js?v=77",
-  "/js/gossip.js?v=77",
-  "/js/sky-engine-adapter.js?v=77",
-  "/js/horoscope-advice.js?v=77",
-  "/js/astro.js?v=77",
-  "/js/almanac-rules.js?v=77",
-  "/js/lunar.js?v=77",
-  "/js/globe.js?v=77",
-  "/js/app.js?v=77",
+  "/css/style.css?v=78",
+  "/css/pwa-update.css?v=78",
+  "/js/pwa-update.js?v=78",
+  "/js/data.js?v=78",
+  "/js/dedup.js?v=78",
+  "/gossip-service/news-id.js?v=78",
+  "/js/gossip.js?v=78",
+  "/js/sky-engine-adapter.js?v=78",
+  "/js/horoscope-advice.js?v=78",
+  "/js/astro.js?v=78",
+  "/js/almanac-rules.js?v=78",
+  "/js/lunar.js?v=78",
+  "/js/globe.js?v=78",
+  "/vendor/astronomy-engine/2.1.19/astronomy.browser.min.js",
+  "/js/ephemeris.js?v=78",
+  "/js/celestial-events.js?v=78",
+  "/js/special-days.js?v=78",
+  "/js/special-effects.js?v=78",
+  "/js/app.js?v=78",
   "/vendor/sky-engine/0.3.0/sky-engine.mjs",
   "/vendor/sky-engine/0.3.0/stars.json",
   "/vendor/sky-engine/0.3.0/manifest.json",

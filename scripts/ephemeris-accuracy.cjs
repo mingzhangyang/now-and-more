@@ -29,10 +29,14 @@ function loadProduction(root = ROOT) {
   const app = read("js/app.js");
   const start = app.indexOf("const TERM_VSOP_L0 =");
   const end = app.indexOf("function angDiffDeg(", start);
-  if (start < 0 || end <= start) throw Error("Missing solar ephemeris in js/app.js");
-  return new Function(read("js/data.js") + "\n" + read("js/horoscope-advice.js") +
-    "\nconst RAD=Math.PI/180,DAY_MS=86400000;\n" + app.slice(start, end) + "\n" + read("js/astro.js") +
-    "\nreturn {planetPositions,horoscopeAspect,detectHoroscopeEvents,horoscopeMoonIngress};")();
+  const legacy = start >= 0 && end > start;
+  if (!legacy && !app.includes("NAM_EPHEMERIS")) throw Error("Missing solar ephemeris");
+  const ephemeris = legacy ? null : new Function(read("js/ephemeris.js") + "\nreturn NAM_EPHEMERIS;")();
+  const solarSource = legacy ? "const RAD=Math.PI/180,DAY_MS=86400000;\n" + app.slice(start, end)
+    : "const { RAD, DAY_MS, sunApparentLongitudeDeg } = ephemeris;";
+  return new Function("ephemeris", read("js/data.js") + "\n" + read("js/horoscope-advice.js") +
+    "\n" + solarSource + "\n" + read("js/astro.js") +
+    "\nreturn {planetPositions,horoscopeAspect,detectHoroscopeEvents,horoscopeMoonIngress};")(ephemeris);
 }
 
 function stats(values, digits = 4) {

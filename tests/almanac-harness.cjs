@@ -1,5 +1,5 @@
 "use strict";
-/* Shared harness for the almanac tests: evaluates the REAL solar-term,
+/* Shared harness for the almanac tests: evaluates the REAL shared solar ephemeris,
    almanac and render code sections of js/app.js (plus js/data.js and
    the whole of js/almanac-rules.js, loaded before app.js as in the page) in a
    sandbox function, stubbing only the boundaries — the clock language
@@ -11,6 +11,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
+const ephemeris = require("../js/ephemeris.js");
+const specialDays = require("../js/special-days.js");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 /* `opts.Intl` replaces the global Intl inside the sandbox: the almanac
@@ -53,8 +55,9 @@ function harness(opts = {}) {
     let lang = "zh", currentSelection = null, liveWorldTime = null;
     let skyVisualGen = 0;
     let myDays = [];
-    const DAY_MS = 86400000;
-    const RAD = Math.PI / 180;
+    const { DAY_MS, RAD, deltaTSeconds, civilDeltaTSeconds, solarTermInstantsForYear,
+      solarTermsAround, localDayBounds, pentadInfo, sunCivilLongitudeDeg,
+      sunApparentLongitudeDeg } = NAM_EPHEMERIS;
     const pad = (n) => String(n).padStart(2, "0");
     const t = () => I18N[lang];
     const stageShowsEnvelope = () => false;
@@ -65,8 +68,10 @@ function harness(opts = {}) {
     section("/* ================= Almanac", "/* ================= Astrology") +
     section("function esc(str)", "/* Dated note first") +
     // Lunar festivals and "my days" read the same lunar calendar.
-    section("const FESTIVALS = {", "/* ---------- My days") +
-    section("function matchPersonalDay(date)", "/* Precedence:") +
+    `function lunarParts(date) { return NAM_SPECIAL_DAYS.lunarParts(date, lunarDate); }
+      function lunarFestivalOn(date) { return NAM_SPECIAL_DAYS.lunarFestivalOn(date, lunarDate); }
+      function matchPersonalDay(date) { return NAM_SPECIAL_DAYS.matchPersonalDay(date, myDays, lunarDate); }
+    ` +
     section("function lunarLabelOf(date)", "/* Which postcard") + `
     return {
       solarTermInfo, computeAlmanac, renderSelection,
@@ -77,7 +82,7 @@ function harness(opts = {}) {
       pentadInfo, PENTADS, setLang: (v) => { lang = v; },
     };
   `;
-  const api = new Function("document", "Intl", source)(documentStub, opts.Intl || Intl);
+  const api = new Function("document", "Intl", "NAM_EPHEMERIS", "NAM_SPECIAL_DAYS", source)(documentStub, opts.Intl || Intl, ephemeris, specialDays);
   const surface = () => ({
     stage: true,
     card: makeEl(), cat: makeEl(), meta: makeEl(), body: makeEl(),

@@ -182,6 +182,59 @@ body {
   transition: opacity 1.4s ease;
 }
 body[data-special="moon"] #moon-glow { opacity: 1; }
+
+/* Astronomical and seasonal atmosphere. This layer is behind the clock,
+   never intercepts input, and is independent of the holiday palette.
+   The strength is a restrained decorative envelope, not observed luminance. */
+#event-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+body[data-event="solar-eclipse"] #event-glow {
+  background: radial-gradient(ellipse at 50% 24%, rgba(46,44,55,.21), rgba(64,61,68,.08) 54%, transparent 90%);
+  opacity: var(--event-strength, 0);
+}
+body[data-event="lunar-eclipse"] #event-glow {
+  background: radial-gradient(circle at 50% 26%, rgba(174,77,49,.31) 0, rgba(184,92,58,.18) 17vmin, rgba(177,88,57,.06) 32vmin, transparent 48vmin);
+  opacity: var(--event-strength, 0);
+}
+body[data-event="supermoon"] #event-glow {
+  background: radial-gradient(circle at 50% 26%, rgba(234,209,152,.32), rgba(235,212,164,.15) 22vmin, transparent 53vmin);
+  opacity: var(--event-strength, 0);
+}
+body[data-event="blue-moon"] #event-glow {
+  background: radial-gradient(circle at 50% 26%, rgba(126,168,221,.29), rgba(147,183,224,.13) 20vmin, transparent 47vmin);
+  opacity: var(--event-strength, 0);
+}
+body[data-event="blue-moon"][data-event-super="true"] #event-glow {
+  background: radial-gradient(circle at 50% 26%, rgba(126,168,221,.36), rgba(147,183,224,.16) 26vmin, transparent 56vmin);
+}
+body[data-event="lunar-eclipse"] #moon-glow,
+body[data-event="supermoon"] #moon-glow,
+body[data-event="blue-moon"] #moon-glow { opacity: 0; }
+body[data-event="frost"] #event-glow {
+  background: radial-gradient(ellipse at 0 0, rgba(194,218,232,.42), transparent 28%),
+    radial-gradient(ellipse at 100% 0, rgba(194,218,232,.42), transparent 28%),
+    radial-gradient(ellipse at 0 100%, rgba(194,218,232,.36), transparent 26%),
+    radial-gradient(ellipse at 100% 100%, rgba(194,218,232,.36), transparent 26%);
+  box-shadow: inset 0 0 24px rgba(184,209,225,.22);
+  opacity: 1;
+}
+:root[data-theme="dark"] body[data-event="solar-eclipse"] #event-glow {
+  background: radial-gradient(ellipse at 50% 24%, rgba(2,5,12,.50), rgba(3,5,12,.17) 55%, transparent 90%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-event="solar-eclipse"] #event-glow {
+    background: radial-gradient(ellipse at 50% 24%, rgba(2,5,12,.50), rgba(3,5,12,.17) 55%, transparent 90%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #event-glow { transition: none; }
+}
 /* Eased fall-off (a mid stop at half strength) so the edge does not
    band into visible rings. Behind @supports: the value holds var(), so
    an engine without color-mix() would otherwise drop the whole

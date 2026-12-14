@@ -45,3 +45,5 @@ Run node --test tests/meteor-showers.test.cjs and the full existing test suite.
 The tests compare the independent J2000 calculation against timed 2026/27
 IMO forecasts and cover midnight continuity, twilight, polar locations,
 future years, cadence and special-day precedence.
+
+The meteor implementation now lives in js/celestial-events.js; the unchanged shared solar solver lives in js/ephemeris.js. See docs/natural-rhythm-easter-eggs.md for the new scheduler and priority rules.

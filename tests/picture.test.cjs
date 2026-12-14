@@ -8,6 +8,7 @@ const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const app = read("js/app.js");
 const data = read("js/data.js");
+const ephemeris = require("../js/ephemeris.js");
 
 function section(start, end) {
   const a = app.indexOf(start), b = app.indexOf(end, a + start.length);
@@ -113,7 +114,7 @@ function harness() {
     const loadPostcardImage = async () => ({});
     const renderPostcardKeepsake = () => fakePicture();
   ` +
-    section("const MOON_GLYPHS", "/* ================= Night sky") +
+    "\nconst { moonPhase, chooseSkyForm } = ephemeris;\n" +
     section("let skyVisualGen", "/* ================= End night sky") +
     section("function postcardDayKey(", "/* The meta line") +
     section("let activeModal = null;", "function drawCard()") +
@@ -129,8 +130,8 @@ function harness() {
       get picture() { return modalPicture; },
     };
   `;
-  const api = new Function("storage", "$", "document", "NAM_SKY", "window", source)(
-    storage, $, documentStub, NAM_SKY, windowStub);
+  const api = new Function("storage", "$", "document", "NAM_SKY", "window", "ephemeris", source)(
+    storage, $, documentStub, NAM_SKY, windowStub, ephemeris);
   return { api, $, storage, sky: NAM_SKY, paintCalls, documentStub, scrollCalls };
 }
 
@@ -407,7 +408,7 @@ test("lightbox tracks sky failure, successful paint and close", async () => {
 
 
 test("near-full moon doubles lunar portrait odds without changing ordinary sky odds", () => {
-  const choose = new Function("DAY_MS", section("const MOON_GLYPHS", "/* ================= Night sky") + "\nreturn chooseSkyForm;")(86400000);
+  const choose = ephemeris.chooseSkyForm;
   const epoch = Date.UTC(2000, 0, 6, 18, 14);
   const atAge = age => new Date(epoch + age * 86400000);
   const odds = date => Array.from({length: 600}, (_, i) => choose(date, () => (i + 0.5) / 600))

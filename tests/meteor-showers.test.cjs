@@ -1,35 +1,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const app = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
-const section = (start, end) => {
-  const a = app.indexOf(start), b = app.indexOf(end, a + start.length);
-  assert.ok(a >= 0 && b > a, start);
-  return app.slice(a, b);
-};
-const api = new Function(
-  section("/* ================= Solar calculation", "/* ================= Moon phase") +
-  section("/* ================= Precise solar terms", "/* [angle, rough day-of-year]") +
-  section("/* Annual visual showers:", "const TERM_ANIM") +
-  section("const TERM_ANIM", "/* Lunar (month, day, leap)") +
-  `let personal = null, festival = null, term = null;
-    const seasonOf = () => "winter";
-    const solarTermInfo = () => ({ today: term ? { name: term, instant: new Date() } : null });
-    const lunarFestivalOn = () => festival;
-    const matchPersonalDay = () => personal;
-    const localHM = () => "12:00";
-    const termDisplayInstant = x => x;
-    const SOLAR_TERMS_EN = [], SOLAR_TERMS = [];
-  ` +
-  section("function computeSpecialDay(", "let currentSpecial") +
-  `return { METEOR_SHOWERS, METEOR_FORECASTS, meteorSolarLongitude, meteorComputedPeak,
-    meteorPeaksForYear, meteorIsNight, meteorNightAnchor, meteorShowerForNight,
-    meteorIntervalMs, computeSpecialDay,
-    setPersonal: v => { personal = v; }, setFestival: v => { festival = v; },
-    setTerm: v => { term = v; } };`
-)();
+const ephemeris = require("../js/ephemeris.js");
+const api = require("../js/celestial-events.js").create(ephemeris, null);
+const specialDays = require("../js/special-days.js");
 const hour = 3600000;
 const at = s => new Date(s);
 const peak = (year, id) => api.meteorPeaksForYear(year).find(s => s.id === id);
@@ -93,18 +67,18 @@ test("strong showers keep the old cadence; weaker showers are gentler", () => {
 });
 test("personal and festival effects take precedence over natural showers", () => {
   const now = at("2026-12-14T01:30:00Z"), loc = { lat: 39.1, lon: -77.2 };
-  try {
-    let state = api.computeSpecialDay(now, loc);
-    assert.equal(state.anim, "meteors");
-    assert.equal(state.note.en, "Geminids · near peak");
-    api.setPersonal({ name: "Quiet day", effect: "dress" });
-    assert.equal(api.computeSpecialDay(now, loc).anim, null);
-    api.setPersonal({ name: "Birthday", effect: "confetti" });
-    assert.equal(api.computeSpecialDay(now, loc).anim, "confetti");
-    api.setPersonal(null);
-    api.setFestival({ key: "test", zh: "节日", en: "Festival", dress: "warm", anim: "snow" });
-    state = api.computeSpecialDay(now, loc);
-    assert.equal(state.anim, "snow");
-    assert.equal(state.note.en, "Festival today");
-  } finally { api.setPersonal(null); api.setFestival(null); }
+  const birthday = { cal: "solar", month: now.getMonth() + 1, day: now.getDate(), name: "Birthday" };
+  const compute = (myDays = [], lunar = { month: 10, day: 6, leap: false }) =>
+    specialDays.computeSpecialDay(now, {
+      ephemeris, celestial: api, lunarDate: () => lunar, termInfo: { today: null },
+      myDays, location: loc, preciseLocation: loc
+    });
+  let state = compute();
+  assert.equal(state.anim, "meteors");
+  assert.equal(state.note.en, "Geminids · near peak");
+  assert.equal(compute([{ ...birthday, effect: "dress" }]).anim, null);
+  assert.equal(compute([{ ...birthday, effect: "confetti" }]).anim, "confetti");
+  state = compute([], { month: 9, day: 9, leap: false });
+  assert.equal(state.anim, "leaves");
+  assert.equal(state.note.en, "Double Ninth Festival today");
 });
