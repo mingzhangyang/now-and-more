@@ -33,6 +33,11 @@ const NAM_SPECIAL_EFFECTS = (() => {
        indigo. No neon. Stored as "r, g, b" so the per-piece alpha rides
        along at paint time. */
     const CONFETTI_COLORS = ["198, 58, 40", "206, 152, 52", "43, 122, 112", "126, 70, 108", "230, 144, 84", "82, 98, 152"];
+    /* July 11 celebration: blossoms drifting down, balloons rising, paper
+       streamers curling as they fall. Same palette family as the confetti,
+       and as slow and sparse as the other effects. */
+    const BLOSSOM_COLORS = ["226, 120, 146", "232, 152, 96", "176, 128, 190", "236, 168, 180"];
+    const CELEBRATION_CONF = { blossoms: 12, balloons: 7, streamers: 10 };
     function fxIsDark() {
       const dt = document.documentElement.dataset.theme;
       if (dt === "dark") return true;
@@ -142,6 +147,7 @@ const NAM_SPECIAL_EFFECTS = (() => {
           fireworkStart = performance.now();
         }
         if (fxMode === "dew") spawnDew();
+        if (fxMode === "celebration") spawnCelebration();
         fxClear();
       }
       debug.animMode = fxMode;
@@ -212,6 +218,12 @@ const NAM_SPECIAL_EFFECTS = (() => {
           ctx.fillStyle = "rgba(255,255,255," + alpha + ")";
           ctx.beginPath(); ctx.arc(x-p.s*.2,y-p.s*.3,Math.max(.6,p.s*.2),0,Math.PI*2); ctx.fill();
         }
+        debug.particleCount = fxParts.length;
+        return;
+      }
+
+      if (fxMode === "celebration") {
+        drawCelebration(ctx, W, H, ts, dt);
         debug.particleCount = fxParts.length;
         return;
       }
@@ -304,6 +316,116 @@ const NAM_SPECIAL_EFFECTS = (() => {
         x: i % 2 ? .02 + Math.random() * .09 : .89 + Math.random() * .09,
         y: .12 + Math.random() * .76, s: 1.6 + Math.random() * 2.6, ph: Math.random() * Math.PI * 2,
       }));
+    }
+    function spawnCelebration() {
+      const W = window.innerWidth, H = window.innerHeight;
+      const scale = Math.min(1.6, Math.max(0.5, (W * H) / (1280 * 800)));
+      const n = k => Math.max(3, Math.round(CELEBRATION_CONF[k] * scale));
+      const pick = list => list[(Math.random() * list.length) | 0];
+      const parts = [];
+      for (let i = 0; i < n("blossoms"); i++) parts.push({
+        kind: "blossom", x: Math.random() * W, y: Math.random() * H,
+        s: 4.5 + Math.random() * 3.5, vy: 9 + Math.random() * 12,
+        ph: Math.random() * Math.PI * 2, sway: 10 + Math.random() * 16,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.8,
+        a: 0.55 + Math.random() * 0.3, col: pick(BLOSSOM_COLORS),
+      });
+      for (let i = 0; i < n("balloons"); i++) parts.push({
+        kind: "balloon", x: W * (0.05 + Math.random() * 0.9),
+        // Spread through the height so they do not rise as one row.
+        y: H * (0.25 + Math.random() * 0.95),
+        s: 11 + Math.random() * 8, vy: -(14 + Math.random() * 12),
+        ph: Math.random() * Math.PI * 2, sway: 6 + Math.random() * 8,
+        a: 0.5 + Math.random() * 0.25, col: pick(CONFETTI_COLORS),
+      });
+      for (let i = 0; i < n("streamers"); i++) parts.push({
+        kind: "streamer", x: Math.random() * W, y: Math.random() * H,
+        len: 26 + Math.random() * 22, vy: 12 + Math.random() * 14,
+        ph: Math.random() * Math.PI * 2, sway: 12 + Math.random() * 16,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.9,
+        fl: 2 + Math.random() * 2, a: 0.55 + Math.random() * 0.3,
+        col: pick(CONFETTI_COLORS),
+      });
+      fxParts = parts;
+    }
+    function drawCelebration(ctx, W, H, ts, dt) {
+      for (const p of fxParts) {
+        p.y += p.vy * dt;
+        p.x += Math.sin(ts / 1500 + p.ph) * p.sway * dt;
+        if (p.vr) p.rot += p.vr * dt;
+        if (p.kind === "balloon") {
+          // Rise, leave through the top (string included), come back below.
+          if (p.y < -p.s * 5) { p.y = H + p.s * 2; p.x = W * (0.05 + Math.random() * 0.9); }
+        } else if (p.y > H + 30) { p.y = -30; p.x = Math.random() * W; }
+        if (p.x > W + 30) p.x = -30;
+        if (p.x < -30) p.x = W + 30;
+        const a = p.a.toFixed(3);
+        if (p.kind === "blossom") {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = `rgba(${p.col}, ${a})`;
+          for (let k = 0; k < 5; k++) {
+            ctx.rotate((Math.PI * 2) / 5);
+            ctx.beginPath();
+            ctx.ellipse(0, -p.s * 0.62, p.s * 0.36, p.s * 0.58, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = `rgba(214, 167, 72, ${a})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.s * 0.24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (p.kind === "balloon") {
+          const tilt = Math.sin(ts / 1700 + p.ph) * 0.12;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(tilt);
+          // String: a loose curve hanging from the knot.
+          ctx.strokeStyle = `rgba(150, 132, 110, ${(p.a * 0.7).toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0, p.s * 1.22);
+          const wave = Math.sin(ts / 900 + p.ph) * p.s * 0.35;
+          ctx.bezierCurveTo(wave, p.s * 2.2, -wave, p.s * 3.1, wave * 0.5, p.s * 4);
+          ctx.stroke();
+          ctx.fillStyle = `rgba(${p.col}, ${a})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.s * 0.86, p.s * 1.1, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Knot, then a soft highlight on the upper left.
+          ctx.beginPath();
+          ctx.moveTo(-p.s * 0.16, p.s * 1.24);
+          ctx.lineTo(p.s * 0.16, p.s * 1.24);
+          ctx.lineTo(0, p.s * 1.05);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = `rgba(255, 255, 255, ${(p.a * 0.45).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(-p.s * 0.32, -p.s * 0.42, p.s * 0.16, p.s * 0.3, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // A paper ribbon: a short wave whose curl travels along it.
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.strokeStyle = `rgba(${p.col}, ${a})`;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          const steps = 12;
+          for (let k = 0; k <= steps; k++) {
+            const u = k / steps;
+            const yy = (u - 0.5) * p.len;
+            const xx = Math.sin(u * Math.PI * 2.2 + ts * 0.001 * p.fl + p.ph) * p.len * 0.13;
+            if (k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
     }
     function drawFireworks(ctx, W, H, elapsed, dark) {
       // Three understated bursts in the upper sky, then silence.

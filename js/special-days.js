@@ -13,6 +13,10 @@ const NAM_SPECIAL_DAYS = (() => {
     chongyang: { key: "chongyang", zh: "重阳",   en: "Double Ninth Festival",   dress: "amber",   anim: "leaves" },
     dongzhi:   { key: "dongzhi",   zh: "冬至",   en: "Dongzhi, the Winter Solstice", dress: null, anim: "snow" },
     yuandan:   { key: "yuandan",   zh: "元旦",   en: "New Year's Day",          dress: "redgold", anim: null },
+    // A fixed Gregorian day of flowers, balloons and streamers. Its note
+    // names only the date ("今日 · 7月11日"), never a reason.
+    jul11:     { key: "jul11",     zh: "7月11日", en: "July 11",                dress: "warm",    anim: "celebration",
+                 note: { zh: "今日 · 7月11日", en: "Today · July 11" } },
   };
 
   /* Lunar (month, day, leap) of the local date — the almanac's own lunar
@@ -81,6 +85,7 @@ const NAM_SPECIAL_DAYS = (() => {
     if (!festival && termDay === "清明") festival = FESTIVALS.qingming;
     if (!festival && termDay === "冬至") festival = FESTIVALS.dongzhi;
     if (!festival && date.getMonth() === 0 && date.getDate() === 1) festival = FESTIVALS.yuandan;
+    if (!festival && date.getMonth() === 6 && date.getDate() === 11) festival = FESTIVALS.jul11;
     const personal = matchPersonalDay(date, myDays, lunarDate);
     const meteorShower = celestial.meteorShowerForNight(date, location);
     const showerTonight = !!meteorShower;
@@ -90,7 +95,7 @@ const NAM_SPECIAL_DAYS = (() => {
       dress = "warm";
       if (personal.effect !== "dress") anim = personal.effect;
     } else if (festival) {
-      note = { zh: `今日${festival.zh}`, en: `${festival.en} today` };
+      note = festival.note ? { ...festival.note } : { zh: `今日${festival.zh}`, en: `${festival.en} today` };
       // 清明 and 冬至 arrive via a term crossing: name its exact moment.
       if ((festival.key === "qingming" || festival.key === "dongzhi") && termInfo.today) {
         const hm = localHM(termInfo.today.instant);

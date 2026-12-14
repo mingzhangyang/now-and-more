@@ -65,7 +65,7 @@ def exercise(browser, origin, width, height):
                     const c=document.querySelector("#fx-canvas");
                     return c.getContext("2d").getImageData(Math.floor(c.width*.78),Math.floor(c.height*.12),1,1).data[3]>0;
                 }""", timeout=9000)
-            elif mode in {"dew","fireworks"}:
+            elif mode in {"dew","fireworks","celebration"}:
                 page.wait_for_function("window.__namFxState.particleCount > 0")
             if OUTPUT and mode:
                 directory = Path(OUTPUT)
@@ -92,6 +92,9 @@ def exercise(browser, origin, width, height):
             instant = page.evaluate("""a => NAM_EPHEMERIS.solarTermInstantsForYear(2027)
                 .find(x => x.angle === a).instant.toISOString()""", angle)
             show(instant, mode, maryland)
+        # July 11, local New York noon: flowers, balloons and streamers.
+        show("2026-07-11T16:00:00Z", "celebration", maryland)
+        assert "Today · July 11" in page.evaluate("document.body.innerText")
 
         page.evaluate("localStorage.removeItem('nam-fireworks-2027')")
         show("2027-01-01T05:00:01Z", "fireworks", maryland)
