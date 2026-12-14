@@ -28,11 +28,11 @@ def exercise(browser, origin, width, height):
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.add_init_script("""() => {
+    page.add_init_script("""(() => {
         window.NOW_AND_MORE_CONFIG = {gossipApi: ""};
         localStorage.setItem("nam-lang", "en");
         sessionStorage.setItem("nam-sky-geo", JSON.stringify({lat:39.1,lon:-77.2}));
-    }""")
+    })();""")
     try:
         page.clock.set_fixed_time(datetime.fromisoformat("2026-12-10T17:00:00+00:00"))
         page.goto(origin + "/")
