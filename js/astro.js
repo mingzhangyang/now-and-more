@@ -1,7 +1,7 @@
 /* Now, and More — astrology (星位 / 每日运势)
    Loaded as a classic script after data.js and horoscope-advice.js and
    before app.js. At load time it only declares tables and functions; at
-   call time it uses RAD, DAY_MS and sunApparentLongitudeDeg from app.js's
+   call time it uses RAD, DAY_MS and sunApparentLongitudeDeg from the shared
    shared solar-term ephemeris, plus the data.js pools (SIGNS, I18N, ...).
    No DOM access, so tests can load the whole file directly. */
 "use strict";

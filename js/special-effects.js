@@ -2,7 +2,7 @@
    preferences and the single animation loop. No calendar/ephemeris work. */
 "use strict";
 const NAM_SPECIAL_EFFECTS = (() => {
-  function create({ storage, getState, debug, meteorIntervalMs, window, document }) {
+  function create({ storage, getState, debug, meteorIntervalMs, onVisible, window, document }) {
     const $ = id => document.getElementById(id);
     const RAD = Math.PI / 180;
     const performance = window.performance;
@@ -134,7 +134,8 @@ function syncFxEngine() {
     fxParts = [];
     fxStreaks = [];
     if (fxMode && FALL_CONF[fxMode]) fxSpawnFalling(fxMode);
-    if (fxMode === "meteors" || fxMode === "thunder") fxNextStreakAt = performance.now() + 2000 + Math.random() * 3000;
+    if (fxMode === "meteors") fxNextStreakAt = performance.now() + 1200 + Math.random() * 3000;
+    if (fxMode === "thunder") fxNextStreakAt = performance.now() + 2000 + Math.random() * 3000;
     if (fxMode === "fireworks") {
       fireworkYear = getState().fireworkYear;
       markPlayed(fireworkYear);
@@ -335,7 +336,8 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     fxStopLoop();
     if (fxMode === "fireworks") { fxMode = null; debug.animMode = null; fxClear(); }
-  } else syncFxEngine();
+  } else if (onVisible) onVisible();
+  else syncFxEngine();
 });
 window.addEventListener("resize", fxResize);
 

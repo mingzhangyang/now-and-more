@@ -15,7 +15,7 @@
     } catch (e) { /* storage unavailable: fall back to system preference */ }
   })();
 </script>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=77">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=78">
 <style>
   :root {
     color-scheme: light;
@@ -110,7 +110,7 @@
   }
   .foot { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--card-border); color: var(--ink-soft); font-size: 13.5px; }
 </style>
-<link rel="stylesheet" href="css/pwa-update.css?v=77">
+<link rel="stylesheet" href="css/pwa-update.css?v=78">
 </head>
 <body>
 <main class="page">
@@ -145,10 +145,10 @@
     </ul>
     <p>这些数据只属于这台设备、这个浏览器。在浏览器的设置里清除本站的网站数据，它们会被一并删除，干干净净。</p>
 
-    <h2>位置（可选，用于「星空」插画与流星特效）</h2>
+    <h2>位置（可选，用于「星空」插画与天文特效）</h2>
     <p>「星空」插画画的是某个地方今夜的天空。第一次画到这张卡时，页面会请浏览器允许使用你的位置——问与不问、许与不许，都由浏览器和你决定。若你允许，画的就是你所在之处的真实星空：位置只在你自己的设备上参与计算，绝不发送到任何服务器，也只在本次浏览期间记在这台设备上；纸面上只会写出离你最近的城市名（离哪座城市都不近时，就只写「你所在的地方」），从不写出坐标。若你拒绝，或浏览器无法提供位置，页面会改为随机选一座城市，画那里的星空，并在纸面上写明城市名——不会反复向你索取。</p>
 
-    <p>首页的流星特效也会复用本次浏览期间此前获准取得的位置，即使此刻没有显示「星空」卡片，用来计算当地暮光与流星雨的可见条件。坐标仅保存在页面内存及浏览器的会话存储（sessionStorage）中，只在本机计算，绝不发送到任何服务器。流星特效不会另外申请定位权限；若没有已获准的位置，就按浏览器时区对应的城市估算，若没有匹配的城市，就按本地时钟估算。</p>
+    <p>首页的流星特效也会复用本次浏览期间此前获准取得的位置，即使此刻没有显示「星空」卡片，用来计算当地暮光与流星雨的可见条件。坐标仅保存在页面内存及浏览器的会话存储（sessionStorage）中，只在本机计算，绝不发送到任何服务器。流星特效不会另外申请定位权限；若没有已获准的位置，就按浏览器时区对应的城市估算，若没有匹配的城市，就按本地时钟估算。日食、月全食和满月特效也复用同一位置；日月食必须有此前获准的位置才能判断当地可见性，不会以时区城市代替真实位置。满月特效无位置时只按夜间估算。所有天文特效均不会另行请求定位。</p>
 
     <h2>页面会发出的请求</h2>
     <p>本站发出的网络请求只有下面几类，都可以说明白：</p>
@@ -187,10 +187,10 @@
     </ul>
     <p>All of it belongs to this device and this browser only. Clear this site's data in your browser settings and everything goes with it, completely.</p>
 
-    <h2>Location (optional, for the “Night Sky” illustration and meteor effects)</h2>
+    <h2>Location (optional, for the “Night Sky” illustration and astronomical effects)</h2>
     <p>The “Night Sky” illustration paints tonight's sky over a particular place. The first time such a card is drawn, the page asks your browser for permission to use your location — whether to ask, and whether to allow it, is for the browser and you to decide. If you allow it, the painting is the real sky above where you are: your position is used only in calculations on your own device, is never sent to any server, and is remembered only on this device for this browsing session. The paper names only the nearest city (or simply “Where you are”, when no city is near) — never coordinates. If you decline, or no position is available, the card instead picks a city at random, paints its sky, and names that city on the paper — and it will not keep asking.</p>
 
-    <p>The homepage meteor effects also reuse a position previously obtained with your permission during this browsing session, even when no “Night Sky” card is displayed, to calculate local twilight and meteor shower visibility conditions. Coordinates are kept only in page memory and browser session storage (sessionStorage), used for calculations on your device, and never sent to any server. The meteor effects do not request location permission themselves. If no previously granted position is available, they use a city matching your browser’s time zone, or your local clock if no city matches.</p>
+    <p>The homepage meteor effects also reuse a position previously obtained with your permission during this browsing session, even when no “Night Sky” card is displayed, to calculate local twilight and meteor shower visibility conditions. Coordinates are kept only in page memory and browser session storage (sessionStorage), used for calculations on your device, and never sent to any server. The meteor effects do not request location permission themselves. If no previously granted position is available, they use a city matching your browser’s time zone, or your local clock if no city matches. Solar eclipse, total lunar eclipse and full-moon effects reuse the same position. Eclipses require a previously granted position for local visibility; a timezone city is never a substitute. Full-moon effects without a position use an approximate night window. No astronomical effect requests additional location permission.</p>
 
     <h2>The requests the page makes</h2>
     <p>The page makes only the requests below, and each can be accounted for:</p>
@@ -239,6 +239,6 @@
     apply(lang);
   })();
 </script>
-<script src="js/pwa-update.js?v=77"></script>
+<script src="js/pwa-update.js?v=78"></script>
 </body>
 </html>

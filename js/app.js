@@ -1004,7 +1004,7 @@ function applySpecialDay(now = new Date()) {
 /* Rendering and preferences are owned by a single effects controller. */
 const specialEffects = NAM_SPECIAL_EFFECTS.create({
   storage: appStorage, getState: () => currentSpecial, debug: fxDebug,
-  meteorIntervalMs: celestial.meteorIntervalMs, window, document,
+  meteorIntervalMs: celestial.meteorIntervalMs, onVisible: () => applySpecialDay(), window, document,
 });
 
 /* ---------- My days: modal UI ---------- */

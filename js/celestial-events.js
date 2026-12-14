@@ -153,7 +153,7 @@ function meteorIntervalMs(shower, random = Math.random) {
       if (localSolar.has(key)) local = localSolar.get(key);
       else {
         const found = A.SearchLocalSolarEclipse(new Date(global.peak.date.getTime() - 2 * DAY_MS), obs);
-        local = Math.abs(found.peak.date.getTime() - global.peak.date.getTime()) < DAY_MS ? found : null;
+        local = Math.abs(found.peak.time.date.getTime() - global.peak.date.getTime()) < DAY_MS ? found : null;
         remember(localSolar, key, local, 12);
       }
       if (!local) return null;
