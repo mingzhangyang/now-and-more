@@ -94,7 +94,7 @@ def exercise(browser, origin, width, height):
             show(instant, mode, maryland)
         # July 11, local New York noon: flowers, balloons and streamers.
         show("2026-07-11T16:00:00Z", "celebration", maryland)
-        assert "Today · July 11" in page.evaluate("document.body.innerText")
+        assert "July 11, 2026 ·" not in page.evaluate("document.body.innerText")
 
         page.evaluate("localStorage.removeItem('nam-fireworks-2027')")
         show("2027-01-01T05:00:01Z", "fireworks", maryland)

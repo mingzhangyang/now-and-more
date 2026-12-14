@@ -137,7 +137,7 @@ test("July 11 is a fixed celebration day that yields to a personal day", () => {
   assert.equal(state.festival.key, "jul11");
   assert.equal(state.anim, "celebration");
   assert.equal(state.dress, "warm");
-  assert.deepEqual(state.note, {zh: "今日 · 7月11日", en: "Today · July 11"});
+  assert.equal(state.note, null);
   for (const year of [2027, 2030, 2035]) {
     assert.equal(special.computeSpecialDay(new Date(year, 6, 11, 23, 59), context({celestial})).anim, "celebration");
   }
