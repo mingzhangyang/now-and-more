@@ -20,7 +20,7 @@ A single-page clock. At the centre, a precise real clock that never moves (certa
   - 你的从前 Your Past (5)：回望提示，只提问，不编造你的记忆。
   - 七十二候 Micro-seasons (8)：当前所处的「候」（双语，含所属节气、始于何日、下一候），按太阳视黄经每 5° 一候，与节气共用同一个分钟级求解器；节气交节时刻即该节气初候的开始。名称依《月令七十二候集解》。由日期决定，不进牌袋。/ The pentad in force now, at every 5° of the Sun's apparent longitude, solved with the same solver as the solar terms (a term's instant opens its first pentad); names after the Yuan-dynasty Yueling qishi'er hou jijie. Date-determined, never in a deck. Tests: `node --test tests/pentad.test.cjs`.
 - **写一句 / Add a note** — 你可以写下一句心得或备忘（≤120 字），存进只属于这台设备的库（IndexedDB），日后像其他内容一样随机回来相遇；若选定了日期，它会在那天作为第一张卡准时送达。写字入口藏在右下角（悬停 / 上滑 / 聚焦时浮现），库本身是独立的一页（`library.html`，「我的库」），在设置里只有一个链接通向它；库页可看全文、删除，页上的「写一句」会回到主页并打开写字框。
-- **自然节律彩蛋 / Natural-rhythm effects** — 九种流星雨按年度峰值与当地夜间触发；另有日食、月全食、超级月亮、蓝月、惊蛰、白露、霜降与跨年烟花。日月食只在已有获准位置且当地可见时触发，无新定位请求。计算、调度与渲染分离，离线可用。/ Offline meteor, eclipse, lunar, seasonal and New Year effects with separate ephemeris, scheduler and renderer modules. See [natural-rhythm effects](docs/natural-rhythm-easter-eggs.md).
+- **自然节律彩蛋 / Natural-rhythm effects** — 九种流星雨按年度峰值与当地夜间触发；另有日食、月全食、超级月亮、蓝月、惊蛰、白露、霜降与跨年烟花。每年 7 月 11 日有鲜花、气球与彩带。日月食只在已有获准位置且当地可见时触发，无新定位请求。计算、调度与渲染分离，离线可用。/ Offline meteor, eclipse, lunar, seasonal and New Year effects with separate ephemeris, scheduler and renderer modules. See [natural-rhythm effects](docs/natural-rhythm-easter-eggs.md).
 - **特殊日明信片 / Special-date postcards** — 节气与节日当天，第一张卡是一张明信片：画满幅在上，下方纸面写几行字；留影即 1080×1440 的成图。图卡（明信片与星空）以信封送达：非氛围模式下舞台先显示一张写明身份的信封卡：与图卡本身一样上图下文，上方是一条横幅式的模糊预览，下方一行写名字与简介、右侧是「点击查看」（最窄的手机上按钮落到文字下方，名字不会被拆开），点击后在透明灯箱里打开图卡。月相、星图、明信片与水彩星空插画均为完整成图，文字与版权说明绘入图内；灯箱只显示图片和「保存图片」「关闭」，保存即当前展示的 PNG，作品带一圈细边。赠送的明信片以打开为送达，未打开会持续呈递；氛围模式下图卡仍直接显示，插画若失败，重试落在画面下方而不是被纸带裁掉。/ Picture cards (postcards and the night sky) arrive as envelopes: outside ambient mode the stage first shows a named envelope card, stacked like the picture itself — a wide blurred glimpse on top, then the name and a line about it with “Tap to view” at the right (on the narrowest phones the button drops under the words, so a name is never split) — and the picture opens in a transparent lightbox. All four picture types contain their text and applicable credits in the artwork itself. Save image downloads the very same PNG displayed in the lightbox, with no second capture preview; the artwork keeps a hairline edge against the dim backdrop. A gifted postcard counts as delivered when opened. In ambient mode pictures still render directly, and a failed illustration places Try again under the artwork instead of inside the clipped paper strip.
 - **秒层随机 / Second-layer randomness** — 左下角每秒跳一个新随机数，背景微光每秒随机漂移，还有一条走完一分钟的细进度线。
 - **双语 / Bilingual** — 中文 / English 一键切换，按浏览器语言自动首选，选择保存在 localStorage。界面、城市名、诗歌、念头、历史全部双语。
@@ -70,6 +70,32 @@ npx wrangler pages deploy . --project-name now-and-more
 
 仓库内的 `wrangler.toml` 已写好项目名 (`now-and-more`) 与输出目录 (`.`)。
 
+## Chrome 插件（新标签页）/ Chrome extension (new tab)
+
+同一套页面也打包成 Chrome 插件（Manifest V3）：每开一个新标签页，就是这座钟和一张随机卡。网站仍是唯一的源码，插件由脚本生成，不需要另外维护。
+
+The same pages also ship as a Chrome extension (Manifest V3) that replaces the new-tab page. The site stays the only source; the extension is generated from it.
+
+```bash
+node scripts/build-extension.mjs         # → dist/extension/
+node scripts/build-extension.mjs --zip   # 另出一个上传商店用的 zip / also a Web Store zip
+```
+
+本地试用：打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选 `dist/extension`。/ To try it: `chrome://extensions` → Developer mode → Load unpacked → `dist/extension`.
+
+构建时做的改动 / What the build changes in the copy:
+
+- 内联 `<script>` 全部移到 `js/ext/*.js`（MV3 的页面 CSP 只允许 `script-src 'self'`）；若还残留内联脚本或 `on*=` 事件属性，构建直接失败。/ Inline scripts move to `js/ext/*.js`; the build fails on any inline script or inline handler left.
+- 不带 `sw.js` 与 `js/pwa-update.js`：插件由商店更新。/ No service worker or update notice: the Web Store updates the extension.
+- 去掉 web app manifest 与远程图标链接，根路径链接改为相对路径。/ The web-app manifest and remote icon links are dropped.
+- 只带当前使用的 Sky Engine 版本，不带测试、脚本与 `gossip-service/worker.js`。/ Only the Sky Engine version in use ships; no tests, scripts or Worker source.
+
+插件不申请任何权限：新闻接口本身允许跨域，其余都在本地。插件页面的来源是 `chrome-extension://…`，所以设置、牌组进度和「我的库」与网站版各自独立，互不相通。天象插画仍只在需要时请求定位，与网站版一样。/ The extension asks for no permissions (the news endpoint allows CORS). Its pages have their own origin, so settings, deck progress and My notes are separate from the website's.
+
+版本号在 `extension/manifest.json`，每次上传商店前手动加一。图标由 `favicon.svg` 生成：`node scripts/render-extension-icons.cjs`（需要 Playwright），结果提交在 `extension/icons/`。回归测试：`node --test tests/extension-build.test.cjs`。/ Bump `version` in `extension/manifest.json` before each Web Store upload. Icons are rendered from `favicon.svg` by `scripts/render-extension-icons.cjs` and committed.
+
+发布：改好 `extension/manifest.json` 的版本号并合并到 main 后，推送同名 tag（`git tag v1.0.0 && git push origin v1.0.0`），`.github/workflows/extension-release.yml` 会跑测试、打包，并创建带 zip 与 SHA-256 的 GitHub Release；tag 与版本号不一致时直接失败。这个 zip 就是上传商店的文件。商店截图与宣传图不进仓库，需要时运行 `node scripts/store-assets.cjs`（先构建）生成到 `dist/store/`；商店文案与隐私问答见 `extension/store/listing.md`。/ To release, bump `version` in `extension/manifest.json`, merge to main, then push a matching tag (`git tag v1.0.0 && git push origin v1.0.0`): `.github/workflows/extension-release.yml` tests, builds and publishes a GitHub Release with the zip and its SHA-256, and fails if the tag and version disagree. Upload that zip to the store. Store screenshots and promo tiles are not committed: generate them into `dist/store/` with `node scripts/store-assets.cjs` after a build; listing copy is in `extension/store/listing.md`.
+
 ## 结构 / Repository structure
 
 ```
@@ -97,6 +123,7 @@ npx wrangler pages deploy . --project-name now-and-more
 │   ├── fonts/        # 自托管字体切片（勿改回 CDN）/ self-hosted font slices
 │   └── special-dates/ # 明信片画作 512×512 WebP / postcard paintings
 ├── gossip-service/   # 热点 Worker（Git 连接自动部署）/ the news Worker
+├── extension/        # Chrome 插件的 manifest 与图标；构建输出到 dist/extension/ / extension manifest & icons
 ├── tests/            # Node 回归测试 / regression tests
 ├── wrangler.toml     # Cloudflare Pages 配置
 └── README.md

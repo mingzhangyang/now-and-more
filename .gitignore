@@ -5,3 +5,4 @@ node_modules
 # Generated full backtest reports
 /backtest-output/
 /horoscope-v3.2-backtest.json
+/dist/

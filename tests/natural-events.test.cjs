@@ -129,3 +129,23 @@ test("missing optional astronomy engine leaves the existing meteor calculation a
   assert.equal(validLocation({lat:91,lon:0}), false);
   assert.equal(validLocation({lat:0,lon:0}), true);
 });
+test("July 11 is a fixed celebration day that yields to a personal day", () => {
+  const t = new Date(2026, 6, 11, 10, 20);
+  const event = {id: "supermoon", strength: 1, note: {zh:"超级月亮",en:"Supermoon"}};
+  const celestial = {meteorShowerForNight: () => null, eventAt: () => event};
+  const state = special.computeSpecialDay(t, context({celestial}));
+  assert.equal(state.festival.key, "jul11");
+  assert.equal(state.anim, "celebration");
+  assert.equal(state.dress, "warm");
+  assert.equal(state.note, null);
+  for (const year of [2027, 2030, 2035]) {
+    assert.equal(special.computeSpecialDay(new Date(year, 6, 11, 23, 59), context({celestial})).anim, "celebration");
+  }
+  assert.equal(special.computeSpecialDay(new Date(2026, 6, 10, 23, 59), context({celestial})).anim, "supermoon");
+  assert.equal(special.computeSpecialDay(new Date(2026, 6, 12, 0, 0), context({celestial})).anim, "supermoon");
+  const personal = {cal:"solar", month:7, day:11, effect:"snow", name:"Mine"};
+  const mine = special.computeSpecialDay(t, context({celestial,myDays:[personal]}));
+  assert.equal(mine.anim, "snow");
+  assert.equal(mine.note.en, "Today: Mine");
+  assert.equal(special.computeSpecialDay(t, context({celestial,myDays:[{...personal,effect:"dress"}]})).anim, null);
+});

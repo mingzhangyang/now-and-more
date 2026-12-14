@@ -64,7 +64,7 @@ test("static effects use no animation loop and follow intensity, preferences and
 });
 test("one animation loop for existing particles, dew and slow thunder; pause and refresh on foreground", () => {
   const f = fixture();
-  for(const mode of ["snow","petals","leaves","confetti","meteors","dew","thunder"]) {
+  for(const mode of ["snow","petals","leaves","confetti","meteors","dew","thunder","celebration"]) {
     f.state({anim:mode});
     f.controller.sync();
     assert.equal(f.count(),1,mode);
@@ -112,4 +112,18 @@ test("New Year fireworks are one shot, are not recorded while hidden or disabled
   const reduced = fixture(new Map(),state,true);
   reduced.controller.sync();
   assert.equal(reduced.shared.has("nam-fireworks-2027"),false);
+});
+test("July 11 celebration mixes blossoms, rising balloons and streamers, and stops when disabled", () => {
+  const f = fixture();
+  f.state({anim:"celebration"});
+  f.advance(16);
+  assert.equal(f.mode(),"celebration");
+  assert.ok(f.debug.particleCount >= 9);
+  assert.ok(f.calls.some(c => c[0] === "bezierCurveTo"), "balloon strings are drawn");
+  assert.ok(f.calls.some(c => c[0] === "ellipse"), "blossom petals and balloons are drawn");
+  assert.ok(f.calls.some(c => c[0] === "stroke"), "streamers are stroked");
+  f.buttons["fx-off"].handler();
+  assert.equal(f.mode(),null);
+  assert.equal(f.count(),0);
+  assert.equal(f.debug.particleCount,0);
 });
