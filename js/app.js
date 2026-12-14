@@ -118,85 +118,10 @@ function rollChanceValue(kind) {
   return "#" + Array.from({ length: 3 }, () => pad(randInt(256).toString(16)).toUpperCase()).join("");
 }
 
-/* ================= Solar calculation (compact, after SunCalc) ================= */
-const RAD = Math.PI / 180;
-const DAY_MS = 86400000;
-const J1970 = 2440588;
-const J2000 = 2451545;
-const OBLIQUITY = RAD * 23.4397;
-
-function toDays(date) { return date.valueOf() / DAY_MS - 0.5 + J1970 - J2000; }
-function fromJulian(j) { return new Date((j + 0.5 - J1970) * DAY_MS); }
-function solarMeanAnomaly(d) { return RAD * (357.5291 + 0.98560028 * d); }
-function eclipticLongitude(m) {
-  const c = RAD * (1.9148 * Math.sin(m) + 0.02 * Math.sin(2 * m) + 0.0003 * Math.sin(3 * m));
-  return m + c + RAD * 102.9372 + Math.PI;
-}
-function declination(l) { return Math.asin(Math.sin(OBLIQUITY) * Math.sin(l)); }
-function siderealTime(d, lw) { return RAD * (280.16 + 360.9856235 * d) - lw; }
-function solarTransitJ(ds, m, l) { return J2000 + ds + 0.0053 * Math.sin(m) - 0.0069 * Math.sin(2 * l); }
-
-/* The point on Earth where the Sun is overhead at `date`, in degrees
-   (lon east-positive, −180…180). Same compact model as sunTimes, so the
-   globe's day/night line agrees with the sunrise and sunset on the card. */
-function subsolarPoint(date) {
-  const d = toDays(date);
-  const l = eclipticLongitude(solarMeanAnomaly(d));
-  const ra = Math.atan2(Math.sin(l) * Math.cos(OBLIQUITY), Math.cos(l));
-  const lon = (ra - siderealTime(d, 0)) / RAD;
-  return { lat: declination(l) / RAD, lon: ((lon % 360) + 540) % 360 - 180 };
-}
-
-/* Returns { sunrise: Date|null, sunset: Date|null, dayMinutes, polar: null|'day'|'night' } */
-function sunTimes(date, lat, lon) {
-  const lw = RAD * -lon;
-  const phi = RAD * lat;
-  const d = toDays(date);
-  const n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
-  const ds = 0.0009 + lw / (2 * Math.PI) + n;
-  const m = solarMeanAnomaly(ds);
-  const l = eclipticLongitude(m);
-  const dec = declination(l);
-  const jNoon = solarTransitJ(ds, m, l);
-  const h0 = RAD * -0.833;
-  const cosH = (Math.sin(h0) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
-  if (cosH > 1) return { sunrise: null, sunset: null, dayMinutes: 0, polar: "night" };
-  if (cosH < -1) return { sunrise: null, sunset: null, dayMinutes: 1440, polar: "day" };
-  const w = Math.acos(cosH);
-  const a = 0.0009 + (w + lw) / (2 * Math.PI) + n;
-  const jSet = solarTransitJ(a, m, l);
-  const jRise = jNoon - (jSet - jNoon);
-  const sunrise = fromJulian(jRise);
-  const sunset = fromJulian(jSet);
-  return {
-    sunrise,
-    sunset,
-    dayMinutes: Math.round((sunset - sunrise) / 60000),
-    polar: null,
-  };
-}
-
-/* ================= Moon phase ================= */
-const MOON_GLYPHS = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"];
-function moonPhase(date) {
-  const synodic = 29.530588853;
-  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14) / DAY_MS;
-  const days = date.valueOf() / DAY_MS - knownNewMoon;
-  const age = ((days % synodic) + synodic) % synodic;
-  const illum = Math.round(((1 - Math.cos((2 * Math.PI * age) / synodic)) / 2) * 100);
-  const idx = Math.floor(((age / synodic) * 8 + 0.5)) % 8;
-  return { age: Math.floor(age), illum, idx, glyph: MOON_GLYPHS[idx] };
-}
-
-// Use the existing synchronous approximate illumination calculation.
-// At >= 98% (roughly three days around full moon), give the moon
-// four tickets and each other form one; otherwise keep equal odds.
-function chooseSkyForm(date, random = Math.random) {
-  const forms = moonPhase(date).illum >= 98
-    ? ["chart", "illustration", "moon", "moon", "moon", "moon"]
-    : ["chart", "illustration", "moon"];
-  return forms[Math.floor(random() * forms.length)];
-}
+/* Shared astronomical calculations live in js/ephemeris.js. */
+const { RAD, DAY_MS, subsolarPoint, sunTimes, moonPhase, chooseSkyForm,
+  deltaTSeconds, civilDeltaTSeconds, sunApparentLongitudeDeg, sunCivilLongitudeDeg,
+  solarTermInstantsForYear, solarTermsAround, localDayBounds, pentadInfo } = NAM_EPHEMERIS;
 
 /* ================= Night sky （星空） =================
    Positions and the watercolour illustration come from the pinned
@@ -580,246 +505,9 @@ function formatDuration(mins) {
   return lang === "zh" ? `${h} 小时 ${m} 分` : `${h}h ${m}m`;
 }
 
-/* ================= Precise solar terms （节气交节时刻） =================
-   A solar term is an instant, not a date: the moment the Sun's APPARENT
-   ecliptic longitude crosses a multiple of 15°. The SunCalc-grade
-   longitude used for sunrise/sunset above can misplace a crossing by
-   hours (it put the 2026 winter solstice on the wrong day), so terms get
-   their own ephemeris: Meeus (Astronomical Algorithms, ch. 25) Keplerian
-   core + the 19 largest non-Keplerian VSOP87D perturbation terms for
-   longitude (App. III) + the matching R series (for aberration) + the
-   four largest nutation terms (ch. 22). Crossings are solved in TT by
-   Newton iteration and converted to UTC with a ΔT model. Verified
-   against the Hong Kong Observatory's published tables: all 24 terms of
-   2026 within 1.3 minutes (mean |dev| ≈ 0.52), and the 2025/2027
-   solstices & equinoxes within ~1.1 minutes. */
-/* [A, B, C] triples: A·cos(B + C·τ), A in 1e-8 rad (longitude) or 1e-8 AU
-   (distance), τ in Julian millennia of TT from J2000. */
-const TERM_VSOP_L0 = [
-  [3497, 2.7441, 5753.3849], [3418, 2.8289, 3.5231], [3136, 3.6277, 77713.7715],
-  [2676, 4.4181, 7860.4194], [2343, 6.1352, 3930.2097], [1324, 0.7425, 11506.7698],
-  [1273, 2.0371, 529.6910], [1199, 1.1096, 1577.3435], [990, 5.233, 5884.927],
-  [902, 2.045, 26.298], [857, 3.508, 398.149], [780, 1.179, 5223.694],
-  [753, 2.533, 5507.553], [492, 4.205, 775.523], [357, 2.920, 0.067],
-  [317, 5.849, 11790.629], [284, 1.899, 796.298], [271, 0.315, 10977.079],
-  [243, 0.345, 5486.778],
-];
-const TERM_VSOP_R0 = [
-  [3084, 5.1985, 77713.7715], [1628, 1.1739, 5753.3849], [1576, 2.8469, 7860.4194],
-  [925, 5.453, 11506.770], [542, 4.564, 3930.210], [472, 3.661, 5884.927],
-  [346, 0.964, 5507.553], [329, 5.900, 5223.694], [307, 0.299, 5573.143],
-];
-const ARCSEC_RAD = Math.PI / (180 * 3600);
-
-/* ΔT = TT − UT, in seconds, for the sky and horoscope positions
-   (sunApparentLongitudeDeg): a quadratic through the IERS-observed values
-   for 2000/2010/2020 (63.83 / 66.07 / 69.36 s), nearly level since. It is
-   pinned by the horoscope regression tests and differs from
-   civilDeltaTSeconds by under 0.4 s in 2000–2030. Calendar instants
-   (solar terms, new moons) use civilDeltaTSeconds instead. */
-function deltaTSeconds(yearFloat) {
-  if (yearFloat <= 2020) {
-    const u = (yearFloat - 2010) / 10;
-    return 66.07 + 2.76 * u + 0.53 * u * u;
-  }
-  return 69.36 + 0.03 * (yearFloat - 2020);
-}
-
-/* TT − UTC (civil time), in seconds: what turns an ephemeris instant (TT)
-   into the clock time on which calendar days are decided. Civil time is
-   UTC (Beijing time = UTC+8, GB/T 33661-2017), so:
-   · from 1972 it is exactly 32.184 s + TAI−UTC (the leap-second table,
-     IERS Bulletin C; 69.184 s since 2017-01-01). No leap second has been
-     added since, and the 27th CGPM (2022, Resolution 4) decided to stop
-     them by 2035, so 69.184 s is held for the future: future civil time
-     is UTC as it now runs, the convention JPL Horizons also uses.
-   · before 1972 UTC followed UT, so it is ΔT = TT − UT: observed values
-     every five years 1900–1970 (Espenak & Meeus, "Polynomial expressions
-     for Delta T", NASA 2006), interpolated linearly, joined to 1972.
-   Earth's rotation (UT1) will drift from that UTC by a minute or two by
-   2100; that drift matters for sunrise, not for which civil day holds a
-   new moon or a solar term. Used for the solar terms and the lunar
-   calendar's new moons (js/lunar.js); see docs/almanac-rules.md §1a. */
-const DELTA_T_TABLE = [
-  -2.79, 3.86, 10.46, 17.20, 21.16, 23.62, 24.02, 23.93, 24.33, 26.77, // 1900 … 1945
-  29.07, 31.07, 33.15, 35.73, 40.18,                                   // 1950 … 1970
-];
-// Decimal years at which TAI − UTC stepped to 11, 12, … 37 s (10 s on 1972-01-01).
-const LEAP_SECOND_YEARS = [
-  1972.5, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981.5, 1982.5, 1983.5, 1985.5,
-  1988, 1990, 1991, 1992.5, 1993.5, 1994.5, 1996, 1997.5, 1999, 2006, 2009, 2012.5, 2015.5, 2017,
-];
-function civilDeltaTSeconds(yearFloat) {
-  if (yearFloat >= 1972) {
-    let leap = 10;
-    for (const y of LEAP_SECOND_YEARS) if (yearFloat >= y) leap++;
-    return 32.184 + leap;
-  }
-  if (yearFloat >= 1970) return 40.18 + (42.184 - 40.18) * (yearFloat - 1970) / 2;
-  if (yearFloat <= 1900) return DELTA_T_TABLE[0];
-  const x = (yearFloat - 1900) / 5, i = Math.floor(x);
-  return DELTA_T_TABLE[i] + (DELTA_T_TABLE[i + 1] - DELTA_T_TABLE[i]) * (x - i);
-}
-
-/* Apparent ecliptic longitude of the Sun (degrees, 0..360) at a UTC
-   instant (a JS Date). Includes aberration and nutation in longitude. */
-function sunApparentLongitudeDeg(date) {
-  const jdUT = date.valueOf() / DAY_MS + 2440587.5;
-  return sunApparentLongitudeTT(jdUT + deltaTSeconds(1970 + (jdUT - 2440587.5) / 365.25) / 86400);
-}
-/* The same at a civil (UTC) instant, with the calendar's TT − UTC. */
-function sunCivilLongitudeDeg(date) {
-  const jdUT = date.valueOf() / DAY_MS + 2440587.5;
-  return sunApparentLongitudeTT(jdUT + civilDeltaTSeconds(1970 + (jdUT - 2440587.5) / 365.25) / 86400);
-}
-/* …and at a Julian Ephemeris Day (TT). */
-function sunApparentLongitudeTT(jdTT, geometricJ2000 = false) {
-  const T = (jdTT - 2451545) / 36525; // Julian centuries of TT from J2000
-  const tau = T / 10;                 // Julian millennia
-  const L0 = 280.46646 + T * (36000.76983 + 0.0003032 * T);
-  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
-  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
-  const Mr = M * RAD;
-  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
-    + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
-    + 0.000289 * Math.sin(3 * Mr);
-  const nu = Mr + C * RAD; // true anomaly
-  let R = 1.000001018 * (1 - e * e) / (1 + e * Math.cos(nu));
-  let lon = (L0 + C) * RAD;
-  for (const t of TERM_VSOP_L0) lon += t[0] * 1e-8 * Math.cos(t[1] + t[2] * tau);
-  for (const t of TERM_VSOP_R0) R += t[0] * 1e-8 * Math.cos(t[1] + t[2] * tau);
-  if (geometricJ2000) {
-    // IMO uses the mean ecliptic/equinox J2000, not the apparent equinox
-    // of date. Remove general precession in longitude (Meeus, ch. 21).
-    const fixed = lon / RAD - (1.397 * T + 0.00031 * T * T);
-    return ((fixed % 360) + 360) % 360;
-  }
-  lon -= 20.4898 * ARCSEC_RAD / R; // aberration
-  // Nutation in longitude: the four largest terms (arcsec).
-  const Om = (125.04452 - 1934.136261 * T) * RAD;
-  const Ls = (280.4665 + 36000.7698 * T) * RAD;
-  const Lm = (218.3165 + 481267.8813 * T) * RAD;
-  lon += (-17.20 * Math.sin(Om) - 1.32 * Math.sin(2 * Ls)
-    - 0.23 * Math.sin(2 * Lm) + 0.21 * Math.sin(2 * Om)) * ARCSEC_RAD;
-  const deg = lon / RAD % 360;
-  return deg < 0 ? deg + 360 : deg;
-}
-
-function angDiffDeg(a, b) {
-  let d = (a - b) % 360;
-  if (d > 180) d -= 360;
-  if (d < -180) d += 360;
-  return d;
-}
-
-/* The UTC instant at which the apparent longitude crosses angleDeg,
-   Newton-solved from a guess within a couple of days of the truth.
-   Converges to well under a second of time. */
-function solveSolarTermInstant(angleDeg, guessMs, longitude = sunCivilLongitudeDeg) {
-  let t = guessMs;
-  for (let i = 0; i < 40; i++) {
-    const f = angDiffDeg(longitude(new Date(t)), angleDeg);
-    if (Math.abs(f) < 1e-9) break;
-    const h = 60000;
-    const d = angDiffDeg(longitude(new Date(t + h)), longitude(new Date(t - h))) / (2 * h);
-    if (!(d > 0)) break;
-    const step = f / d;
-    t -= step;
-    if (Math.abs(step) < 50) break;
-  }
-  return new Date(t);
-}
-
-/* [angle, rough day-of-year] for the 24 crossings of a year, in calendar
-   order from 小寒. Solved once per year and cached — a page left open
-   only re-solves when it rolls into a year it has not seen. */
-const TERM_YEAR_GUESS = [
-  [285, 5], [300, 20], [315, 35], [330, 49], [345, 64], [0, 79], [15, 94],
-  [30, 110], [45, 125], [60, 141], [75, 156], [90, 172], [105, 188],
-  [120, 204], [135, 219], [150, 235], [165, 250], [180, 266], [195, 281],
-  [210, 296], [225, 311], [240, 326], [255, 341], [270, 356],
-];
-const termYearCache = new Map();
-function solarTermInstantsForYear(year) {
-  let list = termYearCache.get(year);
-  if (list) return list;
-  const jan1 = Date.UTC(year, 0, 1);
-  list = TERM_YEAR_GUESS.map(([angle, doy]) => ({
-    idx: (angle / 15) % 24, // index into SOLAR_TERMS / SOLAR_TERMS_EN
-    angle,
-    instant: solveSolarTermInstant(angle, jan1 + doy * DAY_MS),
-  }));
-  termYearCache.set(year, list);
-  return list;
-}
-
-/* All crossings of the UTC years y−1 … y+1 around `date`, in time
-   order (a window wide enough for any "last term before / first term
-   after" question about a day). Shared by solarTermInfo and the
-   almanac's 节月 helper so both read the very same instants. */
-function solarTermsAround(date) {
-  const y = date.getUTCFullYear();
-  return [
-    ...solarTermInstantsForYear(y - 1),
-    ...solarTermInstantsForYear(y),
-    ...solarTermInstantsForYear(y + 1),
-  ].sort((a, b) => a.instant - b.instant);
-}
-
-/* [dayStart, dayEnd) of the LOCAL civil day containing `date`. Every
-   calendar decision in the almanac is made on this half-open interval:
-   a crossing belongs to day D when D's local midnight ≤ instant < the
-   next local midnight. */
-function localDayBounds(date) {
-  return {
-    dayStart: new Date(date.getFullYear(), date.getMonth(), date.getDate()),
-    dayEnd: new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1),
-  };
-}
-
-/* The term picture for the LOCAL day containing `date`:
-   today   — the crossing whose local calendar date is that day, else null;
-   next    — the first crossing on/after the next local midnight;
-   current — the term in force on that day: today when a crossing
-             falls on it, else the last crossing before it.
-   Entries carry { idx, angle, instant, name, nameEn }. */
+/* ================= Precise solar terms — named calendar adapter ================= */
 function solarTermInfo(date) {
-  const all = solarTermsAround(date);
-  const { dayStart, dayEnd } = localDayBounds(date);
-  let today = null, next = null, current = null;
-  for (const t of all) {
-    if (t.instant >= dayEnd) { next = t; break; }
-    current = t;
-    if (t.instant >= dayStart) today = t;
-  }
-  const named = (t) => (t ? {
-    idx: t.idx, angle: t.angle, instant: t.instant,
-    name: SOLAR_TERMS[t.idx], nameEn: SOLAR_TERMS_EN[t.idx],
-  } : null);
-  return { today: named(today), next: named(next), current: named(current) };
-}
-
-/* The pentad (候) in force at `date`. Pentad i runs from the instant the
-   Sun's apparent longitude reaches 5·i° to the instant it reaches 5·(i+1)°,
-   solved with the same Newton solver as the solar terms, so a pentad that
-   opens a term begins at exactly that term's instant. PENTADS (data.js)
-   is indexed the same way, from the first pentad of 春分 at 0°.
-   Returns { idx, start, next, nextIdx }. */
-function pentadInfo(date) {
-  const lon = sunCivilLongitudeDeg(date);
-  const angle = (Math.floor(lon / 5) * 5) % 360;
-  const degPerMs = 360 / (365.2422 * DAY_MS);
-  let start = solveSolarTermInstant(angle, date.getTime() - angDiffDeg(lon, angle) / degPerMs);
-  // Guard the boundary: a longitude a hair past 5° can solve to an instant
-  // a hair after `date`; step back one pentad if so.
-  let idx = angle / 5;
-  if (start > date) {
-    idx = (idx + 71) % 72;
-    start = solveSolarTermInstant(idx * 5, start.getTime() - 5 / degPerMs);
-  }
-  const nextIdx = (idx + 1) % 72;
-  const next = solveSolarTermInstant(nextIdx * 5, start.getTime() + 5 / degPerMs);
-  return { idx, start, next, nextIdx };
+  return NAM_EPHEMERIS.solarTermInfo(date, SOLAR_TERMS, SOLAR_TERMS_EN);
 }
 
 function localHM(date) { return `${pad(date.getHours())}:${pad(date.getMinutes())}`; }
@@ -1226,166 +914,18 @@ function almanacFullText(a) { return almanacFullDocText(almanacFullDoc(a)); }
    only breathe a seasonal tint into the background glow. Everything is
    evaluated on load and every minute, following midnight and twilight. */
 const SOLAR_TERMS_EN = ["Chunfen", "Qingming", "Guyu", "Lixia", "Xiaoman", "Mangzhong", "Xiazhi", "Xiaoshu", "Dashu", "Liqiu", "Chushu", "Bailu", "Qiufen", "Hanlu", "Shuangjiang", "Lidong", "Xiaoxue", "Daxue", "Dongzhi", "Xiaohan", "Dahan", "Lichun", "Yushui", "Jingzhe"];
-/* Annual visual showers: nominal peak solar longitude (J2000), approximate
-   month/day for the numerical solver, typical ZHR, peak radiant declination.
-   Source: J. Rendtel (ed.), IMO Meteor Shower Calendars 2026/2027, Table 5.
-   These are descriptive parameters, not guarantees of local visibility. */
-const METEOR_SHOWERS = [
-  { id: "QUA", zh: "象限仪座流星雨", en: "Quadrantids", lon: 283.15, month: 1, day: 3, zhr: 80, dec: 49 },
-  { id: "LYR", zh: "天琴座流星雨", en: "Lyrids", lon: 32.32, month: 4, day: 22, zhr: 18, dec: 34 },
-  { id: "ETA", zh: "宝瓶座η流星雨", en: "Eta Aquariids", lon: 45.5, month: 5, day: 6, zhr: 50, dec: -1 },
-  { id: "SDA", zh: "南宝瓶座δ流星雨", en: "Southern Delta Aquariids", lon: 128, month: 7, day: 30, zhr: 25, dec: -16 },
-  { id: "PER", zh: "英仙座流星雨", en: "Perseids", lon: 140, month: 8, day: 13, zhr: 100, dec: 58 },
-  { id: "ORI", zh: "猎户座流星雨", en: "Orionids", lon: 208, month: 10, day: 21, zhr: 20, dec: 16 },
-  { id: "LEO", zh: "狮子座流星雨", en: "Leonids", lon: 235.27, month: 11, day: 17, zhr: 15, dec: 22 },
-  { id: "GEM", zh: "双子座流星雨", en: "Geminids", lon: 262.2, month: 12, day: 14, zhr: 150, dec: 33 },
-  { id: "URS", zh: "小熊座流星雨", en: "Ursids", lon: 270.7, month: 12, day: 22, zhr: 10, dec: 76 },
-];
-// Published UTC maxima, or midpoints of explicitly published peak ranges.
-// Date-only predictions and future years use the longitude model.
-// Update the small table as new IMO editions appear. See docs/meteor-showers.md.
-const METEOR_FORECASTS = {
-  2026: {
-    QUA: { utc: "2026-01-03T21:00:00Z" },
-    LYR: { utc: "2026-04-22T19:40:00Z" },
-    PER: { utc: "2026-08-13T03:00:00Z" }, // 02–04 UT
-    LEO: { utc: "2026-11-17T23:45:00Z" },
-    GEM: { utc: "2026-12-14T14:00:00Z" },
-    URS: { utc: "2026-12-22T22:00:00Z" },
-  },
-  2027: {
-    QUA: { utc: "2027-01-04T03:25:00Z" },
-    LYR: { utc: "2027-04-23T01:40:00Z" },
-    PER: { utc: "2027-08-13T09:00:00Z", zhr: 110 }, // 08–10 UT; 110+
-    LEO: { utc: "2027-11-18T06:00:00Z" },
-    GEM: { utc: "2027-12-14T20:00:00Z" },
-    URS: { utc: "2027-12-23T04:00:00Z" },
-  },
-};
-const meteorYearCache = new Map();
-function meteorSolarLongitude(date) {
-  const jd = date.valueOf() / DAY_MS + 2440587.5;
-  return sunApparentLongitudeTT(jd + civilDeltaTSeconds(1970 + (jd - 2440587.5) / 365.25) / 86400, true);
+// All astronomical event calculations and date rules are now independent
+// of app state. Only location selection and existing calendar data enter here.
+const celestial = NAM_CELESTIAL.create(NAM_EPHEMERIS, typeof Astronomy === "undefined" ? null : Astronomy);
+function preciseEventLocation() {
+  const p = skyGeoState && skyGeoState.status === "granted" ? skyGeoState : skyStoredPosition();
+  return NAM_CELESTIAL.validLocation(p) ? { lat: p.lat, lon: p.lon } : null;
 }
-function meteorComputedPeak(year, shower) {
-  return solveSolarTermInstant(shower.lon, Date.UTC(year, shower.month - 1, shower.day), meteorSolarLongitude).getTime();
+function meteorLocation(precise = preciseEventLocation()) {
+  const p = precise || CITIES.find(c => c.tz === skyLocalTz());
+  return NAM_CELESTIAL.validLocation(p) ? { lat: p.lat, lon: p.lon } : null;
 }
-function meteorPeaksForYear(year) {
-  let peaks = meteorYearCache.get(year);
-  if (!peaks) {
-    peaks = METEOR_SHOWERS.map(shower => {
-      const forecast = METEOR_FORECASTS[year]?.[shower.id];
-      return { ...shower, peakMs: forecast ? Date.parse(forecast.utc) : meteorComputedPeak(year, shower),
-        zhr: forecast?.zhr ?? shower.zhr, source: forecast ? "imo-" + year : "solar-longitude" };
-    });
-    meteorYearCache.set(year, peaks);
-  }
-  return peaks;
-}
-// Use only previously granted sky coordinates or an existing timezone city.
-// No additional location request for a decorative effect. Otherwise retain
-// the previous 19:00–05:00 local-clock approximation.
-function meteorLocation() {
-  const granted = skyGeoState && skyGeoState.status === "granted" ? skyGeoState : skyStoredPosition();
-  const p = granted || CITIES.find(c => c.tz === skyLocalTz());
-  return p && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90 &&
-    Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 ? { lat: p.lat, lon: p.lon } : null;
-}
-function meteorIsNight(date, location) {
-  if (!location) return date.getHours() >= 19 || date.getHours() < 5;
-  const sun = subsolarPoint(date);
-  const lat = location.lat * RAD, dec = sun.lat * RAD;
-  const sinAlt = Math.sin(lat) * Math.sin(dec) +
-    Math.cos(lat) * Math.cos(dec) * Math.cos((location.lon - sun.lon) * RAD);
-  return sinAlt <= Math.sin(-6 * RAD); // end of civil twilight, including polar day/night
-}
-function meteorNightAnchor(date) {
-  // A night belongs to its local midnight, not two separate civil dates.
-  // Calendar arithmetic (rather than adding 24 hours) also handles DST.
-  const anchor = new Date(date);
-  anchor.setHours(date.getHours() >= 12 ? 24 : 0, 0, 0, 0);
-  return anchor;
-}
-function meteorShowerForNight(date, location = null) {
-  if (!meteorIsNight(date, location)) return null;
-  const anchor = meteorNightAnchor(date);
-  const year = anchor.getUTCFullYear();
-  let best = null, distance = DAY_MS;
-  // At most two nights around each nominal/published maximum. Compare
-  // the entire night to its midpoint so the effect cannot expire at midnight.
-  for (const y of [year - 1, year, year + 1]) {
-    for (const shower of meteorPeaksForYear(y)) {
-      if (location && Math.abs(location.lat - shower.dec) >= 90) continue;
-      const delta = Math.abs(shower.peakMs - anchor.getTime());
-      if (delta < distance || (best && delta === distance && shower.zhr > best.zhr)) {
-        best = shower;
-        distance = delta;
-      }
-    }
-  }
-  return best;
-}
-function meteorIntervalMs(shower, random = Math.random) {
-  // Decorative cadence, never a literal rendering of ZHR.
-  if (!shower || shower.zhr >= 80) return 6000 + random() * 8000;
-  if (shower.zhr >= 25) return 10000 + random() * 8000;
-  return 14000 + random() * 10000;
-}
-const TERM_ANIM = { "立春": "petals", "立秋": "leaves", "大雪": "snow", "小寒": "snow", "大寒": "snow" };
-const FESTIVALS = {
-  chuxi:     { key: "chuxi",     zh: "除夕",   en: "Chinese New Year's Eve",  dress: "redgold", anim: null },
-  chunjie:   { key: "chunjie",   zh: "春节",   en: "Chinese New Year",        dress: "redgold", anim: null },
-  yuanxiao:  { key: "yuanxiao",  zh: "元宵节", en: "Lantern Festival",        dress: "redgold", anim: null },
-  qingming:  { key: "qingming",  zh: "清明",   en: "Qingming Festival",       dress: "green",   anim: "petals" },
-  duanwu:    { key: "duanwu",    zh: "端午",   en: "Dragon Boat Festival",    dress: "green",   anim: null },
-  qixi:      { key: "qixi",      zh: "七夕",   en: "Qixi Festival",           dress: "warm",    anim: null },
-  zhongqiu:  { key: "zhongqiu",  zh: "中秋",   en: "Mid-Autumn Festival",     dress: "moon",    anim: null },
-  chongyang: { key: "chongyang", zh: "重阳",   en: "Double Ninth Festival",   dress: "amber",   anim: "leaves" },
-  dongzhi:   { key: "dongzhi",   zh: "冬至",   en: "Dongzhi, the Winter Solstice", dress: null, anim: "snow" },
-  yuandan:   { key: "yuandan",   zh: "元旦",   en: "New Year's Day",          dress: "redgold", anim: null },
-};
-
-/* Lunar (month, day, leap) of the local date — the almanac's own lunar
-   calendar (lunarDate, js/lunar.js). */
-function lunarParts(date) {
-  const l = lunarDate(date);
-  return { month: l.month, day: l.day, leap: l.leap };
-}
-function sunLongitudeDeg(date) {
-  return sunApparentLongitudeDeg(date);
-}
-function seasonOf(date) {
-  const deg = sunLongitudeDeg(date);
-  if (deg >= 315 || deg < 45) return "spring";
-  if (deg < 135) return "summer";
-  if (deg < 225) return "autumn";
-  return "winter";
-}
-/* A solar-term day is the local calendar day on which a crossing
-   instant falls — the precise instant decides, so the same crossing is
-   冬至 on Dec 22 in Shanghai (04:50 local) and on Dec 21 in New York
-   (15:50 local). */
-function solarTermDay(date) {
-  const t = solarTermInfo(date).today;
-  return t ? t.name : null;
-}
-function lunarFestivalOn(date) {
-  const lp = lunarParts(date);
-  if (!lp.leap) {
-    if (lp.month === 1 && lp.day === 1) return FESTIVALS.chunjie;
-    if (lp.month === 1 && lp.day === 15) return FESTIVALS.yuanxiao;
-    if (lp.month === 5 && lp.day === 5) return FESTIVALS.duanwu;
-    if (lp.month === 7 && lp.day === 7) return FESTIVALS.qixi;
-    if (lp.month === 8 && lp.day === 15) return FESTIVALS.zhongqiu;
-    if (lp.month === 9 && lp.day === 9) return FESTIVALS.chongyang;
-  }
-  if (lp.month === 12) {
-    // 除夕： the last day of the lunar year — tomorrow is 正月初一.
-    const tm = lunarParts(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1));
-    if (tm.month === 1 && tm.day === 1 && !tm.leap) return FESTIVALS.chuxi;
-  }
-  return null;
-}
+function lunarParts(date) { return NAM_SPECIAL_DAYS.lunarParts(date, lunarDate); }
 
 /* ---------- My days （我的日子） ----------
    User-defined personal days (birthdays, anniversaries), recurring
@@ -1420,73 +960,26 @@ function saveMyDays() {
     appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
   } catch (e) { /* storage unavailable: days live in memory only */ }
 }
-function matchPersonalDay(date) {
-  let lp = null;
-  for (const d of myDays) {
-    if (d.cal === "solar") {
-      if (date.getMonth() + 1 === d.month && date.getDate() === d.day) return d;
-    } else {
-      if (!lp) lp = lunarParts(date);
-      if (!lp.leap && lp.month === d.month && lp.day === d.day) return d;
-    }
-  }
-  return null;
-}
-
-/* Precedence: a personal day outranks a festival, which outranks a bare
-   solar-term day — for the note, the dressing and the animation alike.
-   A dressing-only personal day also silences a shower that night: it is
-   their day, kept calm the way they chose. */
-function computeSpecialDay(date, location = meteorLocation()) {
-  const season = seasonOf(date);
-  const termInfo = solarTermInfo(date);
-  const termDay = termInfo.today ? termInfo.today.name : null;
-  let festival = lunarFestivalOn(date);
-  if (!festival && termDay === "清明") festival = FESTIVALS.qingming;
-  if (!festival && termDay === "冬至") festival = FESTIVALS.dongzhi;
-  if (!festival && date.getMonth() === 0 && date.getDate() === 1) festival = FESTIVALS.yuandan;
-  const personal = matchPersonalDay(date);
-  const meteorShower = meteorShowerForNight(date, location);
-  const showerTonight = !!meteorShower;
-  let note = null, dress = null, anim = null;
-  if (personal) {
-    note = { zh: `今日「${personal.name}」`, en: `Today: ${personal.name}` };
-    dress = "warm";
-    if (personal.effect !== "dress") anim = personal.effect;
-  } else if (festival) {
-    note = { zh: `今日${festival.zh}`, en: `${festival.en} today` };
-    // 清明 and 冬至 arrive via a term crossing: name its exact moment.
-    if ((festival.key === "qingming" || festival.key === "dongzhi") && termInfo.today) {
-      const hm = localHM(termDisplayInstant(termInfo.today.instant));
-      note = { zh: `${note.zh} · 交节于 ${hm}`, en: `${note.en} · begins ${hm}` };
-    }
-    dress = festival.dress;
-    anim = festival.anim;
-  } else if (termDay) {
-    const hm = localHM(termDisplayInstant(termInfo.today.instant));
-    note = {
-      zh: `今日${termDay} · 交节于 ${hm}`,
-      en: `${SOLAR_TERMS_EN[SOLAR_TERMS.indexOf(termDay)]} today · begins ${hm}`,
-    };
-    anim = TERM_ANIM[termDay] || null;
-  }
-  if (!anim && showerTonight && !personal) {
-    anim = "meteors";
-    if (!note) note = { zh: meteorShower.zh + " · 近峰值", en: meteorShower.en + " · near peak" };
-  }
-  return { season, termDay, festival, personal, showerTonight, meteorShower, note, dress, anim };
+/* App boundary: stored user preferences and the existing calendar feed
+   the pure special-day scheduler. */
+function computeSpecialDay(date) {
+  const precise = preciseEventLocation();
+  return NAM_SPECIAL_DAYS.computeSpecialDay(date, {
+    ephemeris: NAM_EPHEMERIS, celestial, lunarDate, termInfo: solarTermInfo(date), myDays,
+    location: meteorLocation(precise), preciseLocation: precise,
+  });
 }
 
 let currentSpecial = null;
 let specialStamp = "";
 const fxDebug = {
   season: null, termDay: null, festival: null, personal: null,
-  note: null, dress: null, animMode: null, particleCount: 0, fxEnabled: true, meteor: null,
+  note: null, dress: null, animMode: null, particleCount: 0, fxEnabled: true, meteor: null, event: null,
 };
 try { window.__namFxState = fxDebug; } catch (e) { /* non-browser context */ }
 
 function specialMinuteStamp(now) {
-  return Math.floor(now.getTime() / 60000) + ":" + now.getTimezoneOffset();
+  return NAM_SPECIAL_DAYS.stamp(now);
 }
 function applySpecialDay(now = new Date()) {
   currentSpecial = computeSpecialDay(now);
@@ -1503,226 +996,16 @@ function applySpecialDay(now = new Date()) {
   const shower = currentSpecial.meteorShower;
   fxDebug.meteor = shower ? { id: shower.id, peakUtc: new Date(shower.peakMs).toISOString(),
     source: shower.source, zhr: shower.zhr } : null;
-  syncFxEngine();
+  fxDebug.event = currentSpecial.event;
+  specialEffects.sync();
   renderDateLine(now);
 }
 
-/* ---------- Micro-animation engine ----------
-   One fixed canvas, one rAF loop, slow and faint. Falling particles
-   (snow / petals / leaves / confetti) share one drift system parameterized by
-   size, speed and paint; meteors are lone streaks on a slow timer. */
-const LS_FX = "nam-effects";
-let fxEnabled = appStorage.getItem(LS_FX) !== "off";
-const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-let fxMode = null;
-let fxParts = [];
-let fxStreaks = [];
-let fxNextStreakAt = 0;
-let fxRafId = null;
-let fxLastTs = 0;
-
-const FALL_CONF = {
-  snow:   { count: 70, vyMin: 13, vyMax: 32, sizeMin: 1.1, sizeMax: 2.7 },
-  petals: { count: 24, vyMin: 10, vyMax: 22, sizeMin: 5.0, sizeMax: 9.0 },
-  leaves: { count: 20, vyMin: 12, vyMax: 26, sizeMin: 5.0, sizeMax: 9.0 },
-  confetti: { count: 26, vyMin: 8, vyMax: 18, sizeMin: 4.5, sizeMax: 8.0 },
-};
-/* Birthday-confetti palette: festive, but in the site's own register —
-   vermillion and gold first, then teal, plum, apricot and a muted
-   indigo. No neon. Stored as "r, g, b" so the per-piece alpha rides
-   along at paint time. */
-const CONFETTI_COLORS = ["198, 58, 40", "206, 152, 52", "43, 122, 112", "126, 70, 108", "230, 144, 84", "82, 98, 152"];
-function fxIsDark() {
-  const dt = document.documentElement.dataset.theme;
-  if (dt === "dark") return true;
-  if (dt === "light") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-function fxAllowed() { return fxEnabled && !reducedMotionQuery.matches; }
-function desiredFxMode() { return fxAllowed() && currentSpecial ? currentSpecial.anim : null; }
-
-function fxResize() {
-  const c = $("fx-canvas");
-  if (!c) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  c.width = Math.round(window.innerWidth * dpr);
-  c.height = Math.round(window.innerHeight * dpr);
-  c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-function fxSpawnFalling(mode) {
-  const conf = FALL_CONF[mode];
-  const area = window.innerWidth * window.innerHeight;
-  const n = Math.max(8, Math.round(conf.count * Math.min(1.6, Math.max(0.4, area / (1280 * 800)))));
-  fxParts = Array.from({ length: n }, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    s: conf.sizeMin + Math.random() * (conf.sizeMax - conf.sizeMin),
-    vy: conf.vyMin + Math.random() * (conf.vyMax - conf.vyMin),
-    ph: Math.random() * Math.PI * 2,
-    sway: 8 + Math.random() * 18,
-    rot: Math.random() * Math.PI * 2,
-    vr: (Math.random() - 0.5) * 0.7,
-    a: 0.4 + Math.random() * 0.4,
-    // Confetti pieces carry a color and a private flutter tempo, and
-    // swing and spin harder than petals do; other modes ignore these.
-    ...(mode === "confetti" ? {
-      col: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0],
-      fl: 2.0 + Math.random() * 2.6,
-      sway: 14 + Math.random() * 20,
-      vr: (Math.random() - 0.5) * 1.6,
-      a: 0.55 + Math.random() * 0.35,
-    } : {}),
-  }));
-}
-function fxClear() {
-  const c = $("fx-canvas");
-  if (c) c.getContext("2d").clearRect(0, 0, window.innerWidth, window.innerHeight);
-}
-function fxStartLoop() {
-  if (fxRafId == null) {
-    fxLastTs = performance.now();
-    fxRafId = requestAnimationFrame(fxFrame);
-  }
-}
-function fxStopLoop() {
-  if (fxRafId != null) {
-    cancelAnimationFrame(fxRafId);
-    fxRafId = null;
-  }
-}
-function syncFxEngine() {
-  const want = desiredFxMode();
-  if (want !== fxMode) {
-    fxMode = want;
-    fxParts = [];
-    fxStreaks = [];
-    if (fxMode && FALL_CONF[fxMode]) fxSpawnFalling(fxMode);
-    if (fxMode === "meteors") fxNextStreakAt = performance.now() + 1200 + Math.random() * 3000;
-  }
-  fxDebug.animMode = fxMode;
-  fxDebug.fxEnabled = fxEnabled;
-  if (fxMode && !document.hidden) fxStartLoop();
-  else fxStopLoop();
-  if (!fxMode) {
-    fxDebug.particleCount = 0;
-    fxClear();
-  }
-}
-function fxFrame(ts) {
-  fxRafId = null;
-  if (!fxMode || document.hidden) return;
-  const dt = Math.min(0.05, Math.max(0.001, (ts - fxLastTs) / 1000));
-  fxLastTs = ts;
-  fxDraw(ts, dt);
-  fxRafId = requestAnimationFrame(fxFrame);
-}
-function fxDraw(ts, dt) {
-  const c = $("fx-canvas");
-  if (!c) return;
-  const ctx = c.getContext("2d");
-  const W = window.innerWidth, H = window.innerHeight;
-  const dark = fxIsDark();
-  ctx.clearRect(0, 0, W, H);
-
-  if (fxMode === "meteors") {
-    if (ts >= fxNextStreakAt) {
-      const ang = (205 + Math.random() * 35) * RAD; // down-left, steep-ish
-      const speed = 520 + Math.random() * 320;
-      fxStreaks.push({
-        x: W * (0.25 + Math.random() * 0.7),
-        y: H * Math.random() * 0.3,
-        vx: Math.cos(ang) * speed,
-        vy: -Math.sin(ang) * speed,
-        life: 0,
-        maxLife: 0.7 + Math.random() * 0.4,
-        len: 90 + Math.random() * 70,
-      });
-      const shower = currentSpecial && !currentSpecial.personal ? currentSpecial.meteorShower : null;
-      fxNextStreakAt = ts + meteorIntervalMs(shower);
-    }
-    const rgb = dark ? "255, 250, 235" : "150, 128, 84";
-    fxStreaks = fxStreaks.filter((s) => s.life < s.maxLife);
-    for (const s of fxStreaks) {
-      s.life += dt;
-      s.x += s.vx * dt;
-      s.y += s.vy * dt;
-      const fade = Math.sin(Math.PI * Math.min(1, s.life / s.maxLife));
-      const mag = Math.hypot(s.vx, s.vy) || 1;
-      const tx = s.x - (s.vx / mag) * s.len;
-      const ty = s.y - (s.vy / mag) * s.len;
-      const grad = ctx.createLinearGradient(s.x, s.y, tx, ty);
-      grad.addColorStop(0, `rgba(${rgb}, ${(0.75 * fade).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${rgb}, 0)`);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(s.x, s.y);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
-    }
-    fxDebug.particleCount = fxStreaks.length;
-    return;
-  }
-
-  if (!FALL_CONF[fxMode]) return;
-  for (const p of fxParts) {
-    p.y += p.vy * dt;
-    p.x += Math.sin(ts / 1400 + p.ph) * p.sway * dt;
-    p.rot += p.vr * dt;
-    if (p.y > H + 14) { p.y = -14; p.x = Math.random() * W; }
-    if (p.x > W + 20) p.x = -20;
-    if (p.x < -20) p.x = W + 20;
-    if (fxMode === "snow") {
-      ctx.fillStyle = dark ? `rgba(255, 255, 255, ${p.a.toFixed(3)})` : `rgba(128, 152, 188, ${p.a.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (fxMode === "confetti") {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      // Fake the 3D tumble of a paper scrap: it flips edge-on and back
-      // (vertical squash through zero) while its width breathes a
-      // little out of phase, so no two pieces turn alike.
-      const flip = Math.cos(ts * 0.001 * p.fl + p.ph * 2.3);
-      ctx.scale(0.7 + 0.3 * Math.sin(ts * 0.001 * p.fl * 0.9 + p.ph), flip);
-      ctx.fillStyle = `rgba(${p.col}, ${p.a.toFixed(3)})`;
-      ctx.fillRect(-p.s * 0.8, -p.s * 0.45, p.s * 1.6, p.s * 0.9);
-      ctx.restore();
-    } else {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = fxMode === "petals"
-        ? `rgba(243, 183, 196, ${p.a.toFixed(3)})`
-        : `rgba(204, 140, 60, ${p.a.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-  fxDebug.particleCount = fxParts.length;
-}
-function setFxEnabled(on) {
-  if (fxEnabled === on) { syncFxEngine(); return; }
-  fxEnabled = on;
-  try { appStorage.setItem(LS_FX, on ? "on" : "off"); } catch (e) { /* ignore */ }
-  $("fx-on").classList.toggle("active", on);
-  $("fx-off").classList.toggle("active", !on);
-  syncFxEngine();
-}
-$("fx-on").addEventListener("click", () => setFxEnabled(true));
-$("fx-off").addEventListener("click", () => setFxEnabled(false));
-if (typeof reducedMotionQuery.addEventListener === "function") {
-  reducedMotionQuery.addEventListener("change", syncFxEngine);
-}
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) fxStopLoop();
-  else syncFxEngine();
+/* Rendering and preferences are owned by a single effects controller. */
+const specialEffects = NAM_SPECIAL_EFFECTS.create({
+  storage: appStorage, getState: () => currentSpecial, debug: fxDebug,
+  meteorIntervalMs: celestial.meteorIntervalMs, window, document,
 });
-window.addEventListener("resize", fxResize);
 
 /* ---------- My days: modal UI ---------- */
 let myDayCal = "solar";
@@ -4074,8 +3357,8 @@ function applyStaticStrings() {
   $("fx-label").textContent = s.effectsLabel;
   $("fx-on").textContent = s.effectsOn;
   $("fx-off").textContent = s.effectsOff;
-  $("fx-on").classList.toggle("active", fxEnabled);
-  $("fx-off").classList.toggle("active", !fxEnabled);
+  $("fx-on").classList.toggle("active", specialEffects.enabled());
+  $("fx-off").classList.toggle("active", !specialEffects.enabled());
   $("mydays-label").textContent = s.myDays.label;
   $("mydays-title").textContent = s.myDays.label;
   $("mydays-empty").textContent = s.myDays.empty;
@@ -5318,7 +4601,7 @@ buildAnalogTicks();
 buildStyleChips();
 buildSignSelector();
 buildMyDaysForm();
-fxResize();
+specialEffects.resize();
 setClockStyle(clockStyle);
 applyStaticStrings();
 applySpecialDay();
