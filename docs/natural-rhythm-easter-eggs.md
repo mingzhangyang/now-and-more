@@ -27,3 +27,5 @@ Personal day overrides all natural effects, even dressing-only. Festival and sol
 - https://science.nasa.gov/solar-system/moon/super-blue-moons-your-questions-answered/
 ## Verification
 Run node --test tests/natural-events.test.cjs tests/special-effects.test.cjs tests/meteor-showers.test.cjs and the full repository workflow. Date-dependent tests exercise the production modules with fixed instants and real positions, independent of the system clock.
+
+Run `python tests/natural-effects.browser.py` with Playwright 1.57/Chromium for actual-page smoke tests at 390×844 and 1280×800. Set `NAM_EFFECT_SCREENSHOTS` to save screenshots. CI uploads these for visual inspection; the smoke test checks the rendered overlay, Canvas pixels/particle counts, clock, preference and one-shot behavior, not subjective aesthetic quality.
