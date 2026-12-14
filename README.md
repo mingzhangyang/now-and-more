@@ -92,7 +92,7 @@ node scripts/build-extension.mjs --zip   # 另出一个上传商店用的 zip / 
 
 插件不申请任何权限：新闻接口本身允许跨域，其余都在本地。插件页面的来源是 `chrome-extension://…`，所以设置、牌组进度和「我的库」与网站版各自独立，互不相通。天象插画仍只在需要时请求定位，与网站版一样。/ The extension asks for no permissions (the news endpoint allows CORS). Its pages have their own origin, so settings, deck progress and My notes are separate from the website's.
 
-版本号在 `extension/manifest.json`，每次上传商店前手动加一。图标由 `favicon.svg` 生成：`node scripts/render-extension-icons.cjs`（需要 Playwright），结果提交在 `extension/icons/`。回归测试：`node --test tests/extension-build.test.cjs`。/ Bump `version` in `extension/manifest.json` before each Web Store upload. Icons are rendered from `favicon.svg` by `scripts/render-extension-icons.cjs` and committed.
+版本号在 `extension/manifest.json`，每次上传商店前手动加一。图标由 `favicon.svg` 生成：`node scripts/render-extension-icons.cjs`（需要 Playwright），结果提交在 `extension/icons/`。回归测试：`node --test tests/extension-build.test.cjs`。商店截图与宣传图：`node scripts/store-assets.cjs`（先构建），输出到 `extension/store/`，商店文案与隐私问答见 `extension/store/listing.md`。/ Store screenshots and promo tiles: `node scripts/store-assets.cjs` after a build; listing copy in `extension/store/listing.md`./ Bump `version` in `extension/manifest.json` before each Web Store upload. Icons are rendered from `favicon.svg` by `scripts/render-extension-icons.cjs` and committed.
 
 ## 结构 / Repository structure
 
