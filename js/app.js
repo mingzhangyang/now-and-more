@@ -2503,6 +2503,8 @@ function makeSelection(cat, now = new Date()) {
 /* ---------- The Meanwhile globe ----------
    NAM_GLOBE (js/globe.js) paints; these helpers pick the theme and size.
    Dark theme = light ink. */
+// Keep a live media query for globe animation, independent of the effects controller.
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 function globeThemeFrom(pal) {
   const m = /#([0-9a-f]{6})/i.exec(pal.ink || "");
   let dark = false;
