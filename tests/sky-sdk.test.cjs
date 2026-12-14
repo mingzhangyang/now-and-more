@@ -43,8 +43,11 @@ test("signature patterns are real HYG ids, not chart indexes", () => {
 
 test("app keeps business astronomy and drops the ported illustration engine", () => {
   const app = read("js/app.js");
-  assert.match(app, /function sunTimes/);
-  assert.match(app, /function moonPhase/);
+  const ephemeris = read("js/ephemeris.js");
+  assert.match(ephemeris, /function sunTimes/);
+  assert.match(ephemeris, /function moonPhase/);
+  assert.match(app, /NAM_EPHEMERIS/);
+  assert.doesNotMatch(app, /function (sunTimes|moonPhase)\(/);
   assert.match(app, /function computeAlmanac/);
   assert.match(read("js/astro.js"), /function planetPositions/);
   assert.match(app, /NAM_SKY\.sceneFor/);

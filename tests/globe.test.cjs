@@ -1,25 +1,18 @@
 "use strict";
 /* The Meanwhile globe shades night from subsolarPoint(); it must agree with
    the sunrise and sunset the same card prints (both use the compact solar
-   model in app.js). The drawing itself needs a canvas and is checked in
+   model in js/ephemeris.js). The drawing itself needs a canvas and is checked in
    the browser; here we check the astronomy and the land data's shape. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
+const ephemeris = require("../js/ephemeris.js");
 const data = fs.readFileSync(path.join(root, "js/data.js"), "utf8");
 const globe = fs.readFileSync(path.join(root, "js/globe.js"), "utf8");
 
-function section(start, end) {
-  const a = app.indexOf(start), b = app.indexOf(end, a + start.length);
-  assert.ok(a >= 0 && b > a, start);
-  return app.slice(a, b);
-}
-const api = new Function(data + "\n" +
-  section("/* ================= Solar calculation", "/* ================= Moon phase") +
-  "\nreturn { subsolarPoint, sunTimes, CITIES };")();
+const api = { ...ephemeris, CITIES: new Function(data + "\nreturn CITIES;")() };
 
 const RAD = Math.PI / 180;
 function sunAltitudeDeg(date, lat, lon) {

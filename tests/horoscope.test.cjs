@@ -9,9 +9,7 @@ const app = read("js/app.js");
 const data = read("js/data.js");
 const adviceSource = read("js/horoscope-advice.js");
 const astro = read("js/astro.js");
-const solarStart = app.indexOf("const TERM_VSOP_L0 =");
-const solarEnd = app.indexOf("function angDiffDeg(", solarStart);
-assert.ok(solarStart >= 0 && solarEnd > solarStart);
+const ephemeris = require("../js/ephemeris.js");
 const renderStart = app.indexOf('  if (sel.cat === "astro") {');
 const renderEnd = app.indexOf('  if (sel.cat === "gossip") {', renderStart);
 assert.ok(renderStart >= 0 && renderEnd > renderStart);
@@ -22,8 +20,8 @@ const escEnd = app.indexOf("function renderPostcard(", escStart);
 const footerStart = app.indexOf("  if (surface.foot && surface.fullBtn && ");
 const footerEnd = app.indexOf("\n\n  // Chart and the in-card", footerStart);
 assert.ok(fullStart >= 0 && fullEnd > fullStart && escStart >= 0 && escEnd > escStart && footerStart >= 0 && footerEnd > footerStart);
-const api = new Function(data + "\n" + adviceSource + "\nconst RAD = Math.PI / 180, DAY_MS = 86400000;\n" +
-  app.slice(solarStart, solarEnd) + "\n" +
+const api = new Function("ephemeris", data + "\n" + adviceSource +
+  "\nconst { RAD, DAY_MS, sunApparentLongitudeDeg } = ephemeris;\n" +
   astro + "\n" +
   "function render(sel, lang) { let meta, body; const s = I18N[lang];\n" +
   app.slice(renderStart, renderEnd) + "\nreturn {meta, body}; }\n" +
@@ -56,7 +54,7 @@ const api = new Function(data + "\n" + adviceSource + "\nconst RAD = Math.PI / 1
     if (result.opened) $("full-close").listeners.click();
     return { ...result, closed: $("full-overlay").hidden, restoredFocus: $("full-text-btn").focused };
   }
-  return {detectExactHoroscopeAspects, longitudeVelocity, horoscopeAspectMotionCopy, makeHoroscope, planetPositions, horoscopeBodyState, horoscopeSky, scoreHoroscopeDay, scoreHoroscopeSamples, horoscopeSamplePlan, HORO_FACTORS, horoscopeStars, horoscopeDignity, horoscopeSolarCondition, HORO_MODEL, HORO_ADVICE_FRAMES, HORO_ADVICE_VARIANTS, HORO_CONDITION_LABELS, chooseHoroscopeActions, detectHoroscopeEvents, horoscopeEventsForDate, horoscopeEventCopy, horoscopeEventLabel, horoscopeEventParagraphs, horoscopeEventSummary, scoreHoroscope, horoscopeAspect, horoscopeAspectValue, horoscopeCopy, horoscopeFocusCopy, horoscopeTone, horoscopeDomainCopy, horoscopeActionFor, horoscopeAdviceWeights, bestHoroscopeAction, horoscopeActionOrder, horoscopeActionWindow, horoscopeBalanceCopy, horoscopeFocusGroups, horoscopeFocusKey, horoscopeAspectKey, horoscopeFullText, render, reading, HORO_DOMAINS, HORO_BODY_THEMES, HORO_HOUSE_THEMES, HORO_DOMAIN_ACTIONS, HORO_ASPECT_ACTIONS, HORO_CONJUNCTION_ACTIONS, HORO_RETROGRADE_ACTIONS, SIGNS, LUCKY_COLORS, LUCKY_ITEMS, LUCKY_DIRECTIONS};`)();
+  return {detectExactHoroscopeAspects, longitudeVelocity, horoscopeAspectMotionCopy, makeHoroscope, planetPositions, horoscopeBodyState, horoscopeSky, scoreHoroscopeDay, scoreHoroscopeSamples, horoscopeSamplePlan, HORO_FACTORS, horoscopeStars, horoscopeDignity, horoscopeSolarCondition, HORO_MODEL, HORO_ADVICE_FRAMES, HORO_ADVICE_VARIANTS, HORO_CONDITION_LABELS, chooseHoroscopeActions, detectHoroscopeEvents, horoscopeEventsForDate, horoscopeEventCopy, horoscopeEventLabel, horoscopeEventParagraphs, horoscopeEventSummary, scoreHoroscope, horoscopeAspect, horoscopeAspectValue, horoscopeCopy, horoscopeFocusCopy, horoscopeTone, horoscopeDomainCopy, horoscopeActionFor, horoscopeAdviceWeights, bestHoroscopeAction, horoscopeActionOrder, horoscopeActionWindow, horoscopeBalanceCopy, horoscopeFocusGroups, horoscopeFocusKey, horoscopeAspectKey, horoscopeFullText, render, reading, HORO_DOMAINS, HORO_BODY_THEMES, HORO_HOUSE_THEMES, HORO_DOMAIN_ACTIONS, HORO_ASPECT_ACTIONS, HORO_CONJUNCTION_ACTIONS, HORO_RETROGRADE_ACTIONS, SIGNS, LUCKY_COLORS, LUCKY_ITEMS, LUCKY_DIRECTIONS};`)(ephemeris);
 const keys = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"];
 const fixture = (lon, retrograde = []) => keys.map(key => ({
   key, lon, signIdx: Math.floor(lon / 30), retrograde: retrograde.includes(key)
