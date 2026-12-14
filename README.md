@@ -70,6 +70,30 @@ npx wrangler pages deploy . --project-name now-and-more
 
 仓库内的 `wrangler.toml` 已写好项目名 (`now-and-more`) 与输出目录 (`.`)。
 
+## Chrome 插件（新标签页）/ Chrome extension (new tab)
+
+同一套页面也打包成 Chrome 插件（Manifest V3）：每开一个新标签页，就是这座钟和一张随机卡。网站仍是唯一的源码，插件由脚本生成，不需要另外维护。
+
+The same pages also ship as a Chrome extension (Manifest V3) that replaces the new-tab page. The site stays the only source; the extension is generated from it.
+
+```bash
+node scripts/build-extension.mjs         # → dist/extension/
+node scripts/build-extension.mjs --zip   # 另出一个上传商店用的 zip / also a Web Store zip
+```
+
+本地试用：打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选 `dist/extension`。/ To try it: `chrome://extensions` → Developer mode → Load unpacked → `dist/extension`.
+
+构建时做的改动 / What the build changes in the copy:
+
+- 内联 `<script>` 全部移到 `js/ext/*.js`（MV3 的页面 CSP 只允许 `script-src 'self'`）；若还残留内联脚本或 `on*=` 事件属性，构建直接失败。/ Inline scripts move to `js/ext/*.js`; the build fails on any inline script or inline handler left.
+- 不带 `sw.js` 与 `js/pwa-update.js`：插件由商店更新。/ No service worker or update notice: the Web Store updates the extension.
+- 去掉 web app manifest 与远程图标链接，根路径链接改为相对路径。/ The web-app manifest and remote icon links are dropped.
+- 只带当前使用的 Sky Engine 版本，不带测试、脚本与 `gossip-service/worker.js`。/ Only the Sky Engine version in use ships; no tests, scripts or Worker source.
+
+插件不申请任何权限：新闻接口本身允许跨域，其余都在本地。插件页面的来源是 `chrome-extension://…`，所以设置、牌组进度和「我的库」与网站版各自独立，互不相通。天象插画仍只在需要时请求定位，与网站版一样。/ The extension asks for no permissions (the news endpoint allows CORS). Its pages have their own origin, so settings, deck progress and My notes are separate from the website's.
+
+版本号在 `extension/manifest.json`，每次上传商店前手动加一。图标由 `favicon.svg` 生成：`node scripts/render-extension-icons.cjs`（需要 Playwright），结果提交在 `extension/icons/`。回归测试：`node --test tests/extension-build.test.cjs`。/ Bump `version` in `extension/manifest.json` before each Web Store upload. Icons are rendered from `favicon.svg` by `scripts/render-extension-icons.cjs` and committed.
+
 ## 结构 / Repository structure
 
 ```
@@ -97,6 +121,7 @@ npx wrangler pages deploy . --project-name now-and-more
 │   ├── fonts/        # 自托管字体切片（勿改回 CDN）/ self-hosted font slices
 │   └── special-dates/ # 明信片画作 512×512 WebP / postcard paintings
 ├── gossip-service/   # 热点 Worker（Git 连接自动部署）/ the news Worker
+├── extension/        # Chrome 插件的 manifest 与图标；构建输出到 dist/extension/ / extension manifest & icons
 ├── tests/            # Node 回归测试 / regression tests
 ├── wrangler.toml     # Cloudflare Pages 配置
 └── README.md
