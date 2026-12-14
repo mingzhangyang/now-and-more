@@ -673,7 +673,7 @@ function sunCivilLongitudeDeg(date) {
   return sunApparentLongitudeTT(jdUT + civilDeltaTSeconds(1970 + (jdUT - 2440587.5) / 365.25) / 86400);
 }
 /* …and at a Julian Ephemeris Day (TT). */
-function sunApparentLongitudeTT(jdTT) {
+function sunApparentLongitudeTT(jdTT, geometricJ2000 = false) {
   const T = (jdTT - 2451545) / 36525; // Julian centuries of TT from J2000
   const tau = T / 10;                 // Julian millennia
   const L0 = 280.46646 + T * (36000.76983 + 0.0003032 * T);
@@ -688,6 +688,12 @@ function sunApparentLongitudeTT(jdTT) {
   let lon = (L0 + C) * RAD;
   for (const t of TERM_VSOP_L0) lon += t[0] * 1e-8 * Math.cos(t[1] + t[2] * tau);
   for (const t of TERM_VSOP_R0) R += t[0] * 1e-8 * Math.cos(t[1] + t[2] * tau);
+  if (geometricJ2000) {
+    // IMO uses the mean ecliptic/equinox J2000, not the apparent equinox
+    // of date. Remove general precession in longitude (Meeus, ch. 21).
+    const fixed = lon / RAD - (1.397 * T + 0.00031 * T * T);
+    return ((fixed % 360) + 360) % 360;
+  }
   lon -= 20.4898 * ARCSEC_RAD / R; // aberration
   // Nutation in longitude: the four largest terms (arcsec).
   const Om = (125.04452 - 1934.136261 * T) * RAD;
@@ -709,13 +715,13 @@ function angDiffDeg(a, b) {
 /* The UTC instant at which the apparent longitude crosses angleDeg,
    Newton-solved from a guess within a couple of days of the truth.
    Converges to well under a second of time. */
-function solveSolarTermInstant(angleDeg, guessMs) {
+function solveSolarTermInstant(angleDeg, guessMs, longitude = sunCivilLongitudeDeg) {
   let t = guessMs;
   for (let i = 0; i < 40; i++) {
-    const f = angDiffDeg(sunCivilLongitudeDeg(new Date(t)), angleDeg);
+    const f = angDiffDeg(longitude(new Date(t)), angleDeg);
     if (Math.abs(f) < 1e-9) break;
     const h = 60000;
-    const d = angDiffDeg(sunCivilLongitudeDeg(new Date(t + h)), sunCivilLongitudeDeg(new Date(t - h))) / (2 * h);
+    const d = angDiffDeg(longitude(new Date(t + h)), longitude(new Date(t - h))) / (2 * h);
     if (!(d > 0)) break;
     const step = f / d;
     t -= step;
@@ -1218,11 +1224,113 @@ function almanacFullText(a) { return almanacFullDocText(almanacFullDoc(a)); }
    terms, lunar festivals, meteor-shower peaks, and the user's own days.
    Restraint is the brand: ordinary days keep the vermillion accent and
    only breathe a seasonal tint into the background glow. Everything is
-   evaluated on load and re-evaluated whenever the local date or hour
-   rolls over, so a page left open flips itself at midnight. */
+   evaluated on load and every minute, following midnight and twilight. */
 const SOLAR_TERMS_EN = ["Chunfen", "Qingming", "Guyu", "Lixia", "Xiaoman", "Mangzhong", "Xiazhi", "Xiaoshu", "Dashu", "Liqiu", "Chushu", "Bailu", "Qiufen", "Hanlu", "Shuangjiang", "Lidong", "Xiaoxue", "Daxue", "Dongzhi", "Xiaohan", "Dahan", "Lichun", "Yushui", "Jingzhe"];
-/* Annual meteor-shower peaks (month, day) — standard IMO calendar values. */
-const METEOR_SHOWERS = [[1, 3], [4, 22], [8, 12], [10, 21], [11, 17], [12, 13]];
+/* Annual visual showers: nominal peak solar longitude (J2000), approximate
+   month/day for the numerical solver, typical ZHR, peak radiant declination.
+   Source: J. Rendtel (ed.), IMO Meteor Shower Calendars 2026/2027, Table 5.
+   These are descriptive parameters, not guarantees of local visibility. */
+const METEOR_SHOWERS = [
+  { id: "QUA", zh: "象限仪座流星雨", en: "Quadrantids", lon: 283.15, month: 1, day: 3, zhr: 80, dec: 49 },
+  { id: "LYR", zh: "天琴座流星雨", en: "Lyrids", lon: 32.32, month: 4, day: 22, zhr: 18, dec: 34 },
+  { id: "ETA", zh: "宝瓶座η流星雨", en: "Eta Aquariids", lon: 45.5, month: 5, day: 6, zhr: 50, dec: -1 },
+  { id: "SDA", zh: "南宝瓶座δ流星雨", en: "Southern Delta Aquariids", lon: 128, month: 7, day: 30, zhr: 25, dec: -16 },
+  { id: "PER", zh: "英仙座流星雨", en: "Perseids", lon: 140, month: 8, day: 13, zhr: 100, dec: 58 },
+  { id: "ORI", zh: "猎户座流星雨", en: "Orionids", lon: 208, month: 10, day: 21, zhr: 20, dec: 16 },
+  { id: "LEO", zh: "狮子座流星雨", en: "Leonids", lon: 235.27, month: 11, day: 17, zhr: 15, dec: 22 },
+  { id: "GEM", zh: "双子座流星雨", en: "Geminids", lon: 262.2, month: 12, day: 14, zhr: 150, dec: 33 },
+  { id: "URS", zh: "小熊座流星雨", en: "Ursids", lon: 270.7, month: 12, day: 22, zhr: 10, dec: 76 },
+];
+// Published UTC maxima, or midpoints of explicitly published peak ranges.
+// Date-only predictions and future years use the longitude model.
+// Update the small table as new IMO editions appear. See docs/meteor-showers.md.
+const METEOR_FORECASTS = {
+  2026: {
+    QUA: { utc: "2026-01-03T21:00:00Z" },
+    LYR: { utc: "2026-04-22T19:40:00Z" },
+    PER: { utc: "2026-08-13T03:00:00Z" }, // 02–04 UT
+    LEO: { utc: "2026-11-17T23:45:00Z" },
+    GEM: { utc: "2026-12-14T14:00:00Z" },
+    URS: { utc: "2026-12-22T22:00:00Z" },
+  },
+  2027: {
+    QUA: { utc: "2027-01-04T03:25:00Z" },
+    LYR: { utc: "2027-04-23T01:40:00Z" },
+    PER: { utc: "2027-08-13T09:00:00Z", zhr: 110 }, // 08–10 UT; 110+
+    LEO: { utc: "2027-11-18T06:00:00Z" },
+    GEM: { utc: "2027-12-14T20:00:00Z" },
+    URS: { utc: "2027-12-23T04:00:00Z" },
+  },
+};
+const meteorYearCache = new Map();
+function meteorSolarLongitude(date) {
+  const jd = date.valueOf() / DAY_MS + 2440587.5;
+  return sunApparentLongitudeTT(jd + civilDeltaTSeconds(1970 + (jd - 2440587.5) / 365.25) / 86400, true);
+}
+function meteorComputedPeak(year, shower) {
+  return solveSolarTermInstant(shower.lon, Date.UTC(year, shower.month - 1, shower.day), meteorSolarLongitude).getTime();
+}
+function meteorPeaksForYear(year) {
+  let peaks = meteorYearCache.get(year);
+  if (!peaks) {
+    peaks = METEOR_SHOWERS.map(shower => {
+      const forecast = METEOR_FORECASTS[year]?.[shower.id];
+      return { ...shower, peakMs: forecast ? Date.parse(forecast.utc) : meteorComputedPeak(year, shower),
+        zhr: forecast?.zhr ?? shower.zhr, source: forecast ? "imo-" + year : "solar-longitude" };
+    });
+    meteorYearCache.set(year, peaks);
+  }
+  return peaks;
+}
+// Use only previously granted sky coordinates or an existing timezone city.
+// No additional location request for a decorative effect. Otherwise retain
+// the previous 19:00–05:00 local-clock approximation.
+function meteorLocation() {
+  const granted = skyGeoState && skyGeoState.status === "granted" ? skyGeoState : skyStoredPosition();
+  const p = granted || CITIES.find(c => c.tz === skyLocalTz());
+  return p && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90 &&
+    Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 ? { lat: p.lat, lon: p.lon } : null;
+}
+function meteorIsNight(date, location) {
+  if (!location) return date.getHours() >= 19 || date.getHours() < 5;
+  const sun = subsolarPoint(date);
+  const lat = location.lat * RAD, dec = sun.lat * RAD;
+  const sinAlt = Math.sin(lat) * Math.sin(dec) +
+    Math.cos(lat) * Math.cos(dec) * Math.cos((location.lon - sun.lon) * RAD);
+  return sinAlt <= Math.sin(-6 * RAD); // end of civil twilight, including polar day/night
+}
+function meteorNightAnchor(date) {
+  // A night belongs to its local midnight, not two separate civil dates.
+  // Calendar arithmetic (rather than adding 24 hours) also handles DST.
+  const anchor = new Date(date);
+  anchor.setHours(date.getHours() >= 12 ? 24 : 0, 0, 0, 0);
+  return anchor;
+}
+function meteorShowerForNight(date, location = null) {
+  if (!meteorIsNight(date, location)) return null;
+  const anchor = meteorNightAnchor(date);
+  const year = anchor.getUTCFullYear();
+  let best = null, distance = DAY_MS;
+  // At most two nights around each nominal/published maximum. Compare
+  // the entire night to its midpoint so the effect cannot expire at midnight.
+  for (const y of [year - 1, year, year + 1]) {
+    for (const shower of meteorPeaksForYear(y)) {
+      if (location && Math.abs(location.lat - shower.dec) >= 90) continue;
+      const delta = Math.abs(shower.peakMs - anchor.getTime());
+      if (delta < distance || (best && delta === distance && shower.zhr > best.zhr)) {
+        best = shower;
+        distance = delta;
+      }
+    }
+  }
+  return best;
+}
+function meteorIntervalMs(shower, random = Math.random) {
+  // Decorative cadence, never a literal rendering of ZHR.
+  if (!shower || shower.zhr >= 80) return 6000 + random() * 8000;
+  if (shower.zhr >= 25) return 10000 + random() * 8000;
+  return 14000 + random() * 10000;
+}
 const TERM_ANIM = { "立春": "petals", "立秋": "leaves", "大雪": "snow", "小寒": "snow", "大寒": "snow" };
 const FESTIVALS = {
   chuxi:     { key: "chuxi",     zh: "除夕",   en: "Chinese New Year's Eve",  dress: "redgold", anim: null },
@@ -1329,7 +1437,7 @@ function matchPersonalDay(date) {
    solar-term day — for the note, the dressing and the animation alike.
    A dressing-only personal day also silences a shower that night: it is
    their day, kept calm the way they chose. */
-function computeSpecialDay(date) {
+function computeSpecialDay(date, location = meteorLocation()) {
   const season = seasonOf(date);
   const termInfo = solarTermInfo(date);
   const termDay = termInfo.today ? termInfo.today.name : null;
@@ -1338,9 +1446,8 @@ function computeSpecialDay(date) {
   if (!festival && termDay === "冬至") festival = FESTIVALS.dongzhi;
   if (!festival && date.getMonth() === 0 && date.getDate() === 1) festival = FESTIVALS.yuandan;
   const personal = matchPersonalDay(date);
-  const hour = date.getHours();
-  const showerTonight = METEOR_SHOWERS.some(([m, d]) => date.getMonth() + 1 === m && date.getDate() === d) &&
-    (hour >= 19 || hour < 5);
+  const meteorShower = meteorShowerForNight(date, location);
+  const showerTonight = !!meteorShower;
   let note = null, dress = null, anim = null;
   if (personal) {
     note = { zh: `今日「${personal.name}」`, en: `Today: ${personal.name}` };
@@ -1363,22 +1470,27 @@ function computeSpecialDay(date) {
     };
     anim = TERM_ANIM[termDay] || null;
   }
-  if (!anim && showerTonight && !personal) anim = "meteors";
-  return { season, termDay, festival, personal, showerTonight, note, dress, anim };
+  if (!anim && showerTonight && !personal) {
+    anim = "meteors";
+    if (!note) note = { zh: meteorShower.zh + " · 近峰值", en: meteorShower.en + " · near peak" };
+  }
+  return { season, termDay, festival, personal, showerTonight, meteorShower, note, dress, anim };
 }
 
 let currentSpecial = null;
 let specialStamp = "";
 const fxDebug = {
   season: null, termDay: null, festival: null, personal: null,
-  note: null, dress: null, animMode: null, particleCount: 0, fxEnabled: true,
+  note: null, dress: null, animMode: null, particleCount: 0, fxEnabled: true, meteor: null,
 };
 try { window.__namFxState = fxDebug; } catch (e) { /* non-browser context */ }
 
-function applySpecialDay() {
-  const now = new Date();
+function specialMinuteStamp(now) {
+  return Math.floor(now.getTime() / 60000) + ":" + now.getTimezoneOffset();
+}
+function applySpecialDay(now = new Date()) {
   currentSpecial = computeSpecialDay(now);
-  specialStamp = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}:${now.getHours()}`;
+  specialStamp = specialMinuteStamp(now);
   document.body.dataset.season = currentSpecial.season;
   if (currentSpecial.dress) document.body.dataset.special = currentSpecial.dress;
   else delete document.body.dataset.special;
@@ -1388,6 +1500,9 @@ function applySpecialDay() {
   fxDebug.personal = currentSpecial.personal ? currentSpecial.personal.name : null;
   fxDebug.note = currentSpecial.note ? currentSpecial.note[lang] : null;
   fxDebug.dress = currentSpecial.dress;
+  const shower = currentSpecial.meteorShower;
+  fxDebug.meteor = shower ? { id: shower.id, peakUtc: new Date(shower.peakMs).toISOString(),
+    source: shower.source, zhr: shower.zhr } : null;
   syncFxEngine();
   renderDateLine(now);
 }
@@ -1522,7 +1637,8 @@ function fxDraw(ts, dt) {
         maxLife: 0.7 + Math.random() * 0.4,
         len: 90 + Math.random() * 70,
       });
-      fxNextStreakAt = ts + 6000 + Math.random() * 8000; // one streak every ~6–14 s
+      const shower = currentSpecial && !currentSpecial.personal ? currentSpecial.meteorShower : null;
+      fxNextStreakAt = ts + meteorIntervalMs(shower);
     }
     const rgb = dark ? "255, 250, 235" : "150, 128, 84";
     fxStreaks = fxStreaks.filter((s) => s.life < s.maxLife);
@@ -3835,10 +3951,8 @@ function renderDateLine(now) {
 
 function tick() {
   const now = new Date();
-  // Special-day state rolls over with the local date (and hour, for the
-  // meteor night window) even when the page is left open across midnight.
-  const stamp = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}:${now.getHours()}`;
-  if (stamp !== specialStamp) applySpecialDay();
+  // Refresh at minute boundaries, including twilight and DST changes.
+  if (specialMinuteStamp(now) !== specialStamp) applySpecialDay(now);
   const sec = now.getSeconds();
   if (sec === lastSecond) return;
   lastSecond = sec;
