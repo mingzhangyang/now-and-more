@@ -15,6 +15,16 @@ The cards are drawn at random, so each run gives a different set; edit `SHOTS` i
 | `dist/store/promo-marquee-1400x560.png` | Marquee promo tile (optional) | 1400×560 |
 | `extension/icons/icon-128.png` | Store icon | 128×128 |
 
+### Promo video / 推广视频
+
+The listing takes a YouTube link, not a file. Record the video from the built extension, upload it to YouTube (public or unlisted; add music there from the YouTube Audio Library if wanted), and paste the link into the Promo video field:
+
+```bash
+node scripts/build-extension.mjs && node scripts/promo-video.cjs   # → dist/store/promo-1080p.mp4
+```
+
+About 43 s, 1920×1080, 30 fps, no sound: title card, the Chinese paper clock with several cards, the five clock styles, English in dark mode, an end card. Needs Playwright with Chromium and `ffmpeg` on the PATH. The storyboard (scenes, captions, cards) is at the end of `scripts/promo-video.cjs`; card items are random, so each recording differs. / 商店只接受 YouTube 链接：录好后传到 YouTube，再把链接填进 Promo video。
+
 ## Category / 类别
 
 Productivity (or Lifestyle).
@@ -63,4 +73,8 @@ No account, no analytics, no permissions. What you write stays on this device.
 - **Data collection / 数据收集**: none of the listed categories. The news card fetches a public headline list from the project's own endpoint (`now-and-more.orangely.workers.dev`) without cookies or identifiers; notes and settings are stored only in the browser (localStorage / IndexedDB). / 不收集任何列出的数据类别。新闻卡从本项目自己的接口取公开标题列表，不带 Cookie 或标识；笔记与设置只存在浏览器本地。
   - If the illustrated night-sky card is shown and the user allows location in Chrome's prompt, the position is used on the device to draw the local sky and is never sent anywhere. Declare "Location" only if the reviewer asks; it is not collected or transmitted. / 天象插画在用户同意定位后仅在本地使用位置，不外传。
 - **Privacy policy URL / 隐私政策链接**: `https://now.orangely.xyz/privacy.html`
+
+## Support URL / 支持网址
+
+Store listing → Support URL: `https://now.orangely.xyz/support.html` (contact email and GitHub Issues, plus an FAQ). / 联系邮箱、GitHub Issues 与常见问题。
 - Certify: not sold, not used for unrelated purposes, not used for creditworthiness. / 勾选三项承诺。

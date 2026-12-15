@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>支持 · Support — 此时，还有 · Now, and More</title>
+<meta name="description" content="此时，还有的支持与反馈：联系方式与常见问题。Support, contact and FAQ for Now, and More.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  /* Apply a manually chosen theme before first paint (no flash). */
+  (function () {
+    try {
+      var t = localStorage.getItem("nam-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage unavailable: fall back to system preference */ }
+  })();
+</script>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=79">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5efe2;
+    --ink: #2b2620;
+    --ink-soft: #6f6656;
+    --accent: #b23a2a;
+    --card-border: rgba(43, 38, 32, 0.14);
+    --scroll-thumb: rgba(43, 38, 32, 0.30);
+    --scroll-thumb-hover: rgba(43, 38, 32, 0.52);
+    --serif: "Noto Serif SC", "Songti SC", "Songti TC", "STSong", SimSun, "宋体", Georgia, "Times New Roman", serif;
+    --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #171512;
+    --ink: #ece5d5;
+    --ink-soft: #a29885;
+    --accent: #e0684f;
+    --card-border: rgba(236, 229, 213, 0.16);
+    --scroll-thumb: rgba(236, 229, 213, 0.28);
+    --scroll-thumb-hover: rgba(236, 229, 213, 0.50);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #171512;
+      --ink: #ece5d5;
+      --ink-soft: #a29885;
+      --accent: #e0684f;
+      --card-border: rgba(236, 229, 213, 0.16);
+      --scroll-thumb: rgba(236, 229, 213, 0.28);
+      --scroll-thumb-hover: rgba(236, 229, 213, 0.50);
+    }
+  }
+  * { box-sizing: border-box; }
+  /* Scrollbars: same quiet ink-toned bar as the main page. */
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: min(680px, 92vw); margin: 0 auto; padding: 26px 0 64px; }
+  .toprow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+  .back {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+  .back:hover, .back:focus-visible { color: var(--accent); }
+  .lang-toggle { display: inline-flex; border: 1px solid var(--card-border); border-radius: 999px; overflow: hidden; }
+  .lang-toggle button {
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 5px 15px;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .lang-toggle button.active { color: var(--accent); font-weight: 600; }
+  /* The toggle clips its buttons; keep the keyboard ring inside it. */
+  .lang-toggle button { border-radius: 999px; }
+  .lang-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  h1 { font-size: 30px; font-weight: 900; letter-spacing: 0.05em; margin: 18px 0 4px; display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+  .dated { color: var(--ink-soft); font-size: 14px; margin: 0 0 8px; }
+  h2 { font-size: 18px; font-weight: 900; letter-spacing: 0.04em; margin: 30px 0 6px; }
+  p, li { font-size: 16px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px;
+    background: var(--accent); color: #fff8ee;
+    font-weight: 900; font-size: 17px;
+    border-radius: 5px; transform: rotate(-3deg);
+    flex: none;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  .q { font-weight: 700; margin: 18px 0 2px; }
+  .foot { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--card-border); color: var(--ink-soft); font-size: 13.5px; }
+</style>
+<link rel="stylesheet" href="css/pwa-update.css?v=79">
+</head>
+<body>
+<main class="page">
+  <div class="toprow">
+    <a class="back" href="index.html"><span data-lang="zh">← 返回</span><span data-lang="en">← Back</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-set-lang="zh">中文</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </div>
+
+  <div data-lang="zh">
+    <h1><span class="seal" aria-hidden="true">时</span>支持与反馈</h1>
+    <p class="dated">最后更新：2026 年 12 月 14 日</p>
+
+    <p>遇到问题、有建议，或者只是想说点什么，都欢迎。网站版（now.orangely.xyz）和 Chrome 插件版共用这一页。</p>
+
+    <h2>联系</h2>
+    <ul>
+      <li>写信：<a href="mailto:contact@orangely.xyz">contact@orangely.xyz</a></li>
+      <li>在 <a href="https://github.com/mingzhangyang/now-and-more/issues">GitHub Issues</a> 提交问题或建议（需要 GitHub 账号，内容公开可见）。</li>
+    </ul>
+
+    <h2>报告问题时，请尽量附上</h2>
+    <ul>
+      <li>用的是网站，还是 Chrome 插件；插件的版本号可以在 <code>chrome://extensions</code> 里看到；</li>
+      <li>浏览器和操作系统的版本；</li>
+      <li>出问题的是哪张卡片或哪种时钟样式，大约在什么时间；</li>
+      <li>一张截图，往往胜过一段描述。</li>
+    </ul>
+    <p>你写下的句子只存在你的设备上，我们看不到。除非你愿意，不必在反馈里附上它们。</p>
+
+    <h2>常见问题</h2>
+    <p class="q">装了插件，新标签页却没有变？</p>
+    <p>Chrome 第一次打开新标签页时，可能会问你是否保留这项更改，请选「保留」。如果还装了别的新标签页插件，同一时间只有一个会生效，在 <code>chrome://extensions</code> 里停用其他的即可。</p>
+
+    <p class="q">怎样恢复原来的新标签页？</p>
+    <p>在 <code>chrome://extensions</code> 里停用或移除「此时，还有」。</p>
+
+    <p class="q">我写下的句子、我的日子存在哪里？会同步吗？</p>
+    <p>只存在当前这个浏览器里，不上传，也不跨设备同步。插件和网站是两个彼此独立的来源，各存各的，互不相通。卸载插件或清除网站数据时，这些内容会一并删除，无法找回。</p>
+
+    <p class="q">为什么会请求我的位置？</p>
+    <p>只有「星空」插画要画你头顶的真实星空时才会请求，可以拒绝；拒绝后会随机选一座城市来画。位置只在本机参与计算，从不上传，详见<a href="privacy.html">隐私政策</a>。</p>
+
+    <p class="q">「此刻热点」没有内容？</p>
+    <p>热点标题需要联网，从本站自己的服务取得。离线或服务暂时不可用时，这张卡片会缺席，其他卡片照常。</p>
+
+    <p class="q">时间准吗？</p>
+    <p>时钟读的是你设备的系统时间。在系统设置里打开「自动设置时间」，它就一秒不差。</p>
+
+    <p class="q">能关掉某一类卡片吗？</p>
+    <p>不能。各类卡片的比例是编辑配比，有意不提供开关，下一张是什么，本来就不确定。</p>
+
+    <p class="foot">此时，还有 · Now, and More — 一件来自 orangely.xyz 的小作品。</p>
+  </div>
+
+  <div data-lang="en">
+    <h1><span class="seal" aria-hidden="true">时</span>Support</h1>
+    <p class="dated">Last updated: December 14, 2026</p>
+
+    <p>Found a problem, have an idea, or just want to say something? All welcome. The website (now.orangely.xyz) and the Chrome extension share this page.</p>
+
+    <h2>Contact</h2>
+    <ul>
+      <li>Email: <a href="mailto:contact@orangely.xyz">contact@orangely.xyz</a></li>
+      <li>Open an issue on <a href="https://github.com/mingzhangyang/now-and-more/issues">GitHub Issues</a> (needs a GitHub account; issues are public).</li>
+    </ul>
+
+    <h2>When reporting a problem, please include</h2>
+    <ul>
+      <li>Whether you use the website or the Chrome extension; the extension's version is shown in <code>chrome://extensions</code>;</li>
+      <li>Your browser and operating system versions;</li>
+      <li>Which card or clock style went wrong, and roughly when;</li>
+      <li>A screenshot, which often says more than a description.</li>
+    </ul>
+    <p>What you write stays on your device, and we cannot see it. You need not include it in a report unless you want to.</p>
+
+    <h2>Questions</h2>
+    <p class="q">I installed the extension, but the new tab did not change?</p>
+    <p>The first time you open a new tab, Chrome may ask whether to keep the change: choose Keep it. If another new-tab extension is installed, only one can be active at a time; turn the others off in <code>chrome://extensions</code>.</p>
+
+    <p class="q">How do I get my old new-tab page back?</p>
+    <p>Turn off or remove Now, and More in <code>chrome://extensions</code>.</p>
+
+    <p class="q">Where are my notes and my days kept? Do they sync?</p>
+    <p>Only in this browser: never uploaded, never synced across devices. The extension and the website are separate origins, each with its own data. Removing the extension or clearing the site's data deletes them for good.</p>
+
+    <p class="q">Why does it ask for my location?</p>
+    <p>Only when the Night Sky illustration wants to paint the real sky above you, and you can say no; it then paints the sky over a random city. The position is used on your device only and never uploaded; see the <a href="privacy.html">privacy policy</a>.</p>
+
+    <p class="q">Trending Now is empty?</p>
+    <p>The headlines need a connection to the site's own service. Offline, or while the service is unavailable, that card stays away and the others carry on.</p>
+
+    <p class="q">Is the time accurate?</p>
+    <p>The clock reads your device's system time. Turn on automatic time in your system settings and it is right to the second.</p>
+
+    <p class="q">Can I turn off a kind of card?</p>
+    <p>No. The mix of cards is an editorial choice and deliberately has no switches: what comes next is meant to be uncertain.</p>
+
+    <p class="foot">Now, and More · 此时，还有 — a small work from orangely.xyz.</p>
+  </div>
+</main>
+
+<script>
+  /* Show the language the main page remembers (nam-lang), with a
+     manual toggle. Without JavaScript both languages stay stacked,
+     Chinese first. The toggle also remembers the choice for the
+     main page, so the two never disagree. */
+  (function () {
+    var lang = "zh";
+    try {
+      var saved = localStorage.getItem("nam-lang");
+      if (saved === "en" || saved === "zh") lang = saved;
+      else if ((navigator.language || "").toLowerCase().indexOf("zh") !== 0) lang = "en";
+    } catch (e) { /* keep zh */ }
+    function apply(next) {
+      lang = next;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-lang]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang") !== lang;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+      });
+    }
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = btn.getAttribute("data-set-lang");
+        try { localStorage.setItem("nam-lang", next); } catch (e) { /* ignore */ }
+        apply(next);
+      });
+    });
+    apply(lang);
+  })();
+</script>
+<script src="js/pwa-update.js?v=79"></script>
+</body>
+</html>

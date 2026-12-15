@@ -24,7 +24,7 @@ function build(t, markup) {
     manifest_version: 3, version: "1.0.0", description: "Fixture",
     icons: { 16: "icons/icon.png" }, chrome_url_overrides: { newtab: "index.html" },
   }));
-  for (const page of ["index.html", "library.html", "about.html", "privacy.html"]) {
+  for (const page of ["index.html", "library.html", "about.html", "privacy.html", "support.html"]) {
     write(page, "<!doctype html><html><head></head><body>" +
       (page === "privacy.html" ? markup : "") + "</body></html>");
   }

@@ -808,10 +808,10 @@ test("five-year distribution stays fair across signs and uses the full rating ra
   const total = days.length * 12;
   assert.ok(stars[3] / total < 0.55 && stars[1] > 0 && stars[5] / total > 0.015, JSON.stringify(stars));
 });
-test("PWA shell and all four HTML pages agree on the asset version", () => {
+test("PWA shell and all five HTML pages agree on the asset version", () => {
   const sw=read("sw.js");
   const version=sw.match(/nam-v(\d+)/)[1];
-  for (const name of ["index.html","about.html","privacy.html","library.html","sw.js"]) {
+  for (const name of ["index.html","about.html","privacy.html","library.html","support.html","sw.js"]) {
     const versions=[...read(name).matchAll(/\?v=(\d+)/g)].map(m=>m[1]);
     assert.ok(versions.length && versions.every(v=>v===version));
   }

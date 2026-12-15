@@ -24,7 +24,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const OUT = join(DIST, "extension");
 
-const PAGES = ["index.html", "library.html", "about.html", "privacy.html"];
+const PAGES = ["index.html", "library.html", "about.html", "privacy.html", "support.html"];
 const SKY_ENGINE_VERSION = readFileSync(join(ROOT, "js", "sky-engine-adapter.js"), "utf8")
   .match(/BASE = "vendor\/sky-engine\/([^/"]+)\/"/)[1];
 
@@ -38,8 +38,10 @@ const COPY = [
   "assets",
   "favicon.svg",
 ];
-/* Site-only files that must not ship in the package. */
-const SKIP = new Set(["js/pwa-update.js"]);
+/* Site-only files that must not ship in the package. The vendored Sky Engine
+   release metadata is named manifest.json, and the Chrome Web Store rejects a
+   package with more than one manifest.json; nothing reads it at run time. */
+const SKIP = new Set(["js/pwa-update.js", `vendor/sky-engine/${SKY_ENGINE_VERSION}/manifest.json`]);
 
 function fail(msg) {
   console.error(`build-extension: ${msg}`);
@@ -168,6 +170,17 @@ for (const icon of Object.values(manifest.icons)) {
 }
 if (!existsSync(join(OUT, manifest.chrome_url_overrides.newtab))) fail("new-tab page missing");
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+// The Web Store refuses a package with more than one manifest.json.
+(function findManifests(dir) {
+  for (const e of readdirSync(dir)) {
+    const p = join(dir, e);
+    if (statSync(p).isDirectory()) findManifests(p);
+    else if (e === "manifest.json" && p !== join(OUT, "manifest.json")) {
+      fail(`extra manifest.json in the package: ${relative(OUT, p)}`);
+    }
+  }
+})(OUT);
 
 const mb = (folderSize(OUT) / 1048576).toFixed(1);
 console.log(`Built ${relative(ROOT, OUT)}/ (v${manifest.version}, ${mb} MB)`);

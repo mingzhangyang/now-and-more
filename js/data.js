@@ -175,6 +175,7 @@ const I18N = {
     },
     privacyLabel: "隐私政策",
     aboutLabel: "关于",
+    supportLabel: "支持",
   },
   en: {
     title: "Now, and More",
@@ -348,6 +349,7 @@ const I18N = {
     },
     privacyLabel: "Privacy",
     aboutLabel: "About",
+    supportLabel: "Support",
   },
 };
 

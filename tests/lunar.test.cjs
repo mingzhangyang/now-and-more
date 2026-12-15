@@ -180,7 +180,7 @@ test("leap months host no festivals or lunar birthdays: the regular month wins",
 
 test("no Intl chinese calendar anywhere in the site", () => {
   const root = path.join(__dirname, "..");
-  const files = ["sw.js", "index.html", "about.html", "library.html", "privacy.html",
+  const files = ["sw.js", "index.html", "about.html", "library.html", "privacy.html", "support.html",
     ...fs.readdirSync(path.join(root, "js")).map((f) => "js/" + f)];
   for (const f of files) {
     assert.ok(!/ca-chinese|calendar:\s*["']chinese/.test(fs.readFileSync(path.join(root, f), "utf8")), f);
