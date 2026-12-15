@@ -182,10 +182,10 @@ self.addEventListener("fetch", function (event) {
 
   /* Serve known pages from this worker's own versioned shell. Otherwise an
      online navigation could load newer HTML while its worker is still waiting.
-     Pages also supports extensionless URLs for the three secondary pages. */
+     Pages also supports extensionless URLs for the secondary pages. */
   if (request.mode === "navigate") {
     var page = url.origin === self.location.origin &&
-      /^\/(index|library|about|privacy)(?:\.html)?$/.exec(url.pathname);
+      /^\/(index|library|about|privacy|support)(?:\.html)?$/.exec(url.pathname);
     var shell = url.origin === self.location.origin &&
       (url.pathname === "/" || (page && page[1] === "index"))
       ? "/" : page ? "/" + page[1] + ".html" : null;

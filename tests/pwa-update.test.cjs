@@ -171,6 +171,21 @@ test("navigation to a known shell stays on the controlling worker's cached versi
   assert.equal(result, f.hit);
   assert.deepEqual(f.matched, [[cacheName(cacheVersion), "/library.html"]]);
 });
+test("every secondary page, with or without .html, is served from the active shell", async () => {
+  // Pages serves /support as well as /support.html; both must map to the
+  // precached shell, so an offline first visit does not fall back to "/" and
+  // an online one does not fetch newer HTML while a worker waits.
+  for (const page of ["library", "about", "privacy", "support"]) {
+    for (const url of ["/" + page, "/" + page + ".html"]) {
+      const f = workerFixture();
+      const result = await f.dispatch("fetch", {
+        request: { method: "GET", cache: "default", mode: "navigate", url: "https://test.invalid" + url },
+      });
+      assert.equal(result, f.hit, url);
+      assert.deepEqual(f.matched, [[cacheName(cacheVersion), "/" + page + ".html"]], url);
+    }
+  }
+});
 test("all pages load one shared updater and use the current cache version", () => {
   const source = read("sw.js");
   const version = source.match(/nam-v(\d+)/)[1];
