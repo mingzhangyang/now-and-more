@@ -15,6 +15,16 @@ The cards are drawn at random, so each run gives a different set; edit `SHOTS` i
 | `dist/store/promo-marquee-1400x560.png` | Marquee promo tile (optional) | 1400×560 |
 | `extension/icons/icon-128.png` | Store icon | 128×128 |
 
+### Promo video / 推广视频
+
+The listing takes a YouTube link, not a file. Record the video from the built extension, upload it to YouTube (public or unlisted; add music there from the YouTube Audio Library if wanted), and paste the link into the Promo video field:
+
+```bash
+node scripts/build-extension.mjs && node scripts/promo-video.cjs   # → dist/store/promo-1080p.mp4
+```
+
+About 43 s, 1920×1080, 30 fps, no sound: title card, the Chinese paper clock with several cards, the five clock styles, English in dark mode, an end card. Needs Playwright with Chromium and `ffmpeg` on the PATH. The storyboard (scenes, captions, cards) is at the end of `scripts/promo-video.cjs`; card items are random, so each recording differs. / 商店只接受 YouTube 链接：录好后传到 YouTube，再把链接填进 Promo video。
+
 ## Category / 类别
 
 Productivity (or Lifestyle).
