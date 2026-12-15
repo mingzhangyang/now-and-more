@@ -33,6 +33,17 @@ test("extension builds into a Manifest V3 new-tab package", () => {
   assert.match(head, /<script src="js\/ext\/index-1\.js"><\/script>/);
   assert.match(fs.readFileSync(path.join(OUT, "js", "ext", "index-1.js"), "utf8"), /nam-theme/);
 
+  // Exactly one manifest.json: the Web Store rejects a package with more.
+  const manifests = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name === "manifest.json") manifests.push(path.relative(OUT, p));
+    }
+  })(OUT);
+  assert.deepEqual(manifests, ["manifest.json"]);
+
   assert.ok(!fs.existsSync(path.join(OUT, "sw.js")));
   assert.ok(!fs.existsSync(path.join(OUT, "js", "pwa-update.js")));
   assert.ok(!fs.existsSync(path.join(OUT, "tests")));
