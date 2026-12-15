@@ -24,7 +24,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const OUT = join(DIST, "extension");
 
-const PAGES = ["index.html", "library.html", "about.html", "privacy.html"];
+const PAGES = ["index.html", "library.html", "about.html", "privacy.html", "support.html"];
 const SKY_ENGINE_VERSION = readFileSync(join(ROOT, "js", "sky-engine-adapter.js"), "utf8")
   .match(/BASE = "vendor\/sky-engine\/([^/"]+)\/"/)[1];
 

@@ -577,7 +577,7 @@ test("HTML load order and offline precache match the release version", () => {
     assert.ok(index > previous, script + " must load in order");
     previous = index;
   }
-  for (const page of ["index.html", "about.html", "privacy.html", "library.html"]) {
+  for (const page of ["index.html", "about.html", "privacy.html", "library.html", "support.html"]) {
     const refs = [...read(page).matchAll(/(?:src|href)="([^"?]+)\?v=(\d+)"/g)];
     assert.ok(refs.length, page + ": versioned assets");
     for (const [, asset, v] of refs) {

@@ -174,7 +174,7 @@ test("navigation to a known shell stays on the controlling worker's cached versi
 test("all pages load one shared updater and use the current cache version", () => {
   const source = read("sw.js");
   const version = source.match(/nam-v(\d+)/)[1];
-  for (const page of ["index.html", "library.html", "about.html", "privacy.html"]) {
+  for (const page of ["index.html", "library.html", "about.html", "privacy.html", "support.html"]) {
     const html = read(page);
     assert.equal(html.split("js/pwa-update.js?v=" + version).length, 2, page);
     assert.ok(html.includes("css/pwa-update.css?v=" + version), page);

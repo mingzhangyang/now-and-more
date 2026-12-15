@@ -3374,6 +3374,7 @@ function applyStaticStrings() {
   $("notes-label").textContent = s.notes.libraryLabel;
   $("privacy-link").textContent = s.privacyLabel;
   $("about-link").textContent = s.aboutLabel;
+  $("support-link").textContent = s.supportLabel;
   $("note-fab").textContent = s.notes.addButton;
   $("note-fab").setAttribute("aria-label", s.notes.modalTitle);
   $("note-title").textContent = s.notes.modalTitle;

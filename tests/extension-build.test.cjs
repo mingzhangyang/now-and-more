@@ -8,7 +8,7 @@ const { execFileSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "dist", "extension");
-const PAGES = ["index.html", "library.html", "about.html", "privacy.html"];
+const PAGES = ["index.html", "library.html", "about.html", "privacy.html", "support.html"];
 
 test("extension builds into a Manifest V3 new-tab package", () => {
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "build-extension.mjs")], { cwd: ROOT, stdio: "pipe" });
