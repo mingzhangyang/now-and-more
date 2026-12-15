@@ -850,7 +850,94 @@ test("exact aspects own the half-open day and canonical pair across longitude wr
   const reverse=(body,at)=>body==="mars"?{lon:((-(at-start)/day+360)%360),velocity:-1}:position(body,at);
   assert.deepEqual(api.detectExactHoroscopeAspects(start,end,reverse).map(e=>[e.pair,e.angle,e.at]),[["jupiter/mars",0,start]]);
   assert.equal(api.detectExactHoroscopeAspects(start-day,start,reverse).length,0);
-  const h=api.makeHoroscope(new Date(2026,2,22,12),0);
+  // This trine is just after UTC midnight; select its local civil day.
+  const h=api.makeHoroscope(new Date("2026-03-22T00:03:16Z"),0);
   assert.ok(h.events.some(e=>e.pair==="jupiter/mars"&&e.angle===120));
   assert.ok(!h.cardEvents.some(e=>e.type==="aspect"));
+});
+
+test("real exact aspect belongs to one local day across timezone changes", () => {
+  const start=Date.UTC(2026,2,22),end=start+86400000;
+  const isTrine=e=>e.type==="aspect"&&e.pair==="jupiter/mars"&&e.angle===120;
+  const expected=api.detectHoroscopeEvents(start,end).filter(isTrine);
+  assert.equal(expected.length,1);
+  // Pin the approximate model's near-midnight event independently of local dates.
+  assert.ok(expected[0].at>=start && expected[0].at<start+10*60000);
+  const previousTZ=process.env.TZ;
+  try{
+    let previousSky,previousEvents;
+    for(const [tz,day] of [["UTC",22],["America/New_York",21],["Asia/Shanghai",22],["Europe/London",22]]){
+      process.env.TZ=tz;
+      // Query the SAME civil date in each zone before the event's owning day.
+      const civil=new Date(2026,2,22,12);
+      const civilSky=api.horoscopeSky(civil),civilEvents=api.horoscopeEventsForDate(civil);
+      assert.equal(civilSky.start,+new Date(2026,2,22),tz);
+      assert.equal(civilSky.end,+new Date(2026,2,23),tz);
+      assert.deepEqual(civilSky.events.filter(isTrine),day===22?expected:[],tz);
+      assert.deepEqual(civilEvents,civilSky.events,tz);
+      if(previousSky && previousSky.start!==civilSky.start){
+        assert.notStrictEqual(civilSky,previousSky,tz);
+        assert.notStrictEqual(civilEvents,previousEvents,tz);
+      }
+      const date=new Date(expected[0].at);
+      assert.equal(date.getDate(),day,tz);
+      const sky=api.horoscopeSky(date),events=api.horoscopeEventsForDate(date);
+      assert.deepEqual(sky.events.filter(isTrine),expected,tz);
+      assert.deepEqual(events,sky.events,tz);
+      assert.ok(sky.start<=expected[0].at && expected[0].at<sky.end,tz);
+      assert.ok(sky.boundaryEvents.every(e=>e.type!=="aspect"),tz);
+      const noon=new Date(2026,2,day,12);
+      assert.strictEqual(api.horoscopeSky(noon),sky,tz);
+      assert.strictEqual(api.horoscopeEventsForDate(noon),events,tz);
+      for(const offset of [-1,1]){
+        const neighbor=new Date(2026,2,day+offset,12);
+        assert.ok(!api.horoscopeSky(neighbor).events.some(isTrine),tz);
+        assert.ok(!api.horoscopeEventsForDate(neighbor).some(isTrine),tz);
+      }
+      // Return to the same civil date before the next timezone switch.
+      previousSky=api.horoscopeSky(civil);
+      previousEvents=api.horoscopeEventsForDate(civil);
+      assert.deepEqual(previousEvents,civilEvents,tz);
+    }
+  }finally{
+    if(previousTZ===undefined)delete process.env.TZ;
+    else process.env.TZ=previousTZ;
+  }
+});
+
+test("local sky samples and event caches respect daylight-saving day lengths", () => {
+  const previousTZ=process.env.TZ,hour=3600000;
+  try{
+    for(const [tz,m,d,hours] of [
+      ["America/New_York",2,8,23],["America/New_York",10,1,25],
+      ["Europe/London",2,29,23],["Europe/London",9,25,25],
+      ["UTC",2,8,24],["Asia/Shanghai",2,8,24],
+    ]){
+      process.env.TZ=tz;
+      const date=new Date(2026,m,d,12),sky=api.horoscopeSky(date);
+      const label=tz+" "+date.toDateString();
+      assert.equal(sky.start,+new Date(2026,m,d),label);
+      assert.equal(sky.end,+new Date(2026,m,d+1),label);
+      assert.equal(sky.end-sky.start,hours*hour,label);
+      assert.equal(sky.samples[0].from,sky.start,label);
+      assert.equal(sky.samples.at(-1).to,sky.end,label);
+      assert.ok(Math.abs(sky.samples.reduce((sum,s)=>sum+s.weight,0)-1)<1e-12,label);
+      for(const [i,s] of sky.samples.entries()){
+        assert.ok(s.from<=s.at && s.at<s.to,label);
+        assert.equal(s.weight,(s.to-s.from)/(hours*hour),label);
+        if(i)assert.equal(sky.samples[i-1].to,s.from,label);
+        const at=new Date(s.at),offset=-at.getTimezoneOffset();
+        const pad=n=>String(n).padStart(2,"0");
+        assert.equal(s.label,pad(at.getHours())+":"+pad(at.getMinutes())+
+          " UTC"+(offset<0?"-":"+")+pad(Math.floor(Math.abs(offset)/60))+":"+pad(Math.abs(offset)%60),label);
+      }
+      assert.ok(sky.events.every(e=>e.at>=sky.start && e.at<sky.end),label);
+      assert.deepEqual(api.horoscopeEventsForDate(date),sky.events,label);
+      assert.strictEqual(api.horoscopeSky(new Date(2026,m,d,23,59)),sky,label);
+      assert.equal(api.horoscopeSky(new Date(2026,m,d+1)).start,sky.end,label);
+    }
+  }finally{
+    if(previousTZ===undefined)delete process.env.TZ;
+    else process.env.TZ=previousTZ;
+  }
 });
