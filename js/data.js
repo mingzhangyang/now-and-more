@@ -153,6 +153,9 @@ const I18N = {
       errFile: "这不是「此时，还有」的备份文件",
       errRead: "读不了这个文件",
       errStore: "这个浏览器存不了句子，没能导入",
+      errSize: "文件太大，没能导入",
+      errExportRead: "读不了已保存的句子，没有导出",
+      errExportSize: "数据太多，超出了备份文件的上限，没有导出",
     },
     myDays: {
       label: "我的日子",
@@ -340,6 +343,9 @@ const I18N = {
       errFile: "This is not a Now, and More backup file",
       errRead: "Could not read this file",
       errStore: "This browser cannot store notes, so nothing was imported",
+      errSize: "This file is too large to import",
+      errExportRead: "Could not read your saved notes, so nothing was exported",
+      errExportSize: "There is more data than a backup file can hold, so nothing was exported",
     },
     myDays: {
       label: "My days",

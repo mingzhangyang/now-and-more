@@ -962,6 +962,21 @@ function saveMyDays() {
     appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
   } catch (e) { /* storage unavailable: days live in memory only */ }
 }
+/* Every change to the days rereads the stored list under the shared lock
+   and writes it back in the same step, so another tab's addition made
+   since this tab loaded is kept instead of overwritten. With storage
+   unavailable the reread finds nothing and the in-memory list stands. */
+function updateMyDays(change) {
+  return NAM_DEDUP.runShared(sharedLocks, () => {
+    if (appStorage.getItem(LS_MYDAYS) !== null) myDays = loadMyDays();
+    const result = change(myDays);
+    saveMyDays();
+    renderMyDaysList();
+    applySpecialDay();
+    return result;
+  });
+}
+const sameMyDay = (a, b) => a.name === b.name && a.cal === b.cal && a.month === b.month && a.day === b.day;
 /* App boundary: stored user preferences and the existing calendar feed
    the pure special-day scheduler. */
 function computeSpecialDay(date) {
@@ -1120,14 +1135,9 @@ function buildMyDaysForm() {
       effect: $("myday-effect").value || "dress",
     };
     // Exact duplicates (same name + calendar + month/day) are dropped.
-    const dup = myDays.some((d) => d.name === entry.name && d.cal === entry.cal &&
-      d.month === entry.month && d.day === entry.day);
-    if (!dup) {
-      myDays.push(entry);
-      saveMyDays();
-      renderMyDaysList();
-      applySpecialDay();
-    }
+    updateMyDays((days) => {
+      if (!days.some((d) => sameMyDay(d, entry))) days.push(entry);
+    });
     $("myday-name").value = "";
   });
   $("my-days-list").addEventListener("click", (e) => {
@@ -1135,10 +1145,12 @@ function buildMyDaysForm() {
     if (!btn) return;
     const idx = parseInt(btn.dataset.idx, 10);
     if (Number.isNaN(idx) || idx < 0 || idx >= myDays.length) return;
-    myDays.splice(idx, 1);
-    saveMyDays();
-    renderMyDaysList();
-    applySpecialDay();
+    // Delete by identity: the stored list may have changed since render.
+    const gone = myDays[idx];
+    updateMyDays((days) => {
+      const at = days.findIndex((d) => sameMyDay(d, gone));
+      if (at >= 0) days.splice(at, 1);
+    });
   });
   $("mydays-open").addEventListener("click", () => openMyDaysModal($("mydays-open")));
   $("mydays-close").addEventListener("click", closeMyDaysModal);
@@ -3506,20 +3518,28 @@ function notesReadAll() {
     });
   });
 }
-/* All entries in one transaction: either every new note lands or none. */
-async function notesAddMany(entries) {
-  if (!entries.length) return true;
+/* Read, deduplicate and insert inside one readwrite transaction, under
+   the shared lock: two tabs importing the same file cannot both see an
+   empty store and both add it. Either every new note lands or none.
+   Resolves to the number committed, or null on failure. */
+async function notesImport(incoming) {
   const db = await notesOpenDb();
-  if (!db) return false;
+  if (!db) return null;
   return NAM_DEDUP.runShared(sharedLocks, () => new Promise(resolve => {
+    let added = 0;
     try {
       const tx = db.transaction("notes", "readwrite");
       const store = tx.objectStore("notes");
-      for (const e of entries) store.add(e);
-      tx.oncomplete = () => { signalNotesChanged(); resolve(true); };
-      tx.onabort = () => resolve(false);
+      const rq = store.getAll();
+      rq.onsuccess = () => {
+        const fresh = NAM_BACKUP.newNotes((rq.result || []).filter(validNote), incoming);
+        for (const e of fresh) store.add(e);
+        added = fresh.length;
+      };
+      tx.oncomplete = () => { if (added) signalNotesChanged(); resolve(added); };
+      tx.onabort = () => resolve(null);
       tx.onerror = () => {};
-    } catch (e) { resolve(false); }
+    } catch (e) { resolve(null); }
   }));
 }
 function backupStatus(text, isError) {
@@ -3528,13 +3548,20 @@ function backupStatus(text, isError) {
   el.classList.toggle("error", !!isError);
 }
 async function exportBackup() {
-  const notes = (await notesReadAll()) || [];
+  // A failed read must never become a file without the notes: the person
+  // may be about to reinstall. An empty library reads as [] and exports.
+  const notes = await notesReadAll();
+  if (!notes) { backupStatus(t().backup.errExportRead, true); return; }
   const data = NAM_BACKUP.build({
     prefs: { lang, theme, clockStyle, sign: userSign, effects: specialEffects.enabled() },
-    myDays,
+    // The stored list, which may hold another tab's latest additions.
+    myDays: appStorage.getItem(LS_MYDAYS) !== null ? loadMyDays() : myDays,
     notes,
   });
-  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  let text;
+  try { text = NAM_BACKUP.serialize(data); }
+  catch (e) { backupStatus(t().backup.errExportSize, true); return; }
+  const blob = new Blob([text], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -3554,23 +3581,20 @@ async function importBackup(file) {
   try {
     data = NAM_BACKUP.parse(text, { styles: CLOCK_STYLES, signs: SIGNS.map(sg => sg.key) });
   } catch (e) {
-    backupStatus(e.code === "size" ? B().errRead : B().errFile, true);
+    backupStatus(e.code === "size" ? B().errSize : B().errFile, true);
     return;
   }
   // Notes first: if the browser cannot store them, change nothing at all.
-  let addedNotes = [];
+  let addedNotes = 0;
   if (data.notes.length) {
-    const existing = await notesReadAll();
-    if (!existing) { backupStatus(B().errStore, true); return; }
-    addedNotes = NAM_BACKUP.newNotes(existing, data.notes);
-    if (!(await notesAddMany(addedNotes))) { backupStatus(B().errStore, true); return; }
+    addedNotes = await notesImport(data.notes);
+    if (addedNotes === null) { backupStatus(B().errStore, true); return; }
   }
-  const addedDays = NAM_BACKUP.newDays(myDays, data.myDays);
-  if (addedDays.length) {
-    myDays.push(...addedDays);
-    saveMyDays();
-    renderMyDaysList();
-  }
+  const addedDays = await updateMyDays((days) => {
+    const fresh = NAM_BACKUP.newDays(days, data.myDays);
+    days.push(...fresh);
+    return fresh.length;
+  });
   const p = data.prefs;
   if (p.theme) setTheme(p.theme);
   if (p.clockStyle) setClockStyle(p.clockStyle);
@@ -3584,7 +3608,7 @@ async function importBackup(file) {
   if (p.lang) setLang(p.lang);
   applySpecialDay();
   // Written last, in the language just restored.
-  backupStatus(B().imported(addedNotes.length, addedDays.length));
+  backupStatus(B().imported(addedNotes, addedDays));
 }
 let backupOpener = null;
 function openBackupModal(opener) {
@@ -4760,6 +4784,11 @@ function initialDraw() {
 window.addEventListener("storage", e => {
   if (e.key === NAM_DEDUP.KEY || e.key === NAM_DEDUP.HISTORY_KEY || e.key === null) deckState.sync();
   if (e.key === NOTES_REVISION_KEY || e.key === null) notesLoadAll();
+  if (e.key === LS_MYDAYS || e.key === null) {
+    myDays = loadMyDays();
+    renderMyDaysList();
+    applySpecialDay();
+  }
 });
 window.addEventListener("focus", () => { deckState.sync(); notesLoadAll(); });
 document.addEventListener("visibilitychange", () => {

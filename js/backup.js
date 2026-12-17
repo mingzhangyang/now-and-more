@@ -17,9 +17,12 @@
 const NAM_BACKUP = (() => {
   const FORMAT = "now-and-more-backup";
   const VERSION = 1;
-  const MAX_BYTES = 5 * 1024 * 1024;
+  /* One limit for both directions, so every file this page exports can be
+     imported again whole. Notes are at most 120 characters, so this is
+     room for well over 100,000 of them; there is no per-list cap, which
+     would drop entries silently. */
+  const MAX_CHARS = 64 * 1024 * 1024;
   const MAX_NOTE_CHARS = 120;
-  const MAX_ITEMS = 10000;
   const DAY_EFFECTS = ["dress", "petals", "meteors", "snow", "confetti"];
 
   const isStr = v => typeof v === "string";
@@ -79,6 +82,14 @@ const NAM_BACKUP = (() => {
     };
   }
 
+  /* The file text. Throws an Error whose .code is "size" when the backup
+     would be larger than parse() accepts. */
+  function serialize(data) {
+    const text = JSON.stringify(data, null, 2) + "\n";
+    if (text.length > MAX_CHARS) { const e = new Error("size"); e.code = "size"; throw e; }
+    return text;
+  }
+
   /* backup-YYYY-MM-DD.json in local time. */
   function fileName(now = new Date()) {
     const p = n => String(n).padStart(2, "0");
@@ -88,12 +99,12 @@ const NAM_BACKUP = (() => {
   /* Throws an Error whose .code is "size", "json" or "format". */
   function parse(text, allowed = {}) {
     const fail = code => { const e = new Error(code); e.code = code; throw e; };
-    if (!isStr(text) || text.length > MAX_BYTES) fail("size");
+    if (!isStr(text) || text.length > MAX_CHARS) fail("size");
     let raw;
     try { raw = JSON.parse(text); } catch (e) { fail("json"); }
     if (!raw || raw.format !== FORMAT || !Number.isInteger(raw.version)) fail("format");
     if (raw.version > VERSION) fail("format");
-    const list = v => (Array.isArray(v) ? v.slice(0, MAX_ITEMS) : []);
+    const list = v => (Array.isArray(v) ? v : []);
     return {
       prefs: cleanPrefs(raw.prefs, allowed),
       myDays: list(raw.myDays).map(cleanDay).filter(Boolean),
@@ -120,6 +131,6 @@ const NAM_BACKUP = (() => {
   const newNotes = (existing, incoming) => newOnly(existing, incoming, noteKey);
   const newDays = (existing, incoming) => newOnly(existing, incoming, dayKey);
 
-  return { FORMAT, VERSION, build, fileName, parse, newNotes, newDays };
+  return { FORMAT, VERSION, MAX_CHARS, build, serialize, fileName, parse, newNotes, newDays };
 })();
 if (typeof module === "object" && module.exports) module.exports = NAM_BACKUP;

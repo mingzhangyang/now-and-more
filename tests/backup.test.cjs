@@ -32,7 +32,7 @@ test("parse rejects files that are not a backup", () => {
   assert.equal(code("{}"), "format");
   assert.equal(code("null"), "format");
   assert.equal(code(JSON.stringify({ format: B.FORMAT, version: 2 })), "format", "a newer file is refused, not misread");
-  assert.equal(code("x".repeat(5 * 1024 * 1024 + 1)), "size");
+  assert.equal(code("x".repeat(B.MAX_CHARS + 1)), "size");
   assert.equal(code(JSON.stringify({ format: B.FORMAT, version: 1 })), "ok", "an empty backup is valid");
 });
 
@@ -60,6 +60,21 @@ test("merging adds only what is not already here, so a second import changes not
   assert.deepEqual(B.newNotes([...here, note({ text: "新的" })], incoming), []);
   assert.deepEqual(B.newDays([day()], [day({ effect: "snow" }), day({ day: 6 })]).map(d => d.day), [6],
     "a day is the same day whatever its effect");
+});
+
+test("a large library round-trips whole: nothing is dropped past 10,000", () => {
+  const notes = Array.from({ length: 10001 }, (_, i) => note({ text: "memo " + i, createdAt: 1600000000000 + i }));
+  const days = Array.from({ length: 400 }, (_, i) => day({ name: "d" + i, month: (i % 12) + 1, day: (i % 28) + 1 }));
+  const back = B.parse(B.serialize(B.build({ notes, myDays: days })), allowed);
+  assert.equal(back.notes.length, 10001);
+  assert.equal(back.notes[10000].text, "memo 10000", "the newest note survives");
+  assert.equal(back.myDays.length, 400);
+});
+
+test("serialize refuses a backup that parse would refuse, instead of writing a file that cannot be imported", () => {
+  const huge = { format: B.FORMAT, version: 1, blob: "x".repeat(B.MAX_CHARS) };
+  assert.throws(() => B.serialize(huge), e => e.code === "size");
+  assert.ok(B.serialize(B.build({ notes: [note()] })).endsWith("\n"));
 });
 
 test("file name uses the local date", () => {
