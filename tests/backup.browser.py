@@ -4,7 +4,10 @@
   read: a file without the notes must never look like a good backup.
 - My days merge against what is stored now: a day another tab added
   after this tab loaded survives an import, an add and a delete here.
-- Two tabs importing the same file at once add each note only once."""
+- Two tabs importing the same file at once add each note only once.
+- A storage write that fails (quota) is reported, not shown as success:
+  the notes already committed are named, and after a reload the page
+  holds exactly what the message said was kept."""
 import functools
 import json
 import os
@@ -75,7 +78,7 @@ def check_days_across_tabs(ctx, url):
       document.getElementById('myday-name').value = 'From B';
       document.getElementById('myday-add').click();
     }""")
-    b.wait_for_function("JSON.parse(localStorage.getItem('nam-my-days')).days.length === 1")
+    b.wait_for_function("(JSON.parse(localStorage.getItem('nam-my-days')) || {days: []}).days.length === 1")
     import_text(a, backup(days=[day("From file", 4, 1)]))
     assert sorted(stored_days(a)) == ["From B", "From file"], stored_days(a)
     # A deletes the imported day while B adds another: B's day stays.
@@ -83,12 +86,12 @@ def check_days_across_tabs(ctx, url):
       document.getElementById('myday-name').value = 'From B again';
       document.getElementById('myday-add').click();
     }""")
-    b.wait_for_function("JSON.parse(localStorage.getItem('nam-my-days')).days.length === 3")
+    b.wait_for_function("(JSON.parse(localStorage.getItem('nam-my-days')) || {days: []}).days.length === 3")
     a.evaluate("""() => {
       const i = myDays.findIndex(d => d.name === 'From file');
       document.getElementById('my-days-list').querySelectorAll('.my-day-del')[i].click();
     }""")
-    a.wait_for_function("!JSON.parse(localStorage.getItem('nam-my-days')).days.some(d => d.name === 'From file')")
+    a.wait_for_function("!(JSON.parse(localStorage.getItem('nam-my-days')) || {days: []}).days.some(d => d.name === 'From file')")
     assert sorted(stored_days(a)) == ["From B", "From B again"], stored_days(a)
     a.close()
     b.close()
@@ -124,6 +127,29 @@ def check_parallel_import(ctx, url):
     print("parallel import adds each note once ok")
 
 
+def check_storage_quota(ctx, url):
+    page = open_page(ctx, url)
+    page.evaluate("setLang('en')")
+    # From here every localStorage write throws, as when the quota is full.
+    page.evaluate("""() => {
+      Storage.prototype.setItem = function () {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    }""")
+    note = {"type": "memo", "text": "kept in IndexedDB", "date": None, "createdAt": 1700000000000}
+    status = import_text(page, backup(notes=[note], days=[day("Lost day")]))
+    assert status.startswith("Imported 1 note, but"), status
+    assert "not saved" in status, status
+    assert page.evaluate("document.getElementById('backup-status').classList.contains('error')")
+    page.reload(wait_until="domcontentloaded")  # the real setItem is back
+    page.wait_for_function(READY)
+    assert stored_days(page) == [], stored_days(page)
+    texts = page.evaluate("notesReadAll().then(n => n.map(x => x.text))")
+    assert texts == ["kept in IndexedDB"], texts
+    page.close()
+    print("storage quota failure is reported ok")
+
+
 def main():
     handler = functools.partial(QuietHandler, directory=str(ROOT))
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -135,7 +161,8 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
             try:
-                for check in (check_export_read_failure, check_days_across_tabs, check_parallel_import):
+                for check in (check_export_read_failure, check_days_across_tabs, check_parallel_import,
+                              check_storage_quota):
                     ctx = browser.new_context(accept_downloads=True)  # fresh storage per check
                     try:
                         check(ctx, url)

@@ -957,23 +957,25 @@ function loadMyDays() {
       }));
   } catch (e) { return []; }
 }
+/* true when the list reached storage; false when it lives in memory only. */
 function saveMyDays() {
   try {
-    appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
-  } catch (e) { /* storage unavailable: days live in memory only */ }
+    return appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
+  } catch (e) { return false; /* storage unavailable: days live in memory only */ }
 }
 /* Every change to the days rereads the stored list under the shared lock
    and writes it back in the same step, so another tab's addition made
    since this tab loaded is kept instead of overwritten. With storage
-   unavailable the reread finds nothing and the in-memory list stands. */
+   unavailable the reread finds nothing and the in-memory list stands.
+   Resolves to { value: change's result, saved: whether it was stored }. */
 function updateMyDays(change) {
   return NAM_DEDUP.runShared(sharedLocks, () => {
     if (appStorage.getItem(LS_MYDAYS) !== null) myDays = loadMyDays();
-    const result = change(myDays);
-    saveMyDays();
+    const value = change(myDays);
+    const saved = saveMyDays();
     renderMyDaysList();
     applySpecialDay();
-    return result;
+    return { value, saved };
   });
 }
 const sameMyDay = (a, b) => a.name === b.name && a.cal === b.cal && a.month === b.month && a.day === b.day;
@@ -3590,11 +3592,16 @@ async function importBackup(file) {
     addedNotes = await notesImport(data.notes);
     if (addedNotes === null) { backupStatus(B().errStore, true); return; }
   }
-  const addedDays = await updateMyDays((days) => {
-    const fresh = NAM_BACKUP.newDays(days, data.myDays);
-    days.push(...fresh);
+  // Days next. A write that falls back to memory (storage full or gone)
+  // would vanish on reload, so it is reported, and the preferences, which
+  // could not be kept either, are left alone.
+  const days = await updateMyDays((list) => {
+    const fresh = NAM_BACKUP.newDays(list, data.myDays);
+    list.push(...fresh);
     return fresh.length;
   });
+  if (!days.saved) { backupStatus(B().errDaysStore(addedNotes), true); return; }
+  const addedDays = days.value;
   const p = data.prefs;
   if (p.theme) setTheme(p.theme);
   if (p.clockStyle) setClockStyle(p.clockStyle);
@@ -3608,6 +3615,7 @@ async function importBackup(file) {
   if (p.lang) setLang(p.lang);
   applySpecialDay();
   // Written last, in the language just restored.
+  if (!appStorage.durable()) { backupStatus(B().errPrefsStore(addedNotes, addedDays), true); return; }
   backupStatus(B().imported(addedNotes, addedDays));
 }
 let backupOpener = null;
