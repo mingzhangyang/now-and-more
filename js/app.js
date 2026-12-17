@@ -3,6 +3,8 @@
 "use strict";
 
 const appStorage = NAM_DEDUP.safeStorage(() => window.localStorage);
+/* Running as the Chrome extension's new-tab page (dist/extension). */
+const IS_EXTENSION = location.protocol === "chrome-extension:";
 
 /* ================= Config ================= */
 /* The Worker serves a language-specific candidate list. The cache and
@@ -955,11 +957,28 @@ function loadMyDays() {
       }));
   } catch (e) { return []; }
 }
+/* true when the list reached storage; false when it lives in memory only. */
 function saveMyDays() {
   try {
-    appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
-  } catch (e) { /* storage unavailable: days live in memory only */ }
+    return appStorage.setItem(LS_MYDAYS, JSON.stringify({ v: 1, days: myDays }));
+  } catch (e) { return false; /* storage unavailable: days live in memory only */ }
 }
+/* Every change to the days rereads the stored list under the shared lock
+   and writes it back in the same step, so another tab's addition made
+   since this tab loaded is kept instead of overwritten. With storage
+   unavailable the reread finds nothing and the in-memory list stands.
+   Resolves to { value: change's result, saved: whether it was stored }. */
+function updateMyDays(change) {
+  return NAM_DEDUP.runShared(sharedLocks, () => {
+    if (appStorage.getItem(LS_MYDAYS) !== null) myDays = loadMyDays();
+    const value = change(myDays);
+    const saved = saveMyDays();
+    renderMyDaysList();
+    applySpecialDay();
+    return { value, saved };
+  });
+}
+const sameMyDay = (a, b) => a.name === b.name && a.cal === b.cal && a.month === b.month && a.day === b.day;
 /* App boundary: stored user preferences and the existing calendar feed
    the pure special-day scheduler. */
 function computeSpecialDay(date) {
@@ -1118,14 +1137,9 @@ function buildMyDaysForm() {
       effect: $("myday-effect").value || "dress",
     };
     // Exact duplicates (same name + calendar + month/day) are dropped.
-    const dup = myDays.some((d) => d.name === entry.name && d.cal === entry.cal &&
-      d.month === entry.month && d.day === entry.day);
-    if (!dup) {
-      myDays.push(entry);
-      saveMyDays();
-      renderMyDaysList();
-      applySpecialDay();
-    }
+    updateMyDays((days) => {
+      if (!days.some((d) => sameMyDay(d, entry))) days.push(entry);
+    });
     $("myday-name").value = "";
   });
   $("my-days-list").addEventListener("click", (e) => {
@@ -1133,10 +1147,12 @@ function buildMyDaysForm() {
     if (!btn) return;
     const idx = parseInt(btn.dataset.idx, 10);
     if (Number.isNaN(idx) || idx < 0 || idx >= myDays.length) return;
-    myDays.splice(idx, 1);
-    saveMyDays();
-    renderMyDaysList();
-    applySpecialDay();
+    // Delete by identity: the stored list may have changed since render.
+    const gone = myDays[idx];
+    updateMyDays((days) => {
+      const at = days.findIndex((d) => sameMyDay(d, gone));
+      if (at >= 0) days.splice(at, 1);
+    });
   });
   $("mydays-open").addEventListener("click", () => openMyDaysModal($("mydays-open")));
   $("mydays-close").addEventListener("click", closeMyDaysModal);
@@ -3123,12 +3139,16 @@ function retainModalFocus(e) {
   if (activeModal && !activeModal.contains(e.target)) focusInsideModal();
 }
 
-function drawCard() {
+/* `immediate === true` only for the opening draw: the card starts hidden
+   (class "leaving" in index.html), so there is nothing to fade out and no
+   reason to wait the 180 ms the leave transition needs. Listeners pass an
+   Event here, which is not `true`. */
+function drawCard(immediate) {
   if (!drawsReady || drawGate.pending || activeModal || imageModalSel) return false;
   const epoch = modalEpoch;
   const card = $("card");
   card.classList.add("leaving");
-  return drawGate.request(() => {
+  return (immediate === true ? drawGate.run : drawGate.request)(() => {
     const finish = () => card.classList.remove("leaving");
     if (activeModal || epoch !== modalEpoch) { finish(); return; }
     if (gossipEndpoint()) refreshGossip();
@@ -3292,11 +3312,6 @@ function tick() {
 
   // second-layer randomness
   $("second-random").textContent = `# ${randInt(1000000).toLocaleString("en-US")}`;
-  const glow = $("glow");
-  const gx = Math.round(Math.random() * 60 - 20);
-  const gy = Math.round(Math.random() * 40 - 15);
-  glow.style.transform = `translate(${gx}vw, ${gy}vh)`;
-  glow.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
 
   // auto-rotate every 60 seconds
   if (Date.now() - lastDrawAt >= 60000) drawCard();
@@ -3341,7 +3356,7 @@ function applyStaticStrings() {
   $("capture-download").textContent = s.captureDownload;
   $("capture-share").textContent = s.captureShare;
   $("capture-close-btn").textContent = s.captureClose;
-  $("hint").textContent = s.hint;
+  $("hint").textContent = IS_EXTENSION ? s.hintNewTab : s.hint;
   $("settings-btn").setAttribute("aria-label", s.settings);
   $("settings-panel").setAttribute("aria-label", s.settings);
   $("lang-label").textContent = s.languageLabel;
@@ -3361,6 +3376,13 @@ function applyStaticStrings() {
   $("fx-off").textContent = s.effectsOff;
   $("fx-on").classList.toggle("active", specialEffects.enabled());
   $("fx-off").classList.toggle("active", !specialEffects.enabled());
+  $("backup-label").textContent = s.backup.label;
+  $("backup-title").textContent = s.backup.label;
+  $("backup-close").textContent = s.captureClose;
+  $("backup-export").textContent = s.backup.export;
+  $("backup-import").textContent = s.backup.import;
+  $("backup-note").textContent = s.backup.note;
+  backupStatus(""); // a line in the old language would linger otherwise
   $("mydays-label").textContent = s.myDays.label;
   $("mydays-title").textContent = s.myDays.label;
   $("mydays-empty").textContent = s.myDays.empty;
@@ -3480,6 +3502,153 @@ function setClockStyle(st) {
   lastSecond = -1;
   tick();
 }
+
+/* ================= Backup: export / import ================= */
+/* One JSON file with the notes, "my days" and preferences (format and
+   validation in js/backup.js). Import merges: nothing here is removed or
+   overwritten except the preferences, which take the file's values. */
+function notesReadAll() {
+  return notesOpenDb().then(db => {
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const rq = db.transaction("notes", "readonly").objectStore("notes").getAll();
+        rq.onsuccess = () => resolve((rq.result || []).filter(validNote)
+          .sort((a, b) => (a.createdAt - b.createdAt) || (a.id - b.id)));
+        rq.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  });
+}
+/* Read, deduplicate and insert inside one readwrite transaction, under
+   the shared lock: two tabs importing the same file cannot both see an
+   empty store and both add it. Either every new note lands or none.
+   Resolves to the number committed, or null on failure. */
+async function notesImport(incoming) {
+  const db = await notesOpenDb();
+  if (!db) return null;
+  return NAM_DEDUP.runShared(sharedLocks, () => new Promise(resolve => {
+    let added = 0;
+    try {
+      const tx = db.transaction("notes", "readwrite");
+      const store = tx.objectStore("notes");
+      const rq = store.getAll();
+      rq.onsuccess = () => {
+        const fresh = NAM_BACKUP.newNotes((rq.result || []).filter(validNote), incoming);
+        for (const e of fresh) store.add(e);
+        added = fresh.length;
+      };
+      tx.oncomplete = () => { if (added) signalNotesChanged(); resolve(added); };
+      tx.onabort = () => resolve(null);
+      tx.onerror = () => {};
+    } catch (e) { resolve(null); }
+  }));
+}
+function backupStatus(text, isError) {
+  const el = $("backup-status");
+  el.textContent = text;
+  el.classList.toggle("error", !!isError);
+}
+async function exportBackup() {
+  // A failed read must never become a file without the notes: the person
+  // may be about to reinstall. An empty library reads as [] and exports.
+  const notes = await notesReadAll();
+  if (!notes) { backupStatus(t().backup.errExportRead, true); return; }
+  const data = NAM_BACKUP.build({
+    prefs: { lang, theme, clockStyle, sign: userSign, effects: specialEffects.enabled() },
+    // The stored list, which may hold another tab's latest additions.
+    myDays: appStorage.getItem(LS_MYDAYS) !== null ? loadMyDays() : myDays,
+    notes,
+  });
+  let text;
+  try { text = NAM_BACKUP.serialize(data); }
+  catch (e) { backupStatus(t().backup.errExportSize, true); return; }
+  const blob = new Blob([text], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = NAM_BACKUP.fileName();
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  backupStatus(t().backup.exported(data.notes.length, data.myDays.length));
+}
+async function importBackup(file) {
+  const B = () => t().backup;
+  let text;
+  try { text = await file.text(); }
+  catch (e) { backupStatus(B().errRead, true); return; }
+  let data;
+  try {
+    data = NAM_BACKUP.parse(text, { styles: CLOCK_STYLES, signs: SIGNS.map(sg => sg.key) });
+  } catch (e) {
+    backupStatus(e.code === "size" ? B().errSize : B().errFile, true);
+    return;
+  }
+  // Notes first: if the browser cannot store them, change nothing at all.
+  let addedNotes = 0;
+  if (data.notes.length) {
+    addedNotes = await notesImport(data.notes);
+    if (addedNotes === null) { backupStatus(B().errStore, true); return; }
+  }
+  // Days next. A write that falls back to memory (storage full or gone)
+  // would vanish on reload, so it is reported, and the preferences, which
+  // could not be kept either, are left alone.
+  const days = await updateMyDays((list) => {
+    const fresh = NAM_BACKUP.newDays(list, data.myDays);
+    list.push(...fresh);
+    return fresh.length;
+  });
+  if (!days.saved) { backupStatus(B().errDaysStore(addedNotes), true); return; }
+  const addedDays = days.value;
+  const p = data.prefs;
+  if (p.theme) setTheme(p.theme);
+  if (p.clockStyle) setClockStyle(p.clockStyle);
+  if (typeof p.effects === "boolean") specialEffects.setEnabled(p.effects);
+  if (typeof p.sign === "string") {
+    userSign = p.sign;
+    if (userSign) appStorage.setItem(LS_SIGN, userSign);
+    else appStorage.removeItem(LS_SIGN);
+    if (signSelectEl) signSelectEl.value = userSign;
+  }
+  if (p.lang) setLang(p.lang);
+  applySpecialDay();
+  // Written last, in the language just restored.
+  if (!appStorage.durable()) { backupStatus(B().errPrefsStore(addedNotes, addedDays), true); return; }
+  backupStatus(B().imported(addedNotes, addedDays));
+}
+let backupOpener = null;
+function openBackupModal(opener) {
+  if (ambientOn || activeModal) return;
+  setSettingsOpen(false);
+  backupOpener = opener || null;
+  backupStatus("");
+  showModal("backup-overlay");
+  $("backup-export").focus();
+}
+function closeBackupModal() {
+  if ($("backup-overlay").hidden) return;
+  hideModal("backup-overlay");
+  if (backupOpener && backupOpener.isConnected && !settingsPanel.hidden) backupOpener.focus({ preventScroll: true });
+  else settingsBtn.focus({ preventScroll: true });
+  backupOpener = null;
+}
+$("backup-open").addEventListener("click", () => openBackupModal($("backup-open")));
+$("backup-close").addEventListener("click", closeBackupModal);
+$("backup-overlay").addEventListener("click", (e) => {
+  if (e.target === $("backup-overlay")) closeBackupModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("backup-overlay").hidden) closeBackupModal();
+});
+$("backup-export").addEventListener("click", () => { exportBackup(); });
+$("backup-import").addEventListener("click", () => $("backup-file").click());
+$("backup-file").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = ""; // the same file can be chosen again
+  if (file) importBackup(file);
+});
 
 /* ================= Events & init ================= */
 $("draw-btn").addEventListener("click", drawCard);
@@ -3988,7 +4157,7 @@ function renderKeepsakeCanvas(snap, pal) {
   const ctx = cv.getContext("2d");
   const cx = KEEP_W / 2;
 
-  // paper + a whisper of the drifting glow, frozen in one corner
+  // paper + a whisper of the seasonal glow in one corner
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, KEEP_W, KEEP_H);
   const glow = ctx.createRadialGradient(KEEP_W * 0.86, 110, 0, KEEP_W * 0.86, 110, 720);
@@ -4618,11 +4787,16 @@ function initialDraw() {
   if (initialDrawDone) return;
   initialDrawDone = true;
   drawsReady = true;
-  drawCard();
+  drawCard(true);
 }
 window.addEventListener("storage", e => {
   if (e.key === NAM_DEDUP.KEY || e.key === NAM_DEDUP.HISTORY_KEY || e.key === null) deckState.sync();
   if (e.key === NOTES_REVISION_KEY || e.key === null) notesLoadAll();
+  if (e.key === LS_MYDAYS || e.key === null) {
+    myDays = loadMyDays();
+    renderMyDaysList();
+    applySpecialDay();
+  }
 });
 window.addEventListener("focus", () => { deckState.sync(); notesLoadAll(); });
 document.addEventListener("visibilitychange", () => {

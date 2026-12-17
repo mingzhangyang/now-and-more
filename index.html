@@ -35,16 +35,15 @@
     } catch (e) { /* storage unavailable: fall back to system preference */ }
   })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=79">
+<link rel="stylesheet" href="css/style.css?v=80">
 <!-- The serif Latin slice carries the clock's digits: fetch it early so
      the first frames are not drawn in a fallback face whose narrower
      "1" leaves gaps in the fixed digit cells. -->
 <link rel="preload" href="assets/fonts/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=79">
-<link rel="stylesheet" href="css/pwa-update.css?v=79">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=80">
+<link rel="stylesheet" href="css/pwa-update.css?v=80">
 </head>
 <body data-clock-style="paper">
-<div id="glow" aria-hidden="true"></div>
 <div id="moon-glow" aria-hidden="true"></div>
 <div id="event-glow" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -101,6 +100,9 @@
       </div>
       <div class="setting-row">
         <a id="notes-link" class="panel-page-link" href="library.html"><span id="notes-label">我的库</span><span class="panel-page-arrow" aria-hidden="true">›</span></a>
+      </div>
+      <div class="setting-row">
+        <button id="backup-open" type="button" class="panel-page-link panel-page-btn"><span id="backup-label">备份</span><span class="panel-page-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="panel-footer">
         <a id="privacy-link" href="privacy.html">隐私政策</a>
@@ -160,7 +162,7 @@
   <div class="progress-track" aria-hidden="true"><div id="minute-progress"></div></div>
 
   <!-- Random stage card -->
-  <section id="card" class="card" tabindex="0" role="button" aria-live="polite">
+  <section id="card" class="card leaving" tabindex="0" role="button" aria-live="polite">
     <div class="card-head">
       <span id="card-category" class="card-category"></span>
       <span id="card-meta" class="card-meta"></span>
@@ -244,6 +246,23 @@
   </div>
 </div>
 
+<!-- Backup: export / import (opened from the settings panel) -->
+<div id="backup-overlay" class="capture-overlay" hidden>
+  <div class="capture-dialog backup-dialog" role="dialog" aria-modal="true" aria-labelledby="backup-title" aria-describedby="backup-note">
+    <div id="backup-title" class="capture-title">备份</div>
+    <p id="backup-note" class="backup-note">数据只存在这个浏览器里，换设备或重装前请先导出。</p>
+    <div class="backup-actions">
+      <button id="backup-export" type="button" class="ambient-btn">导出</button>
+      <button id="backup-import" type="button" class="ambient-btn">导入</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+    <div class="capture-actions">
+      <button id="backup-close" type="button" class="capture-action">关闭</button>
+    </div>
+  </div>
+</div>
+
 <!-- Full-text reading modal: the complete passage behind a classics
      card's excerpt. Pure reading — opening it touches no draw state. -->
 <div id="full-overlay" class="capture-overlay full-overlay" hidden>
@@ -285,22 +304,23 @@
   </div>
 </div>
 
-<script src="js/data.js?v=79"></script>
-<script src="js/dedup.js?v=79"></script>
-<script src="gossip-service/news-id.js?v=79"></script>
-<script src="js/gossip.js?v=79"></script>
-<script src="js/sky-engine-adapter.js?v=79"></script>
-<script src="js/horoscope-advice.js?v=79"></script>
-<script src="js/astro.js?v=79"></script>
-<script src="js/almanac-rules.js?v=79"></script>
-<script src="js/lunar.js?v=79"></script>
-<script src="js/globe.js?v=79"></script>
+<script src="js/data.js?v=80"></script>
+<script src="js/dedup.js?v=80"></script>
+<script src="gossip-service/news-id.js?v=80"></script>
+<script src="js/gossip.js?v=80"></script>
+<script src="js/sky-engine-adapter.js?v=80"></script>
+<script src="js/horoscope-advice.js?v=80"></script>
+<script src="js/astro.js?v=80"></script>
+<script src="js/almanac-rules.js?v=80"></script>
+<script src="js/lunar.js?v=80"></script>
+<script src="js/globe.js?v=80"></script>
 <script src="vendor/astronomy-engine/2.1.19/astronomy.browser.min.js"></script>
-<script src="js/ephemeris.js?v=79"></script>
-<script src="js/celestial-events.js?v=79"></script>
-<script src="js/special-days.js?v=79"></script>
-<script src="js/special-effects.js?v=79"></script>
-<script src="js/app.js?v=79"></script>
-<script src="js/pwa-update.js?v=79"></script>
+<script src="js/ephemeris.js?v=80"></script>
+<script src="js/celestial-events.js?v=80"></script>
+<script src="js/special-days.js?v=80"></script>
+<script src="js/special-effects.js?v=80"></script>
+<script src="js/backup.js?v=80"></script>
+<script src="js/app.js?v=80"></script>
+<script src="js/pwa-update.js?v=80"></script>
 </body>
 </html>

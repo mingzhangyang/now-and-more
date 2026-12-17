@@ -103,10 +103,13 @@ body[data-special="green"]   { --accent: #3e7d46; --glow-color: rgba(92, 162, 92
 body[data-special="amber"]   { --accent: #b06f1e; --glow-color: rgba(212, 142, 52, 0.18); }
 body[data-special="warm"]    { --accent: #ba4a44; --glow-color: rgba(221, 112, 92, 0.18); }
 
+/* Dark theme: a pale, desaturated cool glow over the warm near-black
+   paper mixes to neutral grey and reads as a white haze, so the winter
+   glow is a saturated blue that keeps its hue after blending. */
 :root[data-theme="dark"] body[data-season="spring"] { --glow-color: rgba(132, 192, 112, 0.10); }
 :root[data-theme="dark"] body[data-season="summer"] { --glow-color: rgba(242, 162, 82, 0.10); }
 :root[data-theme="dark"] body[data-season="autumn"] { --glow-color: rgba(222, 172, 82, 0.11); }
-:root[data-theme="dark"] body[data-season="winter"] { --glow-color: rgba(132, 162, 212, 0.10); }
+:root[data-theme="dark"] body[data-season="winter"] { --glow-color: rgba(70, 120, 220, 0.12); }
 :root[data-theme="dark"] body[data-special="redgold"] { --accent: #f2804d; --glow-color: rgba(238, 150, 60, 0.18); }
 :root[data-theme="dark"] body[data-special="moon"]    { --accent: #e3ac4e; --glow-color: rgba(238, 190, 90, 0.20); }
 :root[data-theme="dark"] body[data-special="green"]   { --accent: #6fae62; --glow-color: rgba(112, 182, 112, 0.14); }
@@ -117,7 +120,7 @@ body[data-special="warm"]    { --accent: #ba4a44; --glow-color: rgba(221, 112, 9
   :root:not([data-theme="light"]) body[data-season="spring"] { --glow-color: rgba(132, 192, 112, 0.10); }
   :root:not([data-theme="light"]) body[data-season="summer"] { --glow-color: rgba(242, 162, 82, 0.10); }
   :root:not([data-theme="light"]) body[data-season="autumn"] { --glow-color: rgba(222, 172, 82, 0.11); }
-  :root:not([data-theme="light"]) body[data-season="winter"] { --glow-color: rgba(132, 162, 212, 0.10); }
+  :root:not([data-theme="light"]) body[data-season="winter"] { --glow-color: rgba(70, 120, 220, 0.12); }
   :root:not([data-theme="light"]) body[data-special="redgold"] { --accent: #f2804d; --glow-color: rgba(238, 150, 60, 0.18); }
   :root:not([data-theme="light"]) body[data-special="moon"]    { --accent: #e3ac4e; --glow-color: rgba(238, 190, 90, 0.20); }
   :root:not([data-theme="light"]) body[data-special="green"]   { --accent: #6fae62; --glow-color: rgba(112, 182, 112, 0.14); }
@@ -149,20 +152,6 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   position: relative;
-}
-
-/* drifting glow — second-layer randomness */
-#glow {
-  position: fixed;
-  width: 55vmax;
-  height: 55vmax;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow-color) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-  transition: transform 1.4s ease, opacity 1.4s ease;
-  top: -15vmax;
-  left: -15vmax;
 }
 
 /* Special-day dressing: a soft moon disc behind the clock area, only on
@@ -235,20 +224,8 @@ body[data-event="frost"] #event-glow {
 @media (prefers-reduced-motion: reduce) {
   #event-glow { transition: none; }
 }
-/* Eased fall-off (a mid stop at half strength) so the edge does not
-   band into visible rings. Behind @supports: the value holds var(), so
-   an engine without color-mix() would otherwise drop the whole
-   background at computed-value time instead of keeping the plain
-   gradient above (Safari < 16.2). */
-@supports (background: color-mix(in srgb, red 50%, transparent)) {
-  #glow {
-    background: radial-gradient(circle, var(--glow-color) 0%,
-      color-mix(in srgb, var(--glow-color) 50%, transparent) 32%, transparent 68%);
-  }
-}
-
 /* Full-screen micro-animation layer (meteors / snow / petals / leaves):
-   above the glow, below the stage, never interactive. */
+   above the event glow, below the stage, never interactive. */
 #fx-canvas {
   position: fixed;
   inset: 0;
@@ -1425,6 +1402,13 @@ button.panel-page-link {
 }
 .ambient-btn:hover, .ambient-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
 
+/* ---------- Backup (modal) ---------- */
+.backup-actions { display: flex; gap: 10px; justify-content: center; }
+.backup-note,
+.backup-status { margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--ink-soft); text-align: center; }
+.backup-status:empty { display: none; }
+.backup-status.error { color: var(--accent); }
+
 /* In ambient the page is furniture: chrome goes away, the stage centers,
    the clock grows a little, and only the glow and the card remain. */
 body.ambient .topbar,
@@ -1845,7 +1829,6 @@ html.modal-open body {
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  #glow { transition: none; }
   .card { transition: none; }
   .flip-card.tick { animation: none; }
   .ambient-hint { transition: none; }

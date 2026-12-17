@@ -215,10 +215,14 @@ test("no-op redraw and reconciliation avoid writes; storage denial keeps page-lo
   const a=D.createDeckState(denied,()=>0.999);
   assert.equal(draw(a,"p",["a","b"]),"b");
   assert.equal(draw(a,"p",["a","b"]),"a");
+  assert.equal(denied.setItem("k","v"),false,"no storage: memory only");
+  assert.equal(denied.durable(),false);
   const backend=store(), wrapper=D.safeStorage(()=>backend);
-  wrapper.setItem("setting","en");
+  assert.equal(wrapper.setItem("setting","en"),true,"a stored write reports true");
+  assert.equal(wrapper.durable(),true);
   backend.setItem=()=>{throw Error("quota");};
-  wrapper.setItem("setting","zh");
+  assert.equal(wrapper.setItem("setting","zh"),false,"a throwing write reports false");
+  assert.equal(wrapper.durable(),false);
   assert.equal(wrapper.getItem("setting"),"zh");
   wrapper.removeItem("setting");
   assert.equal(wrapper.getItem("setting"),null);

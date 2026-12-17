@@ -133,15 +133,27 @@ const NAM_DEDUP = (() => {
         }
         return memory.get(key) ?? null;
       },
+      /* true only when the value reached the real storage and will
+         survive a reload; false means it lives in this page's memory only
+         (no storage, or a write threw, e.g. QuotaExceededError). */
       setItem(key, value) {
         value = String(value);
         memory.set(key, value);
-        if (backend) { try { backend.setItem(key, value); } catch { backend = null; } }
+        if (backend) {
+          try { backend.setItem(key, value); return true; } catch { backend = null; }
+        }
+        return false;
       },
       removeItem(key) {
         memory.delete(key);
-        if (backend) { try { backend.removeItem(key); } catch { backend = null; } }
+        if (backend) {
+          try { backend.removeItem(key); return true; } catch { backend = null; }
+        }
+        return false;
       },
+      /* false once any write has fallen back to memory: from then on
+         nothing written here is kept across a reload. */
+      durable() { return !!backend; },
     };
   }
 
