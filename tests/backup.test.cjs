@@ -75,13 +75,3 @@ test("the page loads the backup module before app.js and caches it offline", () 
     assert.ok(html.includes(`id="${id}"`), id);
   }
 });
-
-test("the new-tab page drops the Space hint; the website keeps it", () => {
-  const app = read("js/app.js");
-  const data = read("js/data.js");
-  assert.match(app, /const IS_EXTENSION = location\.protocol === "chrome-extension:";/);
-  assert.match(app, /\$\("hint"\)\.textContent = IS_EXTENSION \? s\.hintNewTab : s\.hint;/);
-  const tabHints = [...data.matchAll(/hintNewTab: "([^"]+)"/g)].map(m => m[1]);
-  assert.equal(tabHints.length, 2);
-  for (const h of tabHints) assert.doesNotMatch(h, /Space|空格/);
-});

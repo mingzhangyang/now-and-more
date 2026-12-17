@@ -3125,12 +3125,16 @@ function retainModalFocus(e) {
   if (activeModal && !activeModal.contains(e.target)) focusInsideModal();
 }
 
-function drawCard() {
+/* `immediate === true` only for the opening draw: the card starts hidden
+   (class "leaving" in index.html), so there is nothing to fade out and no
+   reason to wait the 180 ms the leave transition needs. Listeners pass an
+   Event here, which is not `true`. */
+function drawCard(immediate) {
   if (!drawsReady || drawGate.pending || activeModal || imageModalSel) return false;
   const epoch = modalEpoch;
   const card = $("card");
   card.classList.add("leaving");
-  return drawGate.request(() => {
+  return (immediate === true ? drawGate.run : drawGate.request)(() => {
     const finish = () => card.classList.remove("leaving");
     if (activeModal || epoch !== modalEpoch) { finish(); return; }
     if (gossipEndpoint()) refreshGossip();
@@ -4725,7 +4729,7 @@ function initialDraw() {
   if (initialDrawDone) return;
   initialDrawDone = true;
   drawsReady = true;
-  drawCard();
+  drawCard(true);
 }
 window.addEventListener("storage", e => {
   if (e.key === NAM_DEDUP.KEY || e.key === NAM_DEDUP.HISTORY_KEY || e.key === null) deckState.sync();

@@ -117,7 +117,7 @@ function harness() {
     "\nconst { moonPhase, chooseSkyForm } = ephemeris;\n" +
     section("let skyVisualGen", "/* ================= End night sky") +
     section("function postcardDayKey(", "/* The meta line") +
-    section("let activeModal = null;", "function drawCard()") +
+    section("let activeModal = null;", "function drawCard(") +
     section("/* ================= Picture cards: envelope & modal", '$("note-save").addEventListener') +
     section("function esc(str)", "/* Dated note first") + `
     return {
