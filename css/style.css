@@ -1402,10 +1402,10 @@ button.panel-page-link {
 }
 .ambient-btn:hover, .ambient-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
 
-/* ---------- Backup (settings panel) ---------- */
-.backup-actions { display: flex; gap: 8px; }
+/* ---------- Backup (modal) ---------- */
+.backup-actions { display: flex; gap: 10px; justify-content: center; }
 .backup-note,
-.backup-status { margin: 0; font-family: var(--sans); font-size: 12px; line-height: 1.55; color: var(--ink-soft); }
+.backup-status { margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--ink-soft); text-align: center; }
 .backup-status:empty { display: none; }
 .backup-status.error { color: var(--accent); }
 

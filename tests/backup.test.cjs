@@ -71,7 +71,7 @@ test("the page loads the backup module before app.js and caches it offline", () 
   const at = (s) => html.indexOf(s);
   assert.ok(at('src="js/backup.js?v=') > 0 && at('src="js/backup.js?v=') < at('src="js/app.js?v='));
   assert.match(read("sw.js"), /"\/js\/backup\.js\?v=\d+"/);
-  for (const id of ["backup-export", "backup-import", "backup-file", "backup-status", "backup-label", "backup-note"]) {
+  for (const id of ["backup-open", "backup-overlay", "backup-close", "backup-export", "backup-import", "backup-file", "backup-status", "backup-label", "backup-note"]) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
 });

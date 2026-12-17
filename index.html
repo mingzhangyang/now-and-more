@@ -102,14 +102,7 @@
         <a id="notes-link" class="panel-page-link" href="library.html"><span id="notes-label">我的库</span><span class="panel-page-arrow" aria-hidden="true">›</span></a>
       </div>
       <div class="setting-row">
-        <span id="backup-label" class="setting-label">备份</span>
-        <div class="backup-actions">
-          <button id="backup-export" type="button" class="ambient-btn">导出</button>
-          <button id="backup-import" type="button" class="ambient-btn">导入</button>
-          <input id="backup-file" type="file" accept=".json,application/json" hidden>
-        </div>
-        <p id="backup-note" class="backup-note">数据只存在这个浏览器里，换设备或重装前请先导出。</p>
-        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+        <button id="backup-open" type="button" class="panel-page-link panel-page-btn"><span id="backup-label">备份</span><span class="panel-page-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="panel-footer">
         <a id="privacy-link" href="privacy.html">隐私政策</a>
@@ -249,6 +242,23 @@
     </div>
     <div class="capture-actions">
       <button id="mydays-close" type="button" class="capture-action">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup: export / import (opened from the settings panel) -->
+<div id="backup-overlay" class="capture-overlay" hidden>
+  <div class="capture-dialog backup-dialog" role="dialog" aria-modal="true" aria-labelledby="backup-title" aria-describedby="backup-note">
+    <div id="backup-title" class="capture-title">备份</div>
+    <p id="backup-note" class="backup-note">数据只存在这个浏览器里，换设备或重装前请先导出。</p>
+    <div class="backup-actions">
+      <button id="backup-export" type="button" class="ambient-btn">导出</button>
+      <button id="backup-import" type="button" class="ambient-btn">导入</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+    <div class="capture-actions">
+      <button id="backup-close" type="button" class="capture-action">关闭</button>
     </div>
   </div>
 </div>

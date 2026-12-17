@@ -3363,6 +3363,8 @@ function applyStaticStrings() {
   $("fx-on").classList.toggle("active", specialEffects.enabled());
   $("fx-off").classList.toggle("active", !specialEffects.enabled());
   $("backup-label").textContent = s.backup.label;
+  $("backup-title").textContent = s.backup.label;
+  $("backup-close").textContent = s.captureClose;
   $("backup-export").textContent = s.backup.export;
   $("backup-import").textContent = s.backup.import;
   $("backup-note").textContent = s.backup.note;
@@ -3584,6 +3586,30 @@ async function importBackup(file) {
   // Written last, in the language just restored.
   backupStatus(B().imported(addedNotes.length, addedDays.length));
 }
+let backupOpener = null;
+function openBackupModal(opener) {
+  if (ambientOn || activeModal) return;
+  setSettingsOpen(false);
+  backupOpener = opener || null;
+  backupStatus("");
+  showModal("backup-overlay");
+  $("backup-export").focus();
+}
+function closeBackupModal() {
+  if ($("backup-overlay").hidden) return;
+  hideModal("backup-overlay");
+  if (backupOpener && backupOpener.isConnected && !settingsPanel.hidden) backupOpener.focus({ preventScroll: true });
+  else settingsBtn.focus({ preventScroll: true });
+  backupOpener = null;
+}
+$("backup-open").addEventListener("click", () => openBackupModal($("backup-open")));
+$("backup-close").addEventListener("click", closeBackupModal);
+$("backup-overlay").addEventListener("click", (e) => {
+  if (e.target === $("backup-overlay")) closeBackupModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("backup-overlay").hidden) closeBackupModal();
+});
 $("backup-export").addEventListener("click", () => { exportBackup(); });
 $("backup-import").addEventListener("click", () => $("backup-file").click());
 $("backup-file").addEventListener("change", (e) => {
