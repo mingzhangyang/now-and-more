@@ -101,6 +101,16 @@
       <div class="setting-row">
         <a id="notes-link" class="panel-page-link" href="library.html"><span id="notes-label">我的库</span><span class="panel-page-arrow" aria-hidden="true">›</span></a>
       </div>
+      <div class="setting-row">
+        <span id="backup-label" class="setting-label">备份</span>
+        <div class="backup-actions">
+          <button id="backup-export" type="button" class="ambient-btn">导出</button>
+          <button id="backup-import" type="button" class="ambient-btn">导入</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="backup-note" class="backup-note">数据只存在这个浏览器里，换设备或重装前请先导出。</p>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+      </div>
       <div class="panel-footer">
         <a id="privacy-link" href="privacy.html">隐私政策</a>
         <span class="panel-footer-sep" aria-hidden="true">·</span>
@@ -299,6 +309,7 @@
 <script src="js/celestial-events.js?v=80"></script>
 <script src="js/special-days.js?v=80"></script>
 <script src="js/special-effects.js?v=80"></script>
+<script src="js/backup.js?v=80"></script>
 <script src="js/app.js?v=80"></script>
 <script src="js/pwa-update.js?v=80"></script>
 </body>

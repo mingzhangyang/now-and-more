@@ -27,6 +27,7 @@ var APP_SHELL = [
   "/js/celestial-events.js?v=80",
   "/js/special-days.js?v=80",
   "/js/special-effects.js?v=80",
+  "/js/backup.js?v=80",
   "/js/app.js?v=80",
   "/vendor/sky-engine/0.3.0/sky-engine.mjs",
   "/vendor/sky-engine/0.3.0/stars.json",

@@ -1402,6 +1402,13 @@ button.panel-page-link {
 }
 .ambient-btn:hover, .ambient-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
 
+/* ---------- Backup (settings panel) ---------- */
+.backup-actions { display: flex; gap: 8px; }
+.backup-note,
+.backup-status { margin: 0; font-family: var(--sans); font-size: 12px; line-height: 1.55; color: var(--ink-soft); }
+.backup-status:empty { display: none; }
+.backup-status.error { color: var(--accent); }
+
 /* In ambient the page is furniture: chrome goes away, the stage centers,
    the clock grows a little, and only the glow and the card remain. */
 body.ambient .topbar,

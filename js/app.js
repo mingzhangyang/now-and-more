@@ -3,6 +3,8 @@
 "use strict";
 
 const appStorage = NAM_DEDUP.safeStorage(() => window.localStorage);
+/* Running as the Chrome extension's new-tab page (dist/extension). */
+const IS_EXTENSION = location.protocol === "chrome-extension:";
 
 /* ================= Config ================= */
 /* The Worker serves a language-specific candidate list. The cache and
@@ -3336,7 +3338,7 @@ function applyStaticStrings() {
   $("capture-download").textContent = s.captureDownload;
   $("capture-share").textContent = s.captureShare;
   $("capture-close-btn").textContent = s.captureClose;
-  $("hint").textContent = s.hint;
+  $("hint").textContent = IS_EXTENSION ? s.hintNewTab : s.hint;
   $("settings-btn").setAttribute("aria-label", s.settings);
   $("settings-panel").setAttribute("aria-label", s.settings);
   $("lang-label").textContent = s.languageLabel;
@@ -3356,6 +3358,11 @@ function applyStaticStrings() {
   $("fx-off").textContent = s.effectsOff;
   $("fx-on").classList.toggle("active", specialEffects.enabled());
   $("fx-off").classList.toggle("active", !specialEffects.enabled());
+  $("backup-label").textContent = s.backup.label;
+  $("backup-export").textContent = s.backup.export;
+  $("backup-import").textContent = s.backup.import;
+  $("backup-note").textContent = s.backup.note;
+  backupStatus(""); // a line in the old language would linger otherwise
   $("mydays-label").textContent = s.myDays.label;
   $("mydays-title").textContent = s.myDays.label;
   $("mydays-empty").textContent = s.myDays.empty;
@@ -3475,6 +3482,111 @@ function setClockStyle(st) {
   lastSecond = -1;
   tick();
 }
+
+/* ================= Backup: export / import ================= */
+/* One JSON file with the notes, "my days" and preferences (format and
+   validation in js/backup.js). Import merges: nothing here is removed or
+   overwritten except the preferences, which take the file's values. */
+function notesReadAll() {
+  return notesOpenDb().then(db => {
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const rq = db.transaction("notes", "readonly").objectStore("notes").getAll();
+        rq.onsuccess = () => resolve((rq.result || []).filter(validNote)
+          .sort((a, b) => (a.createdAt - b.createdAt) || (a.id - b.id)));
+        rq.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  });
+}
+/* All entries in one transaction: either every new note lands or none. */
+async function notesAddMany(entries) {
+  if (!entries.length) return true;
+  const db = await notesOpenDb();
+  if (!db) return false;
+  return NAM_DEDUP.runShared(sharedLocks, () => new Promise(resolve => {
+    try {
+      const tx = db.transaction("notes", "readwrite");
+      const store = tx.objectStore("notes");
+      for (const e of entries) store.add(e);
+      tx.oncomplete = () => { signalNotesChanged(); resolve(true); };
+      tx.onabort = () => resolve(false);
+      tx.onerror = () => {};
+    } catch (e) { resolve(false); }
+  }));
+}
+function backupStatus(text, isError) {
+  const el = $("backup-status");
+  el.textContent = text;
+  el.classList.toggle("error", !!isError);
+}
+async function exportBackup() {
+  const notes = (await notesReadAll()) || [];
+  const data = NAM_BACKUP.build({
+    prefs: { lang, theme, clockStyle, sign: userSign, effects: specialEffects.enabled() },
+    myDays,
+    notes,
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = NAM_BACKUP.fileName();
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  backupStatus(t().backup.exported(data.notes.length, data.myDays.length));
+}
+async function importBackup(file) {
+  const B = () => t().backup;
+  let text;
+  try { text = await file.text(); }
+  catch (e) { backupStatus(B().errRead, true); return; }
+  let data;
+  try {
+    data = NAM_BACKUP.parse(text, { styles: CLOCK_STYLES, signs: SIGNS.map(sg => sg.key) });
+  } catch (e) {
+    backupStatus(e.code === "size" ? B().errRead : B().errFile, true);
+    return;
+  }
+  // Notes first: if the browser cannot store them, change nothing at all.
+  let addedNotes = [];
+  if (data.notes.length) {
+    const existing = await notesReadAll();
+    if (!existing) { backupStatus(B().errStore, true); return; }
+    addedNotes = NAM_BACKUP.newNotes(existing, data.notes);
+    if (!(await notesAddMany(addedNotes))) { backupStatus(B().errStore, true); return; }
+  }
+  const addedDays = NAM_BACKUP.newDays(myDays, data.myDays);
+  if (addedDays.length) {
+    myDays.push(...addedDays);
+    saveMyDays();
+    renderMyDaysList();
+  }
+  const p = data.prefs;
+  if (p.theme) setTheme(p.theme);
+  if (p.clockStyle) setClockStyle(p.clockStyle);
+  if (typeof p.effects === "boolean") specialEffects.setEnabled(p.effects);
+  if (typeof p.sign === "string") {
+    userSign = p.sign;
+    if (userSign) appStorage.setItem(LS_SIGN, userSign);
+    else appStorage.removeItem(LS_SIGN);
+    if (signSelectEl) signSelectEl.value = userSign;
+  }
+  if (p.lang) setLang(p.lang);
+  applySpecialDay();
+  // Written last, in the language just restored.
+  backupStatus(B().imported(addedNotes.length, addedDays.length));
+}
+$("backup-export").addEventListener("click", () => { exportBackup(); });
+$("backup-import").addEventListener("click", () => $("backup-file").click());
+$("backup-file").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = ""; // the same file can be chosen again
+  if (file) importBackup(file);
+});
 
 /* ================= Events & init ================= */
 $("draw-btn").addEventListener("click", drawCard);

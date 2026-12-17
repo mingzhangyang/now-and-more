@@ -472,7 +472,7 @@ const NAM_SPECIAL_EFFECTS = (() => {
     window.addEventListener("resize", fxResize);
 
 
-    return { sync: syncFxEngine, resize: fxResize, enabled: () => fxEnabled };
+    return { sync: syncFxEngine, resize: fxResize, enabled: () => fxEnabled, setEnabled: setFxEnabled };
   }
   return { create };
 })();

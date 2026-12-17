@@ -11,6 +11,8 @@ const I18N = {
     fullText: "全文",
     encounter: (n) => `第 ${n} 次相遇`,
     hint: "点卡片、按空格，或等下一分钟",
+    // New tab: Chrome keeps the focus in the address bar, so Space types there.
+    hintNewTab: "点卡片，或等下一分钟",
     categories: {
       world: "与此同时",
       poem: "一首诗",
@@ -141,6 +143,17 @@ const I18N = {
     effectsLabel: "特效",
     effectsOn: "开",
     effectsOff: "关",
+    backup: {
+      label: "备份",
+      export: "导出",
+      import: "导入",
+      note: "数据只存在这个浏览器里，换设备或重装前请先导出。",
+      exported: (n, d) => `已导出 ${n} 句、${d} 个日子`,
+      imported: (n, d) => n || d ? `已导入 ${n} 句、${d} 个日子，设置已恢复` : "设置已恢复，没有新的句子或日子",
+      errFile: "这不是「此时，还有」的备份文件",
+      errRead: "读不了这个文件",
+      errStore: "这个浏览器存不了句子，没能导入",
+    },
     myDays: {
       label: "我的日子",
       namePlaceholder: "名字，如：妈妈生日",
@@ -185,6 +198,8 @@ const I18N = {
     fullText: "Full text",
     encounter: (n) => `Encounter ${n}`,
     hint: "Click the card, press Space, or wait for the next minute",
+    // New tab: Chrome keeps the focus in the address bar, so Space types there.
+    hintNewTab: "Click the card, or wait for the next minute",
     categories: {
       world: "Meanwhile",
       poem: "A Poem",
@@ -315,6 +330,17 @@ const I18N = {
     effectsLabel: "Effects",
     effectsOn: "On",
     effectsOff: "Off",
+    backup: {
+      label: "Backup",
+      export: "Export",
+      import: "Import",
+      note: "Stored only in this browser. Export before switching devices or reinstalling.",
+      exported: (n, d) => `Exported ${n} ${n === 1 ? "note" : "notes"} and ${d} ${d === 1 ? "day" : "days"}`,
+      imported: (n, d) => n || d ? `Imported ${n} ${n === 1 ? "note" : "notes"} and ${d} ${d === 1 ? "day" : "days"}; settings restored` : "Settings restored; no new notes or days",
+      errFile: "This is not a Now, and More backup file",
+      errRead: "Could not read this file",
+      errStore: "This browser cannot store notes, so nothing was imported",
+    },
     myDays: {
       label: "My days",
       namePlaceholder: "Name, e.g. Mom's birthday",
