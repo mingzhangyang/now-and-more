@@ -3292,11 +3292,6 @@ function tick() {
 
   // second-layer randomness
   $("second-random").textContent = `# ${randInt(1000000).toLocaleString("en-US")}`;
-  const glow = $("glow");
-  const gx = Math.round(Math.random() * 60 - 20);
-  const gy = Math.round(Math.random() * 40 - 15);
-  glow.style.transform = `translate(${gx}vw, ${gy}vh)`;
-  glow.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
 
   // auto-rotate every 60 seconds
   if (Date.now() - lastDrawAt >= 60000) drawCard();
@@ -3988,7 +3983,7 @@ function renderKeepsakeCanvas(snap, pal) {
   const ctx = cv.getContext("2d");
   const cx = KEEP_W / 2;
 
-  // paper + a whisper of the drifting glow, frozen in one corner
+  // paper + a whisper of the seasonal glow in one corner
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, KEEP_W, KEEP_H);
   const glow = ctx.createRadialGradient(KEEP_W * 0.86, 110, 0, KEEP_W * 0.86, 110, 720);
